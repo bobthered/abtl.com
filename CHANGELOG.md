@@ -6,24 +6,23 @@ The initial backfill covers all 93 commits reachable from repository refs throug
 
 ## Unreleased
 
-<!-- pending-base: 1123a9ad7018f401a6096d39b2539d616206bf4b -->
+<!-- pending-base: d0534df68efb1cf0f4250eeb0275967b39912140 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-fix: preserve product colors and refine theme comparison
+fix: tint theme B footer artwork with the primary color
 
-Add Dark, Light, and OS choices to the theme comparison dialog. Persist explicit preferences, retain OS mode across reloads, and follow device appearance changes automatically.
-
-Base theme B on the existing primary palette while preserving the logo, swatches, stock colors, patches, and full-color printing. Give eyelets, wire, string, and elastic dedicated material colors, remove global artwork filters, and apply grayscale only to the footer artwork in B.
-
-Restore contrast around shared illustration panels with stronger fills and rings in light and dark appearances. Update the review guide and browser coverage for appearance, color preservation, footer filtering, and the Tree Tags example. Reconcile the committed site theme comparison in the changelog.
+Apply a primary-500 color blend to the footer artwork in B while preserving luminance, transparency, and theme A's original colors. Update review guidance and browser checks for light and dark appearances, and record the committed appearance and product-color fixes in the changelog.
 ```
 
 ## 2026-10-31
 
+- **fix: preserve product colors and refine theme comparison** (`d0534df`)
+  Add persisted Dark, Light, and OS appearance controls with live device updates. Derive B from the primary palette while preserving brand, stock, patch, process-ink, and attachment-material colors. Remove global artwork filters, apply footer grayscale, restore illustration-panel contrast, and update documentation and browser coverage. The footer grayscale treatment is extended with a primary tint in the pending work.
+
 - **feat: add site theme comparison with a white and blue option** (`1123a9a`)
-  Replace homepage-only comparisons with a floating dialog available across routes, persisted theme selection, and shareable URLs. Introduce the secondary Sveltewind theme, blue palette, artwork filters, canvas palette refreshes, documentation, and browser checks. The pending correction replaces the blue palette with primary shades and preserves product and brand colors.
+  Replace homepage-only comparisons with a floating dialog available across routes, persisted theme selection, and shareable URLs. Introduce the secondary Sveltewind theme, blue palette, artwork filters, canvas palette refreshes, documentation, and browser checks. The correction in `d0534df` replaces the blue palette with primary shades and preserves product and brand colors.
 
 - **feat: apply team feedback and add homepage comparisons** (`d4e399b`)
   Add the former homepage color and motion comparisons, repair server-rendered page titles, and move stock colors into Resources with legacy links. Expand application, product, and finishing content; clarify material and patch guidance; remove copper wire; and update hospitality, shellfish, and fire-service illustrations and browser coverage. The homepage comparisons were superseded by the site theme dialog in `1123a9a`.

@@ -160,11 +160,28 @@ for (const appearance of ['light', 'dark'] as const) {
 		).toBe(true);
 		await expect(example).not.toHaveCSS('box-shadow', 'none');
 		await expect(page.locator('[data-footer-artwork]')).toHaveCSS('filter', 'grayscale(1)');
+		const tint = page.locator('[data-footer-tint]');
+		await expect(tint).toHaveCSS('display', 'block');
+		await expect(tint).toHaveCSS('mix-blend-mode', 'color');
+		expect(
+			await tint.evaluate(
+				(node) =>
+					getComputedStyle(node).backgroundColor ===
+					getComputedStyle(document.querySelector('button[aria-haspopup="dialog"]')!)
+						.backgroundColor
+			)
+		).toBe(true);
+		await page.locator('[data-footer-artwork]').scrollIntoViewIfNeeded();
+		await page
+			.locator('[data-footer-artwork]')
+			.evaluate((node) => (node as HTMLImageElement).decode());
+		await page.screenshot({ path: `test-results/footer-primary-${appearance}.png` });
 		await example.scrollIntoViewIfNeeded();
 		await page.screenshot({ path: `test-results/tree-panel-b-${appearance}.png` });
 		await page.getByRole('button', { name: 'Compare themes', exact: true }).click();
 		await page.getByRole('radio', { name: 'A - Current ABTL theme' }).check();
 		await expect(page.locator('[data-footer-artwork]')).toHaveCSS('filter', 'none');
+		await expect(page.locator('[data-footer-tint]')).toHaveCSS('display', 'none');
 	});
 }
 

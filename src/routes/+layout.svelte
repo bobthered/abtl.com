@@ -328,16 +328,26 @@
 			</Div>
 			<P class={footerClass}>© {new Date().getFullYear()} Allen-Bailey Tag & Label.</P>
 		</Container>
-		<Img
-			src="/images/footer/footer-landscape-v2.webp"
-			data-footer-artwork
-			alt="Rolling hills and a winding road lined with tagged Christmas trees, with a delivery truck carrying label rolls and a tagged fire extinguisher"
-			width={2172}
-			height={724}
-			loading="lazy"
-			decoding="async"
-			class="pointer-events-none -mt-28 block h-64 w-full object-cover object-right sm:-mt-32 sm:h-auto lg:-mt-52 xl:-mt-56 2xl:-mt-72"
-		/>
+		<Div
+			class="pointer-events-none relative isolate -mt-28 sm:-mt-32 lg:-mt-52 xl:-mt-56 2xl:-mt-72"
+		>
+			<Img
+				src="/images/footer/footer-landscape-v2.webp"
+				data-footer-artwork
+				alt="Rolling hills and a winding road lined with tagged Christmas trees, with a delivery truck carrying label rolls and a tagged fire extinguisher"
+				width={2172}
+				height={724}
+				loading="lazy"
+				decoding="async"
+				class="block h-64 w-full object-cover object-right sm:h-auto"
+			/>
+			<!-- Color blending preserves the artwork's luminance; the matching alpha mask preserves its transparency. -->
+			<Div
+				data-footer-tint
+				aria-hidden="true"
+				class="absolute inset-0 hidden bg-primary-500 mask-[url('/images/footer/footer-landscape-v2.webp')] mask-cover mask-right mix-blend-color [[data-site-theme=monochrome]_&]:block"
+			/>
+		</Div>
 	</Footer>
 	<ThemeComparison />
 </Div>
