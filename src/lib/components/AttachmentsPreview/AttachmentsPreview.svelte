@@ -116,7 +116,7 @@
 								cx="117.745"
 								cy="35.5908"
 								r="34.55"
-								class="fill-amber-300 stroke-amber-700 stroke-2"
+								class="fill-attachment-brass stroke-attachment-brass-edge stroke-2"
 							/>
 							<Circle
 								cx="117.745"

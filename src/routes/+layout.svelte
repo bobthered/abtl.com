@@ -330,6 +330,7 @@
 		</Container>
 		<Img
 			src="/images/footer/footer-landscape-v2.webp"
+			data-footer-artwork
 			alt="Rolling hills and a winding road lined with tagged Christmas trees, with a delivery truck carrying label rolls and a tagged fire extinguisher"
 			width={2172}
 			height={724}

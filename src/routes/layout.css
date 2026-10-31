@@ -12,6 +12,13 @@
 }
 
 @theme {
+	--color-attachment-black: #0a080c;
+	--color-attachment-brass: oklch(87.9% 0.169 91.605);
+	--color-attachment-brass-edge: oklch(55.5% 0.163 48.998);
+	--color-attachment-copper: oklch(64.6% 0.222 41.116);
+	--color-attachment-steel: #72628e;
+	--color-attachment-steel-light: #cfc9d9;
+	--color-attachment-string: oklch(97% 0.001 106.424);
 	--color-process-cyan: #00ffff;
 	--color-process-magenta: #ff00ff;
 	--color-process-yellow: #ffff00;

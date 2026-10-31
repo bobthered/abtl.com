@@ -17,18 +17,15 @@
 				} catch {
 					// System preference still works when storage is unavailable.
 				}
+				const appearance = savedMode === 'dark' || savedMode === 'light' ? savedMode : 'os';
 				const mode =
-					savedMode === 'dark' || savedMode === 'light'
-						? savedMode
-						: window.matchMedia('(prefers-color-scheme: dark)').matches
+					appearance === 'os'
+						? window.matchMedia('(prefers-color-scheme: dark)').matches
 							? 'dark'
-							: 'light';
+							: 'light'
+						: appearance;
+				document.documentElement.dataset.appearance = appearance;
 				document.documentElement.dataset.theme = mode;
-				try {
-					localStorage.setItem('theme', mode);
-				} catch {
-					// The selected mode is already applied without storage.
-				}
 			})();
 			// Stage the initial SSR paint until the attachment has prepared its targets.
 			(() => {

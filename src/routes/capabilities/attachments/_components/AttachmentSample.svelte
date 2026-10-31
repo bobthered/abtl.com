@@ -22,12 +22,12 @@
 	const radius = $derived(variant.startsWith('3/8') ? 30 : variant.startsWith('1/4') ? 24 : 19);
 	const strandClass = $derived(
 		kind === 'wire'
-			? 'stroke-gray-500 dark:stroke-gray-300'
+			? 'stroke-attachment-steel dark:stroke-attachment-steel-light'
 			: variant === 'Black'
-				? 'stroke-gray-950'
+				? 'stroke-attachment-black'
 				: variant.includes('twine')
 					? 'stroke-tag-brown'
-					: 'stroke-stone-100'
+					: 'stroke-attachment-string'
 	);
 	const strandWidth = $derived(
 		kind === 'wire'
@@ -68,16 +68,21 @@
 				cy="55"
 				r={radius + 9}
 				class={isBrass
-					? 'fill-amber-300 stroke-amber-700 stroke-2'
-					: 'fill-gray-300 stroke-gray-500 stroke-2'}
+					? 'fill-attachment-brass stroke-attachment-brass-edge stroke-2'
+					: 'fill-attachment-steel-light stroke-attachment-steel stroke-2'}
 			/>
 			<Circle cx="100" cy="55" r={radius + 5} class="fill-none stroke-white/60 stroke-2" />
-			<Circle cx="100" cy="55" r={radius - 5} class="fill-none stroke-gray-500/50 stroke-2" />
+			<Circle
+				cx="100"
+				cy="55"
+				r={radius - 5}
+				class="fill-none stroke-attachment-steel/50 stroke-2"
+			/>
 		</G>
 	{:else if isStrand}
 		<Path
 			d="M8 55C38 31 70 31 100 55S162 79 192 55"
-			class="fill-none stroke-gray-500/50"
+			class="fill-none stroke-attachment-steel/50"
 			stroke-width={strandWidth + 1.5}
 			stroke-linecap="round"
 			vector-effect="non-scaling-stroke"
@@ -95,7 +100,7 @@
 			d={patchPath}
 			transform="translate(57 4) scale(1.8)"
 			fill-rule="evenodd"
-			class={twMerge('fill-current stroke-gray-950/20 stroke-1', patchClass)}
+			class={twMerge('fill-current stroke-attachment-black/20 stroke-1', patchClass)}
 		/>
 	{/if}
 </Svg>

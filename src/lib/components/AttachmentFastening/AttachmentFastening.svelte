@@ -30,13 +30,13 @@
 	const strandClass = $derived(
 		kind === 'wired'
 			? isCopper
-				? 'stroke-orange-600'
-				: 'stroke-gray-500 dark:stroke-gray-300'
+				? 'stroke-attachment-copper'
+				: 'stroke-attachment-steel dark:stroke-attachment-steel-light'
 			: isDark
-				? 'stroke-gray-950'
+				? 'stroke-attachment-black'
 				: isTwine
 					? 'stroke-tag-brown'
-					: 'stroke-stone-100'
+					: 'stroke-attachment-string'
 	);
 	const strandWidth = $derived(
 		kind === 'wired'
@@ -54,12 +54,20 @@
 <G data-attachment-fastening={kind} fill="none" stroke-linecap="round" stroke-linejoin="round">
 	{#each strandPaths[kind] as strand (strand)}
 		{#if kind !== 'wired'}
-			<Path d={strand} class="fill-none stroke-gray-500/60" stroke-width={strandWidth + 1.5} />
+			<Path
+				d={strand}
+				class="fill-none stroke-attachment-steel/60"
+				stroke-width={strandWidth + 1.5}
+			/>
 		{/if}
 		<Path d={strand} class={twMerge('fill-none', strandClass)} stroke-width={strandWidth} />
 	{/each}
 	{#if kind === 'knotted'}
-		<Path d={knotPath} class="fill-none stroke-gray-500/60" stroke-width={strandWidth + 2} />
+		<Path
+			d={knotPath}
+			class="fill-none stroke-attachment-steel/60"
+			stroke-width={strandWidth + 2}
+		/>
 		<Path d={knotPath} class={twMerge('fill-none', strandClass)} stroke-width={strandWidth} />
 	{/if}
 </G>

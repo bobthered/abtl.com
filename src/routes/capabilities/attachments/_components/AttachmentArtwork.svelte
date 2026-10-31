@@ -64,8 +64,8 @@
 					cy="35.5908"
 					r={ringRadius}
 					class={isBrass
-						? 'fill-amber-300 stroke-amber-700 stroke-2'
-						: 'fill-gray-300 stroke-gray-500 stroke-2'}
+						? 'fill-attachment-brass stroke-attachment-brass-edge stroke-2'
+						: 'fill-attachment-steel-light stroke-attachment-steel stroke-2'}
 				/>
 				<Circle
 					cx="117.745"

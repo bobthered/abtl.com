@@ -6,24 +6,27 @@ The initial backfill covers all 93 commits reachable from repository refs throug
 
 ## Unreleased
 
-<!-- pending-base: d4e399bd2b333137f32a1604cbbd53ae91887ea3 -->
+<!-- pending-base: 1123a9ad7018f401a6096d39b2539d616206bf4b -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: add site theme comparison with a white and blue option
+fix: preserve product colors and refine theme comparison
 
-Replace the hero comparison block with a fixed bottom-right button and an accessible dialog available across routes. Persist the A/B choice, support shareable siteTheme URLs, and retain the existing light and dark preference.
+Add Dark, Light, and OS choices to the theme comparison dialog. Persist explicit preferences, retain OS mode across reloads, and follow device appearance changes automatically.
 
-Add a secondary Sveltewind component theme and a white and blue palette for the whole site. Keep photos in color, adapt SVG and canvas artwork, and refresh canvas palettes when the site theme changes.
+Base theme B on the existing primary palette while preserving the logo, swatches, stock colors, patches, and full-color printing. Give eyelets, wire, string, and elastic dedicated material colors, remove global artwork filters, and apply grayscale only to the footer artwork in B.
 
-Update the review guide and browser coverage for switching, persistence, URL overrides, focus restoration, mobile layout, dark mode, and unavailable storage. Reconcile the committed team-feedback changes in the changelog.
+Restore contrast around shared illustration panels with stronger fills and rings in light and dark appearances. Update the review guide and browser coverage for appearance, color preservation, footer filtering, and the Tree Tags example. Reconcile the committed site theme comparison in the changelog.
 ```
 
 ## 2026-10-31
 
+- **feat: add site theme comparison with a white and blue option** (`1123a9a`)
+  Replace homepage-only comparisons with a floating dialog available across routes, persisted theme selection, and shareable URLs. Introduce the secondary Sveltewind theme, blue palette, artwork filters, canvas palette refreshes, documentation, and browser checks. The pending correction replaces the blue palette with primary shades and preserves product and brand colors.
+
 - **feat: apply team feedback and add homepage comparisons** (`d4e399b`)
-  Add the former homepage color and motion comparisons, repair server-rendered page titles, and move stock colors into Resources with legacy links. Expand application, product, and finishing content; clarify material and patch guidance; remove copper wire; and update hospitality, shellfish, and fire-service illustrations and browser coverage. The homepage comparisons are superseded by the site theme dialog in the pending work.
+  Add the former homepage color and motion comparisons, repair server-rendered page titles, and move stock colors into Resources with legacy links. Expand application, product, and finishing content; clarify material and patch guidance; remove copper wire; and update hospitality, shellfish, and fire-service illustrations and browser coverage. The homepage comparisons were superseded by the site theme dialog in `1123a9a`.
 
 - **fix: use tertiary for warehousing held-stock indicators** (`db56ab1`)
   Match the Held for later boxes and legend bar with the tertiary color in both themes. Reconcile the committed merchandise artwork and sizing changes in the changelog.

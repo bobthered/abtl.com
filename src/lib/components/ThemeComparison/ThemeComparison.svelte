@@ -5,10 +5,27 @@
 	import { onMount, untrack } from 'svelte';
 	import { Palette, X } from '#lib/icons';
 
+	// Types
+	type Appearance = 'dark' | 'light' | 'os';
+
 	// consts
 	const controlId = $props.id();
 
 	// helpers
+	const saveAppearance = (value: Appearance) => {
+		document.documentElement.dataset.appearance = value;
+		document.documentElement.dataset.theme =
+			value === 'os'
+				? window.matchMedia('(prefers-color-scheme: dark)').matches
+					? 'dark'
+					: 'light'
+				: value;
+		try {
+			localStorage.setItem('theme', value);
+		} catch {
+			/* Optional storage. */
+		}
+	};
 	const saveSelection = (selection: SiteTheme) => {
 		untrack(() => applySiteTheme(selection));
 		try {
@@ -18,6 +35,13 @@
 		}
 	};
 	onMount(() => {
+		const savedAppearance = document.documentElement.dataset.appearance;
+		appearance = savedAppearance === 'dark' || savedAppearance === 'light' ? savedAppearance : 'os';
+		const preference = window.matchMedia('(prefers-color-scheme: dark)');
+		const updateAppearance = () => {
+			if (appearance === 'os') saveAppearance('os');
+		};
+		preference.addEventListener('change', updateAppearance);
 		const override = new URLSearchParams(window.location.search).get('siteTheme');
 		let saved: string | null = null;
 		try {
@@ -27,14 +51,19 @@
 		}
 		selection = (override ?? saved) === 'monochrome' ? 'monochrome' : 'current';
 		isReady = true;
+		return () => preference.removeEventListener('change', updateAppearance);
 	});
 
 	// $state
+	let appearance = $state<Appearance>('os');
 	let isDialogVisible = $state(false);
 	let isReady = $state(false);
 	let selection = $state<SiteTheme>('current');
 
 	// $effects
+	$effect(() => {
+		if (isReady) saveAppearance(appearance);
+	});
 	$effect(() => {
 		if (isReady) saveSelection(selection);
 	});
@@ -68,21 +97,29 @@
 		</Button>
 	</Div>
 	<P id={`${controlId}-description`}>
-		Choose a presentation for the whole site. Your choice stays with you as you browse. Photos keep
-		their original colors.
+		Choose a presentation for the whole site. Your choice stays with you as you browse. Photos, the
+		logo, and product colors keep their original colors.
 	</P>
 	<Div role="radiogroup" aria-label="Site theme" class="mt-6 grid gap-4">
 		<RadioChoice bind:group={selection} name={`${controlId}-theme`} value="current">
 			A - Current ABTL theme
 		</RadioChoice>
 		<RadioChoice bind:group={selection} name={`${controlId}-theme`} value="monochrome">
-			B - White and blue
+			B - Monochrome
 		</RadioChoice>
 	</Div>
-	<P class="mt-4 text-sm">
-		Light and dark appearance follow your existing preference. This comparison changes the site
-		palette and component styling.
-	</P>
+	<Div role="radiogroup" aria-label="Appearance" class="mt-6 flex flex-wrap gap-2">
+		<RadioChoice bind:group={appearance} name={`${controlId}-appearance`} value="dark">
+			Dark
+		</RadioChoice>
+		<RadioChoice bind:group={appearance} name={`${controlId}-appearance`} value="light">
+			Light
+		</RadioChoice>
+		<RadioChoice bind:group={appearance} name={`${controlId}-appearance`} value="os">
+			OS
+		</RadioChoice>
+	</Div>
+	<P class="mt-4 text-sm">OS follows your device appearance and updates automatically.</P>
 	<Div class="mt-6 flex justify-end">
 		<Button onclick={() => (isDialogVisible = false)}>Done</Button>
 	</Div>
