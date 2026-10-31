@@ -1,3 +1,4 @@
+import { createMonochromeTheme, monochromePalette } from './themes/monochrome.js';
 import { theme } from 'sveltewind/theme';
 import { classic } from 'sveltewind/themes';
 
@@ -148,4 +149,17 @@ export const initializeTheme = () => {
 		'sampleInvitation',
 		'bg-gray-950 py-12 text-center text-gray-50 sm:py-16 dark:bg-gray-50 dark:text-gray-950'
 	);
+};
+
+export type SiteTheme = 'current' | 'monochrome';
+
+/** Swap whole Sveltewind themes, and expose their palette to utilities and canvas consumers. */
+export const applySiteTheme = (selection: SiteTheme) => {
+	initializeTheme();
+	if (selection === 'monochrome') theme.set.theme(createMonochromeTheme(theme.get.theme()));
+	const root = document.documentElement;
+	const tokens = monochromePalette.split(/\s+/).filter(Boolean);
+	if (selection === 'monochrome') root.classList.add(...tokens);
+	else root.classList.remove(...tokens);
+	root.dataset.siteTheme = selection;
 };

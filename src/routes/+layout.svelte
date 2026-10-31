@@ -14,7 +14,8 @@
 		P,
 		Popover,
 		ShopNavigation,
-		SiteNavigation
+		SiteNavigation,
+		ThemeComparison
 	} from '#lib/components';
 	import { allNavigation, mobileNavigation } from '#lib/data/navigation.js';
 	import {
@@ -337,6 +338,7 @@
 			class="pointer-events-none -mt-28 block h-64 w-full object-cover object-right sm:-mt-32 sm:h-auto lg:-mt-52 xl:-mt-56 2xl:-mt-72"
 		/>
 	</Footer>
+	<ThemeComparison />
 </Div>
 
 {#snippet mobileMenuTrigger(props: ComponentProps<typeof Button>)}

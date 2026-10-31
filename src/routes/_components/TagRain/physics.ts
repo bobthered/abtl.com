@@ -1428,7 +1428,7 @@ export const createTagRain = async (
 	if (dropZone) observer.observe(dropZone);
 	themeObserver.observe(document.documentElement, {
 		attributes: true,
-		attributeFilter: ['data-theme']
+		attributeFilter: ['data-theme', 'data-site-theme']
 	});
 	await resize();
 	return {

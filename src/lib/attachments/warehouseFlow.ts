@@ -225,7 +225,10 @@ export const warehouseFlow = (element: HTMLElement) => {
 	stock = Number(element.dataset.warehouseStock ?? 24);
 	visibility.observe(element);
 	size.observe(element);
-	theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+	theme.observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ['data-theme', 'data-site-theme']
+	});
 	release.observe(element, {
 		attributes: true,
 		attributeFilter: ['data-warehouse-release', 'data-warehouse-stock']

@@ -202,7 +202,10 @@ export const qrScan = (element: HTMLElement) => {
 	const theme = new MutationObserver(redraw);
 	intersection.observe(element);
 	resize.observe(element);
-	theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+	theme.observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ['data-theme', 'data-site-theme']
+	});
 	readLayout();
 	update();
 	trigger.addEventListener('pointerenter', enter);

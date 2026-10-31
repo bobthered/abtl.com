@@ -1,23 +1,11 @@
 <script lang="ts">
 	// Imports
-	import {
-		A,
-		ActionLabel,
-		Container,
-		Div,
-		H1,
-		P,
-		RadioChoice,
-		Section,
-		Span
-	} from '#lib/components';
+	import { A, ActionLabel, Container, Div, H1, P, Section, Span } from '#lib/components';
 	import { estimateAnnualProduction } from '#lib/productionMetric.js';
 	import { onMount } from 'svelte';
-	import { twMerge } from 'tailwind-merge';
 	import TagRain from '../TagRain/TagRain.svelte';
 
 	// consts
-	const controlId = $props.id();
 	const formatter = new Intl.NumberFormat('en-US');
 	const heroTextClass =
 		'relative -left-3 box-decoration-clone rounded-sm bg-gray-50/70 px-3 py-1 dark:bg-gray-950/70 backdrop-blur';
@@ -50,23 +38,8 @@
 		};
 	};
 	onMount(initializeMotion);
-	onMount(() => {
-		const params = new URLSearchParams(window.location.search);
-		try {
-			colorTreatment =
-				params.get('heroColor') ?? localStorage.getItem('abtl-hero-color') ?? 'classic';
-			visualTreatment =
-				params.get('heroVisual') ?? localStorage.getItem('abtl-hero-visual') ?? 'falling';
-		} catch {
-			/* Storage is optional. */
-		}
-		if (!['classic', 'purple'].includes(colorTreatment)) colorTreatment = 'classic';
-		if (!['falling', 'quiet'].includes(visualTreatment)) visualTreatment = 'falling';
-	});
 
 	// $state
-	let colorTreatment = $state('classic');
-	let visualTreatment = $state('falling');
 	let element = $state<HTMLElement | null>(null);
 	let isDocumentVisible = $state(true);
 	let isInView = $state(true);
@@ -78,14 +51,6 @@
 	const isMotionActive = $derived(!isReducedMotion && isDocumentVisible && isInView);
 
 	// $effects
-	$effect(() => {
-		try {
-			localStorage.setItem('abtl-hero-color', colorTreatment);
-			localStorage.setItem('abtl-hero-visual', visualTreatment);
-		} catch {
-			/* Storage is optional. */
-		}
-	});
 	$effect(() => {
 		if (!isMotionActive) return;
 		timestamp = Date.now();
@@ -103,7 +68,7 @@
 	aria-labelledby="hero-heading"
 	data-tag-hero
 >
-	{#if visualTreatment === 'falling'}<TagRain isActive={isMotionActive} />{/if}
+	<TagRain isActive={isMotionActive} />
 	<Container
 		class="pointer-events-none flex min-h-[max(40rem,calc(100svh-var(--site-header-height)-5rem))] items-stretch lg:min-h-[max(45rem,calc(100svh-var(--site-header-height)-5rem))]"
 	>
@@ -118,28 +83,6 @@
 			data-hero-copy
 		>
 			<Div>
-				<Div
-					class="mb-8 rounded-sm bg-gray-100/90 p-4 dark:bg-gray-900/90"
-					data-scroll-reveal="off"
-				>
-					<P class="mb-3 text-sm font-medium">Compare homepage presentations</P>
-					<Div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Homepage color">
-						<RadioChoice bind:group={colorTreatment} value="classic" name={`${controlId}-color`}>
-							A - Classic
-						</RadioChoice>
-						<RadioChoice bind:group={colorTreatment} value="purple" name={`${controlId}-color`}>
-							B - ABTL purple
-						</RadioChoice>
-					</Div>
-					<Div class="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Homepage visual">
-						<RadioChoice bind:group={visualTreatment} value="falling" name={`${controlId}-visual`}>
-							A - Falling tags
-						</RadioChoice>
-						<RadioChoice bind:group={visualTreatment} value="quiet" name={`${controlId}-visual`}>
-							B - Quiet presentation
-						</RadioChoice>
-					</Div>
-				</Div>
 				<P
 					class="mb-8 flex items-baseline gap-2 text-sm font-medium whitespace-nowrap text-gray-600 dark:text-gray-300"
 					title="Estimated at a steady pace toward 90 million tags by the end of 2026."
@@ -157,10 +100,7 @@
 				</P>
 				<H1
 					id="hero-heading"
-					class={twMerge(
-						'text-5xl leading-tight font-light tracking-tight text-gray-950 sm:text-6xl lg:text-7xl dark:text-gray-50',
-						colorTreatment === 'purple' ? 'text-primary-700 dark:text-primary-300' : ''
-					)}
+					class="text-5xl leading-tight font-light tracking-tight text-gray-950 sm:text-6xl lg:text-7xl dark:text-gray-50"
 				>
 					<Span class="block"><Span class={heroTextClass}>Built for</Span></Span>
 					<Span class="block"><Span class={heroTextClass}>Endless possibilities.</Span></Span>

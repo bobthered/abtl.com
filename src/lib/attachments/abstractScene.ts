@@ -355,7 +355,10 @@ export const abstractScene: Attachment<HTMLCanvasElement> = (canvas) => {
 	const theme = new MutationObserver(resize);
 	observer.observe(canvas);
 	sizes.observe(canvas);
-	theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+	theme.observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ['data-theme', 'data-site-theme']
+	});
 	preference.addEventListener('change', refresh);
 	document.addEventListener('visibilitychange', refresh);
 	canvas.addEventListener('pointermove', move);

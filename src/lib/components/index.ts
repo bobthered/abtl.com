@@ -25,3 +25,5 @@ export { default as StockTagColumns } from './BentoPreview/StockTagColumns.svelt
 export { default as VariableDataPreview } from './VariableData/VariableDataPreview.svelte';
 export { default as WarehouseScene } from './Warehousing/WarehouseScene.svelte';
 export { default as WeatherTag } from './SyntheticMaterials/WeatherTag.svelte';
+
+export { default as ThemeComparison } from './ThemeComparison/ThemeComparison.svelte';
