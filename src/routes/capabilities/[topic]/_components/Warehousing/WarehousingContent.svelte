@@ -89,11 +89,7 @@
 						<Div
 							class={twMerge(
 								'aspect-square rounded-sm motion-safe:transition-colors motion-safe:duration-700',
-								item < 12
-									? 'bg-primary-500'
-									: item < 24
-										? 'bg-secondary-500'
-										: 'bg-primary-300 dark:bg-primary-700'
+								item < 12 ? 'bg-primary-500' : item < 24 ? 'bg-secondary-500' : 'bg-tertiary-500'
 							)}
 						/>
 					{/each}
@@ -104,7 +100,11 @@
 							<Span
 								class={twMerge(
 									'mb-3 block h-1 rounded-sm',
-									index === 1 ? 'bg-secondary-500' : 'bg-primary-500'
+									index === 0
+										? 'bg-primary-500'
+										: index === 1
+											? 'bg-secondary-500'
+											: 'bg-tertiary-500'
 								)}
 							/>
 							<P class="text-xs font-medium sm:text-sm">{label}</P>

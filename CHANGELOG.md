@@ -6,21 +6,20 @@ The initial backfill covers all 93 commits reachable from repository refs throug
 
 ## Unreleased
 
-<!-- pending-base: 7b5808598c16a64ca2bd3820008dea146d7595cf -->
+<!-- pending-base: 4ebd6b8721ba8dc87db019870096575276bec727 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: match merchandise tags to supplied artwork and sizes
+fix: use tertiary for warehousing held-stock indicators
 
-Replace the merchandise tag silhouette with the supplied scalloped SVG and align the shared knotted string to its open hole. Preserve all 21 stock colors in both previews.
-
-Add the nine confirmed fractional-inch sizes, expose size #9 and selected dimensions, and scale each tag by its actual length and width within a fixed preview panel. Update responsive, color, sizing, and no-JavaScript coverage and documentation.
-
-Include removal of the root reference photos and original variable-data example SVG, and reconcile the committed image-loading and site-content updates in the changelog.
+Match the Held for later boxes and legend bar with the tertiary color in both themes. Reconcile the committed merchandise artwork and sizing changes in the changelog.
 ```
 
 ## 2026-10-26
+
+- **feat: match merchandise tags to supplied artwork and sizes** (`4ebd6b8`)
+  Replace the merchandise silhouette with the supplied scalloped SVG, align the knotted string to its open hole, and preserve all 21 stock colors. Add nine confirmed fractional-inch sizes with proportional previews, displayed dimensions, updated browser coverage, and documentation. Remove root reference photos and the original variable-data example SVG.
 
 - **feat: add background image loading and streamline site content** (`7b58085`)
   Add idle background loading for off-screen images with connection and visibility policies, responsive-source preservation, and browser coverage. Hide Resources and Careers from navigation, hide About process/application sections, and highlight the shipping call to action.
