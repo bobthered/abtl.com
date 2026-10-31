@@ -8,14 +8,14 @@ export const navigation: NavigationSection[] = [
 		description: 'Bring material, artwork, information, and delivery together.',
 		children: [
 			{
+				href: '/capabilities/finishing',
+				label: 'Finishing',
+				description: 'Explore applications and planning details.'
+			},
+			{
 				href: '/capabilities/attachments',
 				label: 'Attachments',
 				description: 'Patches, eyelets, wire, string, and elastic.'
-			},
-			{
-				href: '/capabilities/stock-colors',
-				label: 'Stock colors',
-				description: 'Find a stock color that gives your message a purpose.'
 			},
 			{
 				href: '/capabilities/shipping',
@@ -49,6 +49,16 @@ export const navigation: NavigationSection[] = [
 		label: 'Markets',
 		description: 'Start with the way you will use it.',
 		children: [
+			{
+				href: '/markets/industrial-manufacturing',
+				label: 'Industrial & Manufacturing',
+				description: 'Explore applications and planning details.'
+			},
+			{
+				href: '/markets/healthcare',
+				label: 'Healthcare',
+				description: 'Explore applications and planning details.'
+			},
 			{
 				href: '/markets/beverage',
 				label: 'Beverage',
@@ -87,6 +97,16 @@ export const navigation: NavigationSection[] = [
 		description: 'Start with the product. Build in the details.',
 		children: [
 			{
+				href: '/products/manifold-tags',
+				label: 'Manifold tags',
+				description: 'Explore applications and planning details.'
+			},
+			{
+				href: '/products/ribbons',
+				label: 'Labels & ribbons',
+				description: 'Explore applications and planning details.'
+			},
+			{
 				href: '/products/tags',
 				label: 'Tags',
 				description: 'Paper and synthetic tags, stock colors, and attachments.'
@@ -103,28 +123,33 @@ export const navigation: NavigationSection[] = [
 			}
 		]
 	},
-	// {
-	// 	href: '/resources',
-	// 	label: 'Resources',
-	// 	description: 'Make your next project easier to plan.',
-	// 	children: [
-	// 		{
-	// 			href: '/resources/artwork',
-	// 			label: 'Artwork planning',
-	// 			description: 'Prepare a useful brief for your printed piece.'
-	// 		},
-	// 		{
-	// 			href: '/resources/material-guide',
-	// 			label: 'Material guide',
-	// 			description: 'Consider stock, exposure, handling, and attachments.'
-	// 		},
-	// 		{
-	// 			href: '/resources/ordering',
-	// 			label: 'Ordering guide',
-	// 			description: 'Plan quantities, changing data, and deliveries.'
-	// 		}
-	// 	]
-	// },
+	{
+		href: '/resources',
+		label: 'Resources',
+		description: 'Make your next project easier to plan.',
+		children: [
+			{
+				href: '/resources/stock-colors',
+				label: 'Stock colors',
+				description: 'Find a stock color that gives your message a purpose.'
+			},
+			{
+				href: '/resources/artwork',
+				label: 'Artwork planning',
+				description: 'Prepare a useful brief for your printed piece.'
+			},
+			{
+				href: '/resources/material-guide',
+				label: 'Material guide',
+				description: 'Consider stock, exposure, handling, and attachments.'
+			},
+			{
+				href: '/resources/ordering',
+				label: 'Ordering guide',
+				description: 'Plan quantities, changing data, and deliveries.'
+			}
+		]
+	},
 	{
 		href: '/about',
 		label: 'About',

@@ -4,7 +4,7 @@ import { stockColors } from './lib/data/stockColors';
 
 const variants = {
 	eyelets: ['3/16" brass', '3/8" brass', '3/16" zinc', '1/4" zinc'],
-	wire: ['21 gauge steel', '23 gauge steel', '26 gauge steel', '21 gauge copper'],
+	wire: ['21 gauge steel', '23 gauge steel', '26 gauge steel'],
 	string: ['#5 white', '#9 white', '#9 twine'],
 	elastic: ['White', 'Black']
 };

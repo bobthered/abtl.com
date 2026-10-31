@@ -22,9 +22,7 @@
 	const radius = $derived(variant.startsWith('3/8') ? 30 : variant.startsWith('1/4') ? 24 : 19);
 	const strandClass = $derived(
 		kind === 'wire'
-			? variant.includes('copper')
-				? 'stroke-orange-600'
-				: 'stroke-gray-500 dark:stroke-gray-300'
+			? 'stroke-gray-500 dark:stroke-gray-300'
 			: variant === 'Black'
 				? 'stroke-gray-950'
 				: variant.includes('twine')

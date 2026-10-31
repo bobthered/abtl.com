@@ -54,7 +54,8 @@
 		together, from the first equipment identifier to the record left after a visit.
 	</P>
 	<P class="mt-6 text-sm font-medium text-primary-600 dark:text-primary-300">
-		For distributors and direct customers.
+		For distributors and direct customers. Ask about sprinkler tags and labels, steel wiring, and
+		eyelets. Extra-large purple collars are under review; availability is not confirmed.
 	</P>
 {/snippet}
 

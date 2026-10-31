@@ -62,7 +62,9 @@ test('capability pages and all legacy namespaces resolve directly', async ({ req
 	]) {
 		const response = await request.get(`${old}?source=alias`, { maxRedirects: 0 });
 		expect(response.status()).toBe(308);
-		expect(response.headers().location).toBe(`/capabilities/${canonical}?source=alias`);
+		expect(response.headers().location).toBe(
+			`${canonical === 'stock-colors' ? '/resources' : '/capabilities'}/${canonical}?source=alias`
+		);
 	}
 	for (const prefix of ['about', 'capabilities', 'tags'])
 		expect((await request.get(`/${prefix}/unknown`)).status()).toBe(404);

@@ -35,6 +35,7 @@
 	let isBack = $state(false);
 	let isReady = $state(false);
 	let selectedExampleId = $state('harvester');
+	let sheetFormat = $state('six');
 	let species = $state('Oysters');
 
 	// $derived
@@ -54,7 +55,8 @@
 	<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
 		A tag carries the details that belong with the catch. We produce standard, pinfed, and
 		laser-compatible sheeted shellfish tags, including digger and harvester tags, with printed
-		layouts built around your operation.
+		layouts built around your operation. Ask about four-up shellfish tags, supplied in gangs of
+		four.
 	</P>
 {/snippet}
 
@@ -257,12 +259,30 @@
 			<Container class="py-12 sm:py-16">
 				<Div class="grid items-center gap-4 lg:grid-cols-2">
 					<Div variants={['illustration']} class="h-128 p-6 sm:h-144" data-shellfish-laser>
-						<ShellfishSheet {area} {company} heading={selectedExample.heading} {species} />
+						<ShellfishSheet
+							isFourUp={sheetFormat === 'four'}
+							{area}
+							{company}
+							heading={selectedExample.heading}
+							{species}
+						/>
 					</Div>
 					<Div class="py-6 lg:pl-12">
-						<P variants={['eyebrow']}>03 / Laser-compatible sheets</P>
+						<Div
+							class="mb-4 flex flex-wrap gap-2"
+							role="radiogroup"
+							aria-label="Shellfish sheet format"
+						>
+							<RadioChoice bind:group={sheetFormat} value="six" name={`${controlId}-sheet`}>
+								Six-up laser sheet
+							</RadioChoice>
+							<RadioChoice bind:group={sheetFormat} value="four" name={`${controlId}-sheet`}>
+								Four-up gang
+							</RadioChoice>
+						</Div>
+						<P variants={['eyebrow']}>03 / Sheeted formats</P>
 						<H2 id="shellfish-sheets-heading" class="text-4xl font-light sm:text-5xl">
-							Six tags.<Br />One familiar sheet.
+							Sheeted tags.<Br />Choose your workflow.
 						</H2>
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 							Prefer a sheet-fed workflow? Our laser-compatible shellfish tags come six-up on an
@@ -272,7 +292,7 @@
 							<Div
 								class="rounded-sm bg-gray-50 p-5 inset-ring-1 inset-ring-gray-200 dark:bg-gray-950 dark:inset-ring-gray-800"
 							>
-								<P class="text-3xl font-light">6-up</P><P
+								<P class="text-3xl font-light">{sheetFormat === 'four' ? '4-up' : '6-up'}</P><P
 									class="mt-2 text-sm text-gray-600 dark:text-gray-300"
 								>
 									Tags per sheet
@@ -289,8 +309,9 @@
 							</Div>
 						</Div>
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-							The details you entered above appear on all six examples. Bring your artwork and
-							printer setup so we can work through the print layout for your operation.
+							Four-up gangs of four are another format to discuss with our team. The details you
+							entered above appear on all six laser-sheet examples. Bring your artwork and printer
+							setup so we can work through the print layout for your operation.
 						</P>
 						<P class="mt-6 text-sm text-gray-500 dark:text-gray-400">
 							Six-up sheet concept. The sheet proportion is shown to scale; individual tag

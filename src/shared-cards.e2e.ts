@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 for (const [route, selector] of [
 	['/about', 'main button[aria-haspopup="dialog"]'],
-	['/capabilities/stock-colors', '[data-stock-photo-color]'],
+	['/resources/stock-colors', '[data-stock-photo-color]'],
 	['/news', '[data-news-grid] a'],
 	['/', '[data-bento-topic]']
 ]) {
@@ -21,7 +21,7 @@ for (const [route, selector] of [
 		const restingClip = await media.evaluate((node) => getComputedStyle(node).clipPath);
 		expect(restingClip).toContain('4px');
 		await card.hover();
-		if (route === '/capabilities/stock-colors') {
+		if (route === '/resources/stock-colors') {
 			// A moving marquee can carry the hovered item away; keyboard focus holds its interaction.
 			await page.keyboard.press('Tab');
 			await card.focus();

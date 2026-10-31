@@ -8,7 +8,7 @@
 	<title>Attachments | Allen-Bailey Tag &amp; Label</title>
 	<meta
 		name="description"
-		content="Explore tag patches, brass and zinc eyelets, steel and copper wire, white string and twine, and white or black elastic. Plan the finishing details for your tags."
+		content="Explore tag patches, brass and zinc eyelets, steel wire, white string and twine, and white or black elastic. Plan the finishing details for your tags."
 	/>
 </svelte:head>
 

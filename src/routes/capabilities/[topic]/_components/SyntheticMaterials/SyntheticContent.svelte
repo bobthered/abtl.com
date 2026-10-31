@@ -92,7 +92,8 @@
 						<Div>
 							<H4 class="text-base font-medium">A considered connection</H4>
 							<P class="mt-1 text-sm text-gray-600 dark:text-gray-300">
-								Material, reinforced hole, and attachment work together.
+								Confirm hole and attachment compatibility for each material. Patching is not
+								appropriate for every synthetic stock.
 							</P>
 						</Div>
 					</Div>
@@ -158,9 +159,11 @@
 				</H3>
 			</Div>
 			<P variants={['dialogBody']} class="lg:self-end">
-				All five are waterproof options for outdoor use. The differences are in the construction,
-				surface, handling, and value. Explore a starting point, then compare samples for your
-				application.
+				Plan synthetic tags and labels around their use. Ask about flood coating for a solid
+				background color on a synthetic material, and confirm the stock, ink coverage, and finish
+				with our team. These five are waterproof stock options for outdoor use. The differences are
+				in the construction, surface, handling, and value. Explore a starting point, then compare
+				samples for your application.
 			</P>
 		</Div>
 		<Div
@@ -194,7 +197,7 @@
 					<Div
 						class="relative w-full -rotate-6 drop-shadow-lg hover:rotate-0 motion-safe:transition-transform motion-safe:duration-500"
 					>
-						<StockTag class="w-full text-white" />
+						<StockTag isPatchVisible={false} class="w-full text-white" />
 						<Div class="absolute inset-x-4 top-1/3 text-gray-950">
 							<Span class="text-xs font-medium text-gray-950 dark:text-gray-950">
 								SYNTHETIC STOCK

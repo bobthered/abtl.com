@@ -313,11 +313,11 @@ test('refreshing an open dialog renders the standalone topic', async ({ page }) 
 	});
 	await expect(page.locator('[data-bento-topic="colors"]')).toHaveAttribute(
 		'href',
-		'/capabilities/stock-colors'
+		'/resources/stock-colors'
 	);
 	await page.locator('[data-bento-topic="colors"]').click();
 	await expect(page.getByRole('dialog', { name: 'What color will you choose?' })).toBeVisible();
-	await expect(page).toHaveURL(/\/capabilities\/stock-colors$/);
+	await expect(page).toHaveURL(/\/resources\/stock-colors$/);
 	await page.reload();
 	await expect(
 		page.getByRole('heading', { level: 1, name: 'What color will you choose?' })
@@ -394,7 +394,7 @@ test('mobile back navigation dismisses the dialog and forward restores it', asyn
 test('standalone color marquees fill the viewport without horizontal overflow', async ({
 	page
 }) => {
-	await page.goto('/capabilities/stock-colors');
+	await page.goto('/resources/stock-colors');
 	await expect(
 		page.getByRole('heading', { level: 1, name: 'What color will you choose?' })
 	).toBeVisible();
@@ -424,7 +424,7 @@ test('redirects the former color route to stock colors and preserves query param
 }) => {
 	const response = await request.get('/capabilities/colors?source=sample', { maxRedirects: 0 });
 	expect(response.status()).toBe(308);
-	expect(response.headers().location).toBe('/capabilities/stock-colors?source=sample');
+	expect(response.headers().location).toBe('/resources/stock-colors?source=sample');
 });
 
 test('mobile sample picker keeps selections compact and its request action visible', async ({
@@ -432,7 +432,7 @@ test('mobile sample picker keeps selections compact and its request action visib
 }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await page.goto('/capabilities/stock-colors');
+	await page.goto('/resources/stock-colors');
 	await expect(page.locator('[data-topic-ready]')).toHaveAttribute('data-topic-ready', 'true');
 	const trigger = page.getByRole('button', { name: 'Request Samples', exact: true }).first();
 	await trigger.click();
@@ -642,7 +642,9 @@ for (const [legacy, canonical] of [
 	}) => {
 		const response = await request.get(`/tags/${legacy}?source=legacy`, { maxRedirects: 0 });
 		expect(response.status()).toBe(308);
-		expect(response.headers().location).toBe(`/capabilities/${canonical}?source=legacy`);
+		expect(response.headers().location).toBe(
+			`${canonical === 'stock-colors' ? '/resources' : '/capabilities'}/${canonical}?source=legacy`
+		);
 	});
 }
 

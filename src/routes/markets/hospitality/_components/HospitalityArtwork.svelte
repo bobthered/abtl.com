@@ -35,7 +35,14 @@
 	data-hospitality-artwork={format}
 >
 	<Defs>
-		<ClipPath id={`${controlId}-shape`}><Path d={shapePath} clip-rule="evenodd" /></ClipPath>
+		<ClipPath id={`${controlId}-shape`}>
+			<Path
+				d={heading.toLowerCase().includes('valet')
+					? 'M28 0H209L237 37V474H0V37ZM118.5 18a23 23 0 1 0 0 46a23 23 0 1 0 0-46ZM114 0H123V21H114Z'
+					: shapePath}
+				clip-rule="evenodd"
+			/>
+		</ClipPath>
 	</Defs>
 	{#if format === 'door'}
 		<G transform="translate(140 23) scale(0.85)" class="drop-shadow-xl">
@@ -77,7 +84,9 @@
 		<G transform="translate(138 24) scale(0.86)" class="drop-shadow-xl">
 			<G>
 				<Path
-					d={shapePath}
+					d={heading.toLowerCase().includes('valet')
+						? 'M28 0H209L237 37V474H0V37ZM118.5 18a23 23 0 1 0 0 46a23 23 0 1 0 0-46ZM114 0H123V21H114Z'
+						: shapePath}
 					fill-rule="evenodd"
 					class="fill-white stroke-gray-950/15"
 					data-hospitality-tag-outline
@@ -127,13 +136,15 @@
 						{number || 'YOUR ID'}
 					</Text>
 				</G>
-				<Path
-					d={patchPath}
-					transform="translate(94.1475 0.057)"
-					fill-rule="evenodd"
-					class="fill-tag-brown"
-					data-hospitality-patch
-				/>
+				{#if !heading.toLowerCase().includes('valet')}
+					<Path
+						d={patchPath}
+						transform="translate(94.1475 0.057)"
+						fill-rule="evenodd"
+						class="fill-tag-brown"
+						data-hospitality-patch
+					/>
+				{/if}
 			</G>
 		</G>
 	{/if}

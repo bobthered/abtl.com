@@ -8,6 +8,14 @@ export type FireProduct = {
 
 export const tags: FireProduct[] = [
 	{
+		id: 'sprinkler',
+		name: 'Sprinkler tags',
+		headline: 'Keep the sprinkler service record close.',
+		description:
+			'Plan sprinkler identification and service records around your supplied information and application.',
+		fields: ['Location / equipment ID', 'Service date', 'Technician']
+	},
+	{
 		id: 'inspection',
 		name: 'Inspection tags',
 		headline: 'Keep the inspection with the equipment.',
@@ -50,6 +58,14 @@ export const tags: FireProduct[] = [
 ];
 
 export const labels: FireProduct[] = [
+	{
+		id: 'sprinkler',
+		name: 'Sprinkler labels',
+		headline: 'Keep the sprinkler service record close.',
+		description:
+			'Plan sprinkler identification and service records around your supplied information and application.',
+		fields: ['Location / equipment ID', 'Service date', 'Technician']
+	},
 	{
 		id: 'six-year',
 		name: '6 year maintenance labels',
@@ -120,6 +136,5 @@ export const labels: FireProduct[] = [
 export const collars = [
 	{ id: 'small', name: 'Small', color: 'Green', className: 'text-green-700' },
 	{ id: 'medium', name: 'Medium', color: 'Gray', className: 'text-gray-600' },
-	{ id: 'large', name: 'Large', color: 'Blue', className: 'text-blue-700' },
-	{ id: 'xl', name: 'XL', color: 'Purple', className: 'text-purple-700' }
+	{ id: 'large', name: 'Large', color: 'Blue', className: 'text-blue-700' }
 ];

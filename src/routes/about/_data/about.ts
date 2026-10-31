@@ -138,7 +138,7 @@ export const processSteps = [
 		title: 'Start with the stock.',
 		description:
 			'Paper or synthetic. White, manila, or color. The material sets the foundation for how the tag looks and works.',
-		href: '/capabilities/stock-colors',
+		href: '/resources/stock-colors',
 		label: 'Explore stock colors'
 	},
 	{

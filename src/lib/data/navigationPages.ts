@@ -11,7 +11,7 @@ export const navigationPages: Record<string, LandingPageContent> = {
 			[
 				'Stock colors',
 				'White, manila, colored, and fluorescent stocks offer different ways to make identification visible.',
-				'/capabilities/stock-colors',
+				'/resources/stock-colors',
 				'Explore stock colors'
 			],
 			[
@@ -40,7 +40,7 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		eyebrow: 'Labels',
 		title: 'Your message. Right on the product.',
 		description:
-			'Build a label around the information it needs to carry, from full-color artwork to a different barcode on every piece.',
+			'Explore general labels and compatible ribbons for your printer. Build a label around the information it needs to carry, from full-color artwork to a different barcode on every piece.',
 		heading: 'Make every piece useful.',
 		cards: [
 			[
@@ -135,7 +135,7 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		detailTitle: 'Review before production.',
 		detail:
 			'Discuss the proofing process, color expectations, and data review with our team. Screen artwork and physical stock can look different, so request samples when material appearance matters.',
-		detailHref: '/capabilities/stock-colors',
+		detailHref: '/resources/stock-colors',
 		detailLabel: 'Explore stock samples',
 		cta: "Let's work through the details.",
 		ctaText:
@@ -169,8 +169,8 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		],
 		detailTitle: 'Get a feel for the real material.',
 		detail:
-			'Physical samples let you assess the stock color and feel. Explore stock colors and ask our team about material samples for your application.',
-		detailHref: '/capabilities/stock-colors',
+			'Compare paper stock weights and ask about FlexDura and Durable alongside other materials. Request current specifications and samples for your intended use. Physical samples let you assess the stock color and feel. Explore stock colors and ask our team about material samples for your application.',
+		detailHref: '/resources/stock-colors',
 		detailLabel: 'Explore colors & samples',
 		cta: "Let's work through the details.",
 		ctaText:
@@ -210,5 +210,173 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		cta: "Let's work through the details.",
 		ctaText:
 			'Share your application and the details you know. Our team can help you consider the next steps.'
+	},
+	'markets/industrial-manufacturing': {
+		eyebrow: 'Industrial & manufacturing',
+		title: 'Identification through every handoff.',
+		description:
+			'Plan tags and labels around supply chains, shipping, inventory, and process identification.',
+		heading: 'Plan the details.',
+		cards: [
+			[
+				'Materials in motion',
+				'Discuss concrete, brick, rebar, wire, and cable identification. Include handling, exposure, and attachment needs.',
+				'/contact',
+				'Discuss your application'
+			],
+			[
+				'Production & automotive',
+				'Bring your part identifiers, work-in-process records, and color-coded labeling requirements.',
+				'/contact',
+				'Discuss your application'
+			],
+			[
+				'Inventory & shipping',
+				'Connect consecutive numbering, barcodes, and readable product information across your workflow.',
+				'/contact',
+				'Discuss your application'
+			]
+		],
+		detailTitle: 'Confirm the complete application.',
+		detail:
+			'Share a sample or your requirements so our team can confirm materials, formats, and availability.',
+		detailHref: '/contact',
+		detailLabel: 'Contact our team',
+		cta: 'Tell us what you need.',
+		ctaText: 'Start with a short inquiry. We can work through the details together.'
+	},
+	'markets/healthcare': {
+		eyebrow: 'Healthcare',
+		title: 'Clear information for the care workflow.',
+		description: 'Discuss medical and hospital identification tags and labels for your process.',
+		heading: 'Plan the details.',
+		cards: [
+			[
+				'Equipment identification',
+				'Plan equipment and service records around the information your staff needs.',
+				'/contact',
+				'Discuss your application'
+			],
+			[
+				'Hospital workflows',
+				'Discuss supply, inventory, and process identification with matching references where needed.',
+				'/contact',
+				'Discuss your application'
+			],
+			[
+				'Sterilization-related applications',
+				'Share the actual process, temperatures, exposure, and required performance. Suitability must be confirmed; no sterilization performance is implied.',
+				'/contact',
+				'Discuss your application'
+			]
+		],
+		detailTitle: 'Confirm the complete application.',
+		detail:
+			'Share a sample or your requirements so our team can confirm materials, formats, and availability.',
+		detailHref: '/contact',
+		detailLabel: 'Contact our team',
+		cta: 'Tell us what you need.',
+		ctaText: 'Start with a short inquiry. We can work through the details together.'
+	},
+	'products/manifold-tags': {
+		eyebrow: 'Manifold tags',
+		title: 'Matching references. One connected set.',
+		description:
+			'Keep related information together with manifold tags for luggage, claim checks, and operational handoffs.',
+		heading: 'Plan the details.',
+		cards: [
+			[
+				'Luggage & guest services',
+				'Explore luggage tags and matching guest claim references.',
+				'/contact',
+				'Discuss your application'
+			],
+			[
+				'Claim checks',
+				'Discuss small umbrella tags, claim checks, and the number of parts your workflow needs.',
+				'/contact',
+				'Discuss your application'
+			],
+			[
+				'Numbered sets',
+				'Specify matching consecutive numbers, printed fields, and which part stays with each person or item.',
+				'/contact',
+				'Discuss your application'
+			]
+		],
+		detailTitle: 'Confirm the complete application.',
+		detail:
+			'Share a sample or your requirements so our team can confirm materials, formats, and availability.',
+		detailHref: '/contact',
+		detailLabel: 'Contact our team',
+		cta: 'Tell us what you need.',
+		ctaText: 'Start with a short inquiry. We can work through the details together.'
+	},
+	'products/ribbons': {
+		eyebrow: 'Labels & ribbons',
+		title: 'Plan the label and the printing together.',
+		description: 'Discuss general labels and ribbons around your printer and application.',
+		heading: 'Plan the details.',
+		cards: [
+			[
+				'General labels',
+				'Share the surface, adhesive needs, dimensions, exposure, and printed information.',
+				'/contact',
+				'Discuss your application'
+			],
+			[
+				'Ribbons',
+				'Provide your printer model and label stock so our team can confirm compatible ribbon options.',
+				'/contact',
+				'Discuss your application'
+			],
+			[
+				'Rug & garment identification',
+				'Discuss rug tags, garment tags and labels, attachment, and the handling conditions they need to withstand.',
+				'/contact',
+				'Discuss your application'
+			]
+		],
+		detailTitle: 'Confirm the complete application.',
+		detail:
+			'Share a sample or your requirements so our team can confirm materials, formats, and availability.',
+		detailHref: '/contact',
+		detailLabel: 'Contact our team',
+		cta: 'Tell us what you need.',
+		ctaText: 'Start with a short inquiry. We can work through the details together.'
+	},
+	'capabilities/finishing': {
+		eyebrow: 'Finishing',
+		title: 'Ready for the way you work.',
+		description:
+			'Plan reinforcement, attachment, shape, delivery format, and packaging as part of the finished piece.',
+		heading: 'Plan the details.',
+		cards: [
+			[
+				'Patching & attachments',
+				'Discuss barrel and round reinforcement, eyelets, wire, string, and elastic. ABTL selects the patch used; confirm compatibility with your stock.',
+				'/contact',
+				'Discuss your application'
+			],
+			[
+				'Die cutting & formats',
+				'Bring your shape and handling needs. Discuss die cutting, rolls, sheets, and fan-fold formats.',
+				'/contact',
+				'Discuss your application'
+			],
+			[
+				'Packaging',
+				'Discuss shrink-wrap and how finished pieces should be grouped for storage and use.',
+				'/contact',
+				'Discuss your application'
+			]
+		],
+		detailTitle: 'Confirm the complete application.',
+		detail:
+			'Share a sample or your requirements so our team can confirm materials, formats, and availability.',
+		detailHref: '/contact',
+		detailLabel: 'Contact our team',
+		cta: 'Tell us what you need.',
+		ctaText: 'Start with a short inquiry. We can work through the details together.'
 	}
 };

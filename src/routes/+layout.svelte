@@ -43,8 +43,6 @@
 
 	// consts
 	const footerClass = 'text-sm leading-relaxed';
-	// Capture request state during component initialization for async server rendering.
-	const initialPathname = page.url.pathname;
 
 	const mobileLinkClass =
 		'flex min-h-11 w-full items-center justify-start px-0 py-3 text-sm font-medium';
@@ -121,7 +119,7 @@
 	// $derived
 	const faviconHref = $derived(colorMode === 'dark' ? faviconDark : favicon);
 	const pageTitle = $derived(
-		createPageTitle(browser ? (page.shallow?.url ?? page.url).pathname : initialPathname)
+		createPageTitle(browser ? (page.shallow?.url ?? page.url).pathname : data.pathname)
 	);
 
 	// $effects

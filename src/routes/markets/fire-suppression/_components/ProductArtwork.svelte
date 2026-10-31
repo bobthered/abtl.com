@@ -98,7 +98,7 @@
 				YOUR COMPANY / YOUR INFORMATION
 			</Text>
 			<Text x="58" y="158" class="fill-white font-sans text-base font-semibold">
-				{product?.name.toUpperCase()}
+				{product?.id === 'e-light' ? 'EMERGENCY LIGHT RECORD' : product?.name.toUpperCase()}
 			</Text>
 			{#if product?.id === 'hmis'}
 				{#each [{ color: 'fill-blue-700', name: 'YOUR HEALTH INFORMATION' }, { color: 'fill-red-700', name: 'YOUR FLAMMABILITY INFORMATION' }, { color: 'fill-amber-400', name: 'YOUR PHYSICAL HAZARD INFORMATION' }, { color: 'fill-gray-100', name: 'YOUR PROTECTIVE EQUIPMENT INFORMATION' }] as row, index (row.name)}
@@ -188,7 +188,15 @@
 			{/if}
 		</G>
 	{:else}
-		<G class="drop-shadow-xl">
+		<!-- Relative visual comparison only; no unverified physical dimensions are implied. -->
+		<G
+			transform={collar.id === 'small'
+				? 'translate(240 240) scale(0.72) translate(-240 -240)'
+				: collar.id === 'medium'
+					? 'translate(240 240) scale(0.86) translate(-240 -240)'
+					: undefined}
+			class="drop-shadow-xl"
+		>
 			<Path
 				d="M240 72a168 168 0 1 0 0 336a168 168 0 1 0 0-336ZM240 176a64 64 0 1 1 0 128a64 64 0 1 1 0-128Z"
 				fill-rule="evenodd"

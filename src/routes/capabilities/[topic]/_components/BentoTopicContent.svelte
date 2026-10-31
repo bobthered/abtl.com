@@ -19,9 +19,9 @@
 	import ProcessPrintingContent from './ProcessPrinting/ProcessPrintingContent.svelte';
 	import ShippingContent from './ShippingContent/ShippingContent.svelte';
 	import type { Snippet } from 'svelte';
-	import StockColorContent from './StockColors/StockColorContent.svelte';
-	import StockSampleDialog from './StockColors/StockSampleDialog.svelte';
-	import StockTagExamples from './StockColors/StockTagExamples.svelte';
+	import StockColorContent from '../../../resources/stock-colors/_components/StockColors/StockColorContent.svelte';
+	import StockSampleDialog from '../../../resources/stock-colors/_components/StockColors/StockSampleDialog.svelte';
+	import StockTagExamples from '../../../resources/stock-colors/_components/StockColors/StockTagExamples.svelte';
 	import SyntheticContent from './SyntheticMaterials/SyntheticContent.svelte';
 	import type { Topic } from '#lib/data/topics.js';
 	import { twMerge } from 'tailwind-merge';
@@ -107,7 +107,7 @@
 			Bring full-color artwork to your tags and labels. Four-color process builds the image; our
 			eight-color capability brings that possibility to both the face and back.
 		{:else if topic.id === 'synthetic-materials'}
-			Tyvek, Valeron, Polyart, Tundra, and V-Max. Waterproof synthetic materials for outdoor tags,
+			Tyvek, Valeron, Polyart, Tundra, and V-Max. Discuss synthetic materials for tags and labels,
 			with the durability and attachment options to suit the work ahead.
 		{:else}This is a layout preview for {topic.description
 				.toLowerCase()

@@ -6,15 +6,26 @@ The initial backfill covers all 93 commits reachable from repository refs throug
 
 ## Unreleased
 
-<!-- pending-base: 4ebd6b8721ba8dc87db019870096575276bec727 -->
+<!-- pending-base: db56ab12120855fa360fa08dd996d0bcaabfdd96 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-fix: use tertiary for warehousing held-stock indicators
+feat: apply team feedback and add homepage comparisons
 
-Match the Held for later boxes and legend bar with the tertiary color in both themes. Reconcile the committed merchandise artwork and sizing changes in the changelog.
+Add independent, persisted homepage color and motion comparisons with shareable URLs and a documented manual review strategy. Use request data for server-rendered page titles to avoid homepage rendering failures.
+
+Move stock-color content into Resources with legacy redirects and updated navigation. Clarify About copy, consecutive numbering, synthetic tag and label uses, flood coating, stock reference guidance, and patch availability. Remove copper wire and synthetic patch illustrations.
+
+Expand industrial, healthcare, manifold, labels and ribbons, and finishing coverage. Highlight hospitality claim checks, add sprinkler examples and four-up shellfish previews, correct valet openings and e-light headings, distinguish collar previews, and leave XL purple availability unconfirmed.
+
+Update browser coverage and reconcile the committed warehousing color change in the changelog. New photography and unverified specifications remain outstanding.
 ```
+
+## 2026-10-31
+
+- **fix: use tertiary for warehousing held-stock indicators** (`db56ab1`)
+  Match the Held for later boxes and legend bar with the tertiary color in both themes. Reconcile the committed merchandise artwork and sizing changes in the changelog.
 
 ## 2026-10-26
 

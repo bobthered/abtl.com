@@ -43,8 +43,9 @@
 				</Div>
 				<Div class="pb-8">
 					<P class="text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-						A village in western New York. More than a century of making. Tags and labels that find
-						their way into working days across the country and around the world.
+						Allen-Bailey Tag &amp; Label has manufactured tags and labels since 1911. Based in the
+						village of Caledonia in western New York, we serve customers across the country and
+						around the world.
 					</P>
 					<Div class="mt-8 flex flex-wrap gap-4">
 						<A href="/contact" variants={['button.base']}>

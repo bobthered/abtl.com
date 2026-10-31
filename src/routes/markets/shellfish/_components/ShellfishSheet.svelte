@@ -7,8 +7,15 @@
 		area,
 		company,
 		heading,
+		isFourUp = false,
 		species
-	}: { area: string; company: string; heading: string; species: string } = $props();
+	}: {
+		area: string;
+		company: string;
+		heading: string;
+		isFourUp?: boolean;
+		species: string;
+	} = $props();
 </script>
 
 <Svg
@@ -27,7 +34,7 @@
 		class="fill-white stroke-gray-950/15 drop-shadow-xl"
 		data-shellfish-paper
 	/>
-	{#each [0, 1, 2, 3, 4, 5] as index (index)}
+	{#each isFourUp ? [0, 1, 2, 3] : [0, 1, 2, 3, 4, 5] as index (index)}
 		<G
 			transform={`translate(${76 + (index % 2) * 162} ${58 + Math.floor(index / 2) * 136})`}
 			data-shellfish-sheet-tag

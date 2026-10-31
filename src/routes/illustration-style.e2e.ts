@@ -6,7 +6,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 	}, testInfo) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' });
-		await page.goto('/capabilities/stock-colors', { waitUntil: 'domcontentloaded' });
+		await page.goto('/resources/stock-colors', { waitUntil: 'domcontentloaded' });
 		const reference = page.locator('[data-illustration-surface]');
 		await reference.scrollIntoViewIfNeeded();
 		const background = await reference.evaluate(

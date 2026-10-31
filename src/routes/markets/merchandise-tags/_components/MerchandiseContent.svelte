@@ -111,7 +111,7 @@
 								{selectedColor.name}
 							</Span>
 						</P>
-						<A href="/capabilities/stock-colors" class="mt-6 inline-flex">
+						<A href="/resources/stock-colors" class="mt-6 inline-flex">
 							<ActionLabel>Explore the stock-color collection</ActionLabel>
 						</A>
 					</Div>

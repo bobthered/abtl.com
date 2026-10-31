@@ -153,7 +153,8 @@
 					<P class="font-medium">Reinforcement where the pull begins.</P><P
 						class="mt-2 text-sm text-gray-600 dark:text-gray-300"
 					>
-						Available in all {stockColors.length} stock colors. Choose a color below to preview the patch.
+						Barrel and round patches reinforce the opening. Colors below are illustrative; ask us to
+						confirm available colors and compatibility. The patch used is selected by ABTL.
 					</P>
 				</Div>
 			</Div>

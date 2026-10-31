@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 for (const [route, count] of [
 	['/capabilities/attachments', 6],
-	['/capabilities/stock-colors', 1],
+	['/resources/stock-colors', 1],
 	['/capabilities/synthetic-materials', 1],
 	['/capabilities/variable-data', 2],
 	['/capabilities/shipping', 1],
@@ -93,7 +93,7 @@ test('future unmarked radio groups stagger labels and expose keyboard focus', as
 for (const colorScheme of ['light', 'dark'] as const) {
 	for (const [route, groupName] of [
 		['/capabilities/attachments', 'Patch stock color'],
-		['/capabilities/stock-colors', 'Preview stock colors']
+		['/resources/stock-colors', 'Preview stock colors']
 	] as const) {
 		test(`bare circular swatches show centered contrasting checks on ${route} in ${colorScheme}`, async ({
 			page

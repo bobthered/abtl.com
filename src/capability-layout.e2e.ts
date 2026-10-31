@@ -59,7 +59,7 @@ test('stock sample requests and the homepage topic dialog retain their controls'
 	page
 }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await page.goto('/capabilities/stock-colors', { waitUntil: 'domcontentloaded' });
+	await page.goto('/resources/stock-colors', { waitUntil: 'domcontentloaded' });
 	await expect(page.locator('[data-topic-ready]')).toHaveAttribute('data-topic-ready', 'true');
 	await page.getByRole('button', { name: 'Request Samples', exact: true }).click();
 	await expect(page.getByRole('dialog')).toBeVisible();

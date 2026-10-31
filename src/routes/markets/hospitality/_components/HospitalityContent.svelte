@@ -55,7 +55,8 @@
 	<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
 		From the first bag at the bell desk to the last item returned, thoughtful printed tags help keep
 		the guest experience moving. Plan your claim checks, service tags, and guest messages around the
-		way your property works.
+		way your property works. Manifold luggage tags keep matching references together; small umbrella
+		tags and claim checks help identify items at the desk.
 	</P>
 {/snippet}
 

@@ -35,7 +35,7 @@ export const topics: Topic[] = [
 	},
 	{
 		id: 'variable-data',
-		title: 'One design. A different story on every piece.',
+		title: 'Consecutive numbering. Connected records.',
 		description:
 			'Variable data tags and labels with barcodes, QR codes, sequential numbering, and personalization for mailings.',
 		preview: 'data'
@@ -51,7 +51,7 @@ export const topics: Topic[] = [
 		id: 'synthetic-materials',
 		title: 'Built to weather it.',
 		description:
-			'Waterproof synthetic tags for outdoor applications, with material and attachment options for the way you work.',
+			'Synthetic tags and labels, with flood-coating, material, and attachment details to discuss for your application.',
 		preview: 'weather'
 	},
 	{
@@ -77,4 +77,5 @@ export const findTopic = (slug: string) => {
 	);
 };
 
-export const topicHref = (topic: Topic) => `/capabilities/${topic.slug ?? topic.id}`;
+export const topicHref = (topic: Topic) =>
+	topic.id === 'colors' ? '/resources/stock-colors' : `/capabilities/${topic.slug ?? topic.id}`;
