@@ -9,6 +9,11 @@ for (const route of ['/markets/fire-suppression', '/capabilities/full-color-prin
 				page.locator('[data-fire-suppression-ready="true"], [data-topic-ready="true"]').first()
 			).toBeVisible();
 			const preview = page.locator('[data-flip-preview]');
+			await page
+				.locator('[data-product-study]')
+				.filter({ has: preview })
+				.getByRole('button', { name: 'Customize' })
+				.click();
 			await preview.scrollIntoViewIfNeeded();
 			const rotor = preview.locator('[data-flip-rotor]');
 			const rotation = () =>

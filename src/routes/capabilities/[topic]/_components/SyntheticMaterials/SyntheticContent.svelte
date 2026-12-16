@@ -10,6 +10,7 @@
 		H3,
 		H4,
 		P,
+		ProductStudy,
 		RadioChoice,
 		Range,
 		Section,
@@ -17,7 +18,7 @@
 		StockTag,
 		WeatherTag
 	} from '#lib/components';
-	import { Check, Droplets, Hand, Link, ShieldCheck, Wind } from '#lib/icons';
+	import { Check, Droplets, Hand, Link, Wind } from '#lib/icons';
 	import { ContentLayout } from '#lib/layouts';
 	import { floatIllustration } from '#lib/attachments';
 	import type { Snippet } from 'svelte';
@@ -57,12 +58,15 @@
 		data-synthetic-section="weather"
 		aria-labelledby="synthetic-weather-heading"
 	>
+		<H3
+			id="synthetic-weather-heading"
+			variants={['h2.variant.section']}
+			class="mb-10 scroll-mt-20 text-center"
+		>
+			Weather resistance
+		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-5">
-			<Div class="lg:col-span-2">
-				<P variants={['eyebrow']}>Durability starts with the stock</P>
-				<H3 id="synthetic-weather-heading" class="text-4xl sm:text-5xl">
-					The forecast changes.<Br />The job goes on.
-				</H3>
+			<Div class="order-last lg:col-span-2 lg:pl-10">
 				<P variants={['dialogBody']} class="mt-6">
 					A tag outside has more to contend with than a little rain. Handling, movement, and the way
 					it is attached all matter. Our waterproof synthetic materials give outdoor identification
@@ -99,21 +103,29 @@
 					</Div>
 				</Div>
 			</Div>
-			<Div variants={['illustration']} data-illustration-surface class="lg:col-span-3">
-				<Div class="absolute inset-x-6 top-6 z-10 flex items-center justify-between gap-4">
-					<Span class="text-xs font-medium tracking-widest uppercase">Out in the elements</Span>
-					<Span class="flex items-center gap-2 text-xs">
-						<Span
-							class={twMerge(
-								'size-1.5 rounded-full',
-								isStorm ? 'bg-secondary-500' : 'bg-primary-500'
-							)}
-						/>{isStorm ? 'Wind + rain' : 'A passing shower'}
-					</Span>
-				</Div>
-				<Div {@attach floatIllustration}>
-					<WeatherTag class="min-h-100 sm:min-h-128" isBackdropVisible={false} {windStrength} />
-				</Div>
+			<Div class="lg:col-span-3">
+				<ProductStudy
+					src="/images/studies/synthetic.webp"
+					alt="Water beading on an outdoor identification tag"
+					selection={JSON.stringify([windStrength])}
+				>
+					<Div variants={['illustration']} data-illustration-surface class="">
+						<Div class="absolute inset-x-6 top-6 z-10 flex items-center justify-between gap-4">
+							<Span class="text-xs font-medium tracking-widest uppercase">Out in the elements</Span>
+							<Span class="flex items-center gap-2 text-xs">
+								<Span
+									class={twMerge(
+										'size-1.5 rounded-full',
+										isStorm ? 'bg-secondary-500' : 'bg-primary-500'
+									)}
+								/>{isStorm ? 'Wind + rain' : 'A passing shower'}
+							</Span>
+						</Div>
+						<Div {@attach floatIllustration}>
+							<WeatherTag class="min-h-100 sm:min-h-128" isBackdropVisible={false} {windStrength} />
+						</Div>
+					</Div>
+				</ProductStudy>
 				<Div class="relative space-y-4 px-6 pb-6">
 					<P class="flex items-center justify-between gap-4 text-sm">
 						<Span class="flex items-center gap-2">
@@ -151,13 +163,15 @@
 		data-synthetic-section="materials"
 		aria-labelledby="synthetic-material-heading"
 	>
+		<H3
+			id="synthetic-material-heading"
+			variants={['h2.variant.section']}
+			class="mb-10 scroll-mt-20 text-center"
+		>
+			Compare materials
+		</H3>
 		<Div class="grid gap-4 lg:grid-cols-2">
-			<Div>
-				<P variants={['eyebrow']}>Five ways to go outside</P>
-				<H3 id="synthetic-material-heading" class="text-4xl sm:text-5xl">
-					Find your<Br />kind of tough.
-				</H3>
-			</Div>
+			<Div></Div>
 			<P variants={['dialogBody']} class="lg:self-end">
 				Plan synthetic tags and labels around their use. Ask about flood coating for a solid
 				background color on a synthetic material, and confirm the stock, ink coverage, and finish
@@ -185,34 +199,41 @@
 		<Div
 			class="mt-6 grid gap-4 overflow-hidden rounded-sm bg-gray-100 lg:grid-cols-5 dark:bg-gray-900"
 		>
-			<Div
-				variants={['illustration']}
-				data-illustration-surface
-				class="flex min-h-80 items-center justify-center p-8 lg:col-span-2"
+			<ProductStudy
+				src="/images/studies/pine.webp"
+				alt="Weather-exposed nursery tag"
+				selection={JSON.stringify([selectedMaterial])}
+				class="lg:col-span-2"
 			>
-				<Span class="absolute top-5 left-6 text-xs font-medium tracking-widest uppercase">
-					Material / 0{syntheticMaterials.indexOf(material) + 1}
-				</Span>
-				<Div {@attach floatIllustration} class="relative w-36">
-					<Div
-						class="relative w-full -rotate-6 drop-shadow-lg hover:rotate-0 motion-safe:transition-transform motion-safe:duration-500"
-					>
-						<StockTag isPatchVisible={false} class="w-full text-white" />
-						<Div class="absolute inset-x-4 top-1/3 text-gray-950">
-							<Span class="text-xs font-medium text-gray-950 dark:text-gray-950">
-								SYNTHETIC STOCK
-							</Span>
-							<P class="mt-3 text-2xl font-semibold text-gray-950 dark:text-gray-950">
-								{material.name}
-							</P>
-							<Span class="mt-4 block h-1 w-12 bg-primary-500" />
-							<P class="mt-4 text-xs text-gray-950 dark:text-gray-950">
-								Made for life<Br />out in the open.
-							</P>
+				<Div
+					variants={['illustration']}
+					data-illustration-surface
+					class="flex min-h-80 items-center justify-center p-8"
+				>
+					<Span class="absolute top-5 left-6 text-xs font-medium tracking-widest uppercase">
+						Material / 0{syntheticMaterials.indexOf(material) + 1}
+					</Span>
+					<Div {@attach floatIllustration} class="relative w-36">
+						<Div
+							class="relative w-full -rotate-6 drop-shadow-lg hover:rotate-0 motion-safe:transition-transform motion-safe:duration-500"
+						>
+							<StockTag class="w-full text-white" />
+							<Div class="absolute inset-x-4 top-1/3 text-gray-950">
+								<Span class="text-xs font-medium text-gray-950 dark:text-gray-950">
+									SYNTHETIC STOCK
+								</Span>
+								<P class="mt-3 text-2xl font-semibold text-gray-950 dark:text-gray-950">
+									{material.name}
+								</P>
+								<Span class="mt-4 block h-1 w-12 bg-primary-500" />
+								<P class="mt-4 text-xs text-gray-950 dark:text-gray-950">
+									Made for life<Br />out in the open.
+								</P>
+							</Div>
 						</Div>
 					</Div>
 				</Div>
-			</Div>
+			</ProductStudy>
 			<Div
 				class="flex flex-col justify-center p-6 sm:p-10 lg:col-span-3"
 				aria-live="polite"
@@ -268,28 +289,25 @@
 {/snippet}
 
 {#snippet callToAction()}
-	<Div><ShieldCheck class="size-8" aria-hidden="true" /></Div>
-	<P variants={['eyebrow']} class="text-gray-300 dark:text-gray-600">
-		Take the comparison into your own hands
-	</P>
-	<H2 class="max-w-3xl text-4xl font-light tracking-tight sm:text-5xl">
-		Feel the difference.<Br />Find the right fit.
+	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+		Request material samples.
 	</H2>
-	<P class="max-w-xl text-lg text-gray-300 dark:text-gray-600">
+	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		Request individual materials or a selection of synthetic samples. Tell us where your tags will
 		work and how they'll be attached.
 	</P>
-	<A
-		variants={['button.base', 'button.variant.large', 'button.variant.neutral']}
-		href={sampleHref}
-		data-synthetic-samples
-	>
+	<A variants={['button.base', 'button.variant.large']} href={sampleHref} data-synthetic-samples>
 		<ActionLabel>Request Synthetic Samples</ActionLabel>
 	</A>
 {/snippet}
 
 <Div data-synthetic-content>
 	<ContentLayout
+		chapters={[
+			['synthetic-weather-heading', 'Weather resistance'],
+			['synthetic-material-heading', 'Compare materials']
+		]}
+		image="/images/studies/synthetic.webp"
 		callToActionAttributes={{ 'data-synthetic-section': 'samples' }}
 		{callToAction}
 		{introduction}

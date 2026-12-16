@@ -9,7 +9,6 @@ test('About is a direct link after the sorted submenu sections', async ({ page }
 		'Products',
 		'Resources',
 		'About',
-		'Careers',
 		'News'
 	]);
 	expect(allNavigation.map((item) => item.label)).toEqual([
@@ -18,7 +17,6 @@ test('About is a direct link after the sorted submenu sections', async ({ page }
 		'Products',
 		'Resources',
 		'About',
-		'Careers',
 		'Contact',
 		'News'
 	]);
@@ -33,10 +31,17 @@ test('About is a direct link after the sorted submenu sections', async ({ page }
 		'/about'
 	);
 	await expect(nav.getByRole('button', { name: 'About', exact: true })).toHaveCount(0);
-	await nav.getByRole('button', { name: 'Capabilities', exact: true }).hover();
+	await expect(page.locator('footer a[href="/careers"]')).toHaveText('Careers');
 	const panel = page.locator('[data-nav-panel]:not([inert])');
-	for (const topic of topics)
+	for (const topic of topics) {
+		await nav
+			.getByRole('button', {
+				name: topic.id === 'colors' ? 'Resources' : 'Capabilities',
+				exact: true
+			})
+			.hover();
 		await expect(panel.locator(`a[href="${topicHref(topic)}"]`)).toBeVisible();
+	}
 });
 
 test('capability pages and all legacy namespaces resolve directly', async ({ request }) => {
@@ -44,7 +49,7 @@ test('capability pages and all legacy namespaces resolve directly', async ({ req
 		const canonical = topicHref(topic);
 		const response = await request.get(canonical);
 		expect(response.status()).toBe(200);
-		expect(await response.text()).toContain(topic.title);
+		expect(await response.text()).toContain(topic.title.replaceAll('&', '&amp;'));
 		for (const prefix of ['about', 'tags']) {
 			const old = await request.get(`/${prefix}/${topic.slug ?? topic.id}?source=legacy`, {
 				maxRedirects: 0

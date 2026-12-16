@@ -126,9 +126,9 @@ export const milestones = [
 			'From our home in Caledonia, New York, we produce stock and custom tags and labels for the way businesses identify, organize, and communicate. More than a century after those first nursery stakes, the next application could be yours.',
 		photo: {
 			src: '/images/about/tag-cord-reel-editorial-wide.webp',
-			alt: 'AI-enhanced and extended owner-provided photo of an orange cord reel, yellow guide pulley and white strung tags on a workshop bench',
-			width: 1200,
-			height: 667
+			alt: 'AI-generated illustration of an orange cord reel with a reinforced paper tag in a print shop',
+			width: 832,
+			height: 431
 		}
 	}
 ] as const;

@@ -1,20 +1,7 @@
 <script lang="ts">
 	// Imports
-	import {
-		A,
-		ActionLabel,
-		BentoPreview,
-		Button,
-		Container,
-		Div,
-		H1,
-		H2,
-		H3,
-		P,
-		Section,
-		Skeleton
-	} from '#lib/components';
 	import AttachmentsContent from '../../attachments/_components/AttachmentsContent.svelte';
+	import { Container, Div, H1, H2, H3, P, Section } from '#lib/components';
 	import { onMount } from 'svelte';
 	import ProcessPrintingContent from './ProcessPrinting/ProcessPrintingContent.svelte';
 	import ShippingContent from './ShippingContent/ShippingContent.svelte';
@@ -28,32 +15,12 @@
 	import VariableDataContent from './VariableData/VariableDataContent.svelte';
 	import WarehousingContent from './Warehousing/WarehousingContent.svelte';
 
-	// consts
-	const detailSections = ['Options at a glance', 'Examples & applications', 'Planning your order'];
-
 	// $props()
-	let {
-		isStandalone = false,
-		onClose,
-		topic
-	}: { isStandalone?: boolean; onClose?: () => void; topic: Topic } = $props();
+	let { isStandalone = false, topic }: { isStandalone?: boolean; topic: Topic } = $props();
 
 	// $state
 	let isReady = $state(false);
 	let isSamplesVisible = $state(false);
-
-	// $derived
-	const isDetailedTopic = $derived(
-		[
-			'attachments',
-			'colors',
-			'shipping',
-			'variable-data',
-			'warehousing',
-			'full-color-printing',
-			'synthetic-materials'
-		].includes(topic.id)
-	);
 
 	// $effects
 	onMount(() => {
@@ -62,7 +29,7 @@
 </script>
 
 {#snippet constrained(children: Snippet)}
-	{#if isStandalone && isDetailedTopic}
+	{#if isStandalone}
 		<Container>{@render children()}</Container>
 	{:else}
 		{@render children()}
@@ -71,19 +38,7 @@
 
 {#snippet introduction()}
 	<P variants={['eyebrow']}>
-		{topic.id === 'colors'
-			? 'Stock tag colors'
-			: topic.id === 'shipping'
-				? 'Shipping & reach'
-				: topic.id === 'variable-data'
-					? 'Variable data'
-					: topic.id === 'warehousing'
-						? 'Warehousing & releases'
-						: topic.id === 'full-color-printing'
-							? 'Four-color process printing'
-							: topic.id === 'synthetic-materials'
-								? 'Synthetic tag materials'
-								: 'Content preview'}
+		{topic.id === 'colors' ? 'Resources' : 'Capabilities'}
 	</P>
 	{#if isStandalone}
 		<H1 id="bento-dialog-heading" variants={['h2.variant.section']}>{topic.title}</H1>
@@ -109,16 +64,13 @@
 		{:else if topic.id === 'synthetic-materials'}
 			Tyvek, Valeron, Polyart, Tundra, and V-Max. Discuss synthetic materials for tags and labels,
 			with the durability and attachment options to suit the work ahead.
-		{:else}This is a layout preview for {topic.description
-				.toLowerCase()
-				.replace(/^explore /, '')
-				.replace(/\.$/, '')}. Product details, examples, and artwork will be added here.{/if}
+		{:else}{topic.description}{/if}
 	</P>
 {/snippet}
 
 {#snippet examplesIntroduction()}
 	<Div class="border-t border-gray-200 pt-12 sm:pt-16 dark:border-gray-800" data-color-divider />
-	<H3 id="stock-examples-heading" class="text-3xl sm:text-4xl">Color, out in the world.</H3>
+	<H3 id="stock-examples-heading" class="scroll-mt-20 text-4xl">Printed examples</H3>
 	<P variants={['dialogBody']} class="mt-4">
 		Illustrative examples of stock colors at work, from the parts shelf to the service bench.
 	</P>
@@ -143,15 +95,7 @@
 	</Section>
 {/snippet}
 
-<Div data-topic-ready={isReady} class={isDetailedTopic || isStandalone ? '' : 'pt-12 sm:pt-20'}>
-	{#if !isDetailedTopic}<Div class="pb-12 sm:pb-16" data-topic-introduction>
-			{@render constrained(introduction)}
-		</Div>{/if}
-	{#if !isDetailedTopic}
-		<Div class="group my-12 rounded-sm bg-gray-100 p-8 sm:p-12 dark:bg-gray-950">
-			<BentoPreview kind={topic.preview} isDialogPreview />
-		</Div>
-	{/if}
+<Div data-topic-ready={isReady}>
 	{#if topic.id === 'attachments'}
 		<AttachmentsContent {isStandalone} />
 	{:else if topic.id === 'colors'}
@@ -171,47 +115,6 @@
 		<ProcessPrintingContent {introduction} {isStandalone} />
 	{:else if topic.id === 'synthetic-materials'}
 		<SyntheticContent {introduction} {isStandalone} />
-	{:else}
-		{#each detailSections as title, index (title)}
-			<Section
-				aria-labelledby={`bento-detail-${index}`}
-				variants={['dialogSection']}
-				class="grid gap-4 lg:grid-cols-2"
-			>
-				<Div class="space-y-6">
-					<H3 id={`bento-detail-${index}`} class="text-2xl font-medium tracking-tight">{title}</H3>
-					{#each [0, 1, 2] as line (line)}
-						<Div class="space-y-3" aria-hidden="true">
-							<Skeleton variants={['bento']} class="h-3 w-full" />
-							<Skeleton variants={['bento']} class="h-3 w-5/6" />
-							<Skeleton variants={['bento']} class="h-3 w-2/3" />
-						</Div>
-					{/each}
-				</Div>
-				<Skeleton variants={['bento']} class="min-h-64 rounded-sm" />
-			</Section>
-		{/each}
-	{/if}
-	{#if !isDetailedTopic}
-		<Section
-			variants={['dialogSection']}
-			class="flex flex-wrap items-center gap-4"
-			aria-label="Discuss this topic"
-		>
-			<A
-				href={`mailto:sales@abtl.com?subject=${encodeURIComponent(topic.title)}`}
-				variants={['button.base']}
-			>
-				<ActionLabel>Discuss your project</ActionLabel>
-			</A>
-			{#if onClose}
-				<Button variants={['ghost']} onclick={onClose}>Back to possibilities</Button>
-			{:else}
-				<A href="/#possibilities" variants={['button.base', 'button.variant.ghost']}>
-					Back to possibilities
-				</A>
-			{/if}
-		</Section>
 	{/if}
 </Div>
 

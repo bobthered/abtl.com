@@ -22,7 +22,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			{ timeout: 60000 }
 		);
 		const introduction = page.getByRole('heading', { level: 1 }).locator('..');
-		await expect(introduction.locator('a, button, input')).toHaveCount(0);
+		await expect(introduction.locator('nav a')).toHaveCount(5);
 		const colors = page.getByRole('radiogroup', { name: 'Patch stock color' });
 		await expect(colors.getByRole('radio')).toHaveCount(stockColors.length);
 		for (const color of stockColors) {

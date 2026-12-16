@@ -71,7 +71,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await elasticGroup.getByRole('radio', { name: 'Black', exact: true }).focus();
 			await elasticGroup.getByRole('radio', { name: 'Black', exact: true }).press('ArrowRight');
 			await expect(elasticGroup.getByRole('radio', { name: 'White', exact: true })).toBeChecked();
-			await expect(page.locator('[data-content-cta] a')).toHaveAttribute('href', '/contact');
+			await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
+				'href',
+				'/contact#contact-inquiry'
+			);
 			expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
 				true
 			);
@@ -97,6 +100,9 @@ test('beverage defaults render without JavaScript', async ({ browser }) => {
 	await expect(page.getByRole('radio', { name: 'Coastal', exact: true })).toBeChecked();
 	await expect(page.locator('[data-beer-title]')).toHaveText('TIDE LINE');
 	await expect(page.locator('[data-growler-tag]')).toHaveCount(1);
-	await expect(page.locator('[data-content-cta] a')).toHaveAttribute('href', '/contact');
+	await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
+		'href',
+		'/contact#contact-inquiry'
+	);
 	await context.close();
 });

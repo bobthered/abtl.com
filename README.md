@@ -76,16 +76,6 @@ npm run build
 
 You can preview the production build with `npm run preview`.
 
-## Stock color tile previews
+## Homepage and sample tools
 
-The color tile uses `StockTagColumns`: independently shuffled stock palettes in six
-seamlessly looping columns (four visible on small screens). Odd columns travel down
-and even columns travel up. Hovering or focusing the tile smoothly accelerates the
-columns to 2.5x speed and zooms the tag field in by 5%, then eases back on exit. A top fade protects the title. Motion pauses offscreen,
-when the document is hidden, and for reduced-motion preferences.
-
-The original fan preview and its theme variants remain available: change the colors
-topic's `preview` from `columns` to `fan` in `BentoSection/topics.ts` to restore it.
-
-The stock color page lives at `/tags/stock-colors`. Its internal topic ID remains
-`colors` for dialog state; `/tags/colors` redirects permanently to the new route.
+The homepage introduces products and markets, links to articles and includes a searchable directory. [Work](/work) includes the photo gallery, illustrative brand stories, a four-ink printing demonstration and a two-sided tag studio. Visitors can save a sample and carry their selections into a quote. The Work product grid links directly to product pages and the [stock color studio](/resources/stock-colors). The studio supports color previews, front and back artwork, and sample requests. See [the design review](HOMEPAGE-REVIEW.md) for the new browsing flow and visual checks.

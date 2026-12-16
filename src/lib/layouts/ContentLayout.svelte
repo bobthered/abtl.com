@@ -1,19 +1,24 @@
 <script lang="ts">
 	// Imports
-	import { Container, Div, Section } from '#lib/components';
+	import { A, Container, Div, Img, Nav, Section, Span } from '#lib/components';
+	import { ArrowDownRight } from '#lib/icons';
 	import type { Snippet } from 'svelte';
 
 	// $props()
 	let {
 		callToAction,
 		callToActionAttributes = {},
+		chapters,
 		children,
+		image,
 		introduction,
 		isStandalone = true
 	}: {
 		callToAction: Snippet;
 		callToActionAttributes?: Record<string, string>;
+		chapters: [string, string][];
 		children: Snippet;
+		image: string;
 		introduction: Snippet;
 		isStandalone?: boolean;
 	} = $props();
@@ -22,12 +27,40 @@
 <Div data-content-layout>
 	{#if isStandalone}
 		<Section variants={['surface']} data-content-title>
-			<Container class="py-12 sm:py-16 lg:py-28" data-topic-introduction>
-				{@render introduction()}
+			<Container class="grid items-center gap-4 pt-8 pb-12 lg:grid-cols-[1.08fr_1fr] lg:py-16">
+				<Div
+					data-topic-introduction
+					class="py-6 lg:pr-12 [&_h1]:text-5xl [&_h1]:leading-none [&_h1]:tracking-[-0.065em] sm:[&_h1]:text-6xl xl:[&_h1]:text-7xl [&_p]:max-w-xl"
+				>
+					{@render introduction()}
+					<Nav
+						aria-label="On this page"
+						class="mt-9 flex flex-wrap items-start gap-x-5 gap-y-2 border-t border-gray-200 pt-4 dark:border-gray-700"
+					>
+						{#each chapters as [id, label], index (id)}
+							<A
+								href={`#${id}`}
+								variants={['accent']}
+								class="group flex min-h-10 items-center gap-2 text-sm font-medium"
+							>
+								<Span aria-hidden="true" class="font-mono text-xs text-gray-500 dark:text-gray-400">
+									0{index + 1}
+								</Span>{label}<ArrowDownRight
+									class="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:translate-y-0.5"
+									aria-hidden="true"
+								/>
+							</A>
+						{/each}
+					</Nav>
+				</Div><Img
+					src={image}
+					alt=""
+					class="aspect-5/4 w-full rounded-sm object-cover object-[50%_15%] sm:aspect-[1.85] lg:aspect-square"
+				/>
 			</Container>
 		</Section>
 	{:else}
-		<Div class="pt-12 pb-12 sm:pt-20 sm:pb-16" data-topic-introduction>
+		<Div class="py-14" data-topic-introduction>
 			{@render introduction()}
 		</Div>
 	{/if}
@@ -38,7 +71,9 @@
 		class={isStandalone ? '' : '-mx-6 sm:-mx-8 lg:-mx-16'}
 		data-content-cta
 	>
-		<Container class="flex flex-col items-center gap-6 text-center">
+		<Container
+			class="grid items-center gap-4 text-left md:grid-cols-2 [&_a]:mt-4 [&_a]:w-fit md:[&_a]:col-start-2 [&_button]:w-fit md:[&_button]:col-start-2 [&_h2]:text-4xl [&_h2]:font-medium md:[&_h2]:row-span-2 md:[&_h2]:pr-12 [&_p]:mb-0"
+		>
 			{@render callToAction()}
 		</Container>
 	</Section>

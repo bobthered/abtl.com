@@ -3,13 +3,13 @@
 	import {
 		A,
 		ActionLabel,
-		Br,
 		Container,
 		Div,
 		FlipPreview,
 		H1,
 		H2,
 		P,
+		ProductStudy,
 		RadioChoice,
 		Section
 	} from '#lib/components';
@@ -49,52 +49,62 @@
 
 {#snippet introduction()}
 	<P variants={['eyebrow']}>Markets / Beverage</P>
-	<H1 variants={['h2.variant.section']}>The first impression.<Br />Before the first pour.</H1>
+	<H1 variants={['h2.variant.section']}>Beverage labels &amp; hang tags</H1>
 	<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-		Craft beer can labels, elastic growler tags, and wine labels. Bring your beverage identity into
-		the details people see, pick up, and take home.
+		A can goes from the filling line to the cooler. A growler comes back for a refill. Compare a
+		printed wrap, a removable neck tag and a wine label on glass.
 	</P>
 {/snippet}
 
 {#snippet callToAction()}
-	<P variants={['eyebrow']} class="text-gray-300 dark:text-gray-600">
-		Give your next pour a presence
-	</P>
-	<H2 class="max-w-3xl text-4xl font-light tracking-tight sm:text-5xl">
-		Your beverage.<Br />Your story, carried through.
-	</H2>
-	<P class="max-w-xl text-lg text-gray-300 dark:text-gray-600">
+	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">Plan your next label.</H2>
+	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		Send your artwork, a container sample, or the tag you have in mind. We'll work through shape,
 		print layout, application conditions, and attachments for your project.
 	</P>
-	<A href="/contact" variants={['button.base', 'button.variant.large', 'button.variant.neutral']}>
+	<A href="/contact#contact-inquiry" variants={['button.base', 'button.variant.large']}>
 		<ActionLabel>Plan your beverage project</ActionLabel>
 	</A>
 {/snippet}
 
 <Div data-beverage-ready={isReady}>
-	<ContentLayout {callToAction} {introduction}>
+	<ContentLayout
+		chapters={[
+			['beverage-beer', 'Can labels'],
+			['beverage-growlers', 'Growler tags'],
+			['beverage-wine', 'Wine labels']
+		]}
+		image="/images/products/terra.webp"
+		{callToAction}
+		{introduction}
+	>
 		<Section
 			id="beverage-beer"
 			variants={['surfaceAlternate']}
 			aria-labelledby="beverage-beer-heading"
 		>
-			<Container class="py-12 sm:py-16">
-				<Div class="grid items-center gap-4 lg:grid-cols-2">
-					<Div variants={['illustration']} class="h-144 p-6 sm:h-160" data-beer-preview>
-						<Div {@attach floatIllustration} class="size-full">
-							<BeerArtwork
-								concept={beerConcept.id}
-								isFlat={beerView === 'flat'}
-								title={beerConcept.title}
-							/>
+			<Container class="py-16 lg:py-24">
+				<H2 id="beverage-beer-heading" variants={['section']} class="mb-10 text-left">
+					Can labels
+				</H2>
+				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
+					<ProductStudy
+						src="/images/studies/can.webp"
+						alt="Craft beer can with a coastal label"
+						selection={JSON.stringify([beerConceptId, beerView])}
+						class="lg:sticky lg:top-24"
+					>
+						<Div variants={['illustration']} class="h-144 p-6 sm:h-160" data-beer-preview>
+							<Div {@attach floatIllustration} class="size-full">
+								<BeerArtwork
+									concept={beerConcept.id}
+									isFlat={beerView === 'flat'}
+									title={beerConcept.title}
+								/>
+							</Div>
 						</Div>
-					</Div>
-					<Div class="py-6 lg:pl-12">
-						<P variants={['eyebrow']}>01 / Craft beer can labels</P>
-						<H2 id="beverage-beer-heading" class="text-4xl font-light sm:text-5xl">
-							A fresh release.<Br />An unmistakable identity.
-						</H2>
+					</ProductStudy>
+					<Div class="py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 							We've produced beer can labels for craft brewers. Whether you're building a core range
 							or giving a seasonal release its own look, make the artwork part of what draws people
@@ -151,13 +161,12 @@
 			variants={['surface']}
 			aria-labelledby="beverage-growlers-heading"
 		>
-			<Container class="py-12 sm:py-16">
-				<Div class="grid items-center gap-4 lg:grid-cols-2">
-					<Div class="py-6 lg:pr-12">
-						<P variants={['eyebrow']}>02 / Growler tags with elastic</P>
-						<H2 id="beverage-growlers-heading" class="text-4xl font-light sm:text-5xl">
-							From the taproom.<Br />With a detail that travels.
-						</H2>
+			<Container class="py-16 lg:py-24">
+				<H2 id="beverage-growlers-heading" variants={['section']} class="mb-10 text-left">
+					Growler tags
+				</H2>
+				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
+					<Div class="order-last py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 							Add a tag around the growler neck with elastic. Give your brewery identity, the brew
 							name, and a fill reference a place of their own, or use the space for a message from
@@ -208,11 +217,18 @@
 							for required container labeling.
 						</P>
 					</Div>
-					<Div variants={['illustration']} class="h-144 p-6 sm:h-160" data-growler-preview>
-						<Div {@attach floatIllustration} class="size-full">
-							<GrowlerArtwork {elastic} isDetail={growlerView === 'detail'} />
+					<ProductStudy
+						src="/images/studies/growler.webp"
+						alt="Neck tag on a glass growler"
+						selection={JSON.stringify([elastic, growlerView])}
+						class="lg:sticky lg:top-24"
+					>
+						<Div variants={['illustration']} class="h-144 p-6 sm:h-160" data-growler-preview>
+							<Div {@attach floatIllustration} class="size-full">
+								<GrowlerArtwork {elastic} isDetail={growlerView === 'detail'} />
+							</Div>
 						</Div>
-					</Div>
+					</ProductStudy>
 				</Div>
 			</Container>
 		</Section>
@@ -222,21 +238,27 @@
 			variants={['surfaceAlternate']}
 			aria-labelledby="beverage-wine-heading"
 		>
-			<Container class="py-12 sm:py-16">
-				<Div class="grid items-center gap-4 lg:grid-cols-2">
-					<Div variants={['illustration']} class="h-144 p-6 sm:h-160" data-wine-preview>
-						<FlipPreview bind:isBack={isWineBack}>
-							{#snippet artwork(isReverseVisible: boolean)}<WineArtwork
-									concept={wineConcept.id}
-									isBack={isReverseVisible}
-								/>{/snippet}
-						</FlipPreview>
-					</Div>
-					<Div class="py-6 lg:pl-12">
-						<P variants={['eyebrow']}>03 / Wine labels</P>
-						<H2 id="beverage-wine-heading" class="text-4xl font-light sm:text-5xl">
-							Set the tone.<Br />Let the story unfold.
-						</H2>
+			<Container class="py-16 lg:py-24">
+				<H2 id="beverage-wine-heading" variants={['section']} class="mb-10 text-left">
+					Wine labels
+				</H2>
+				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
+					<ProductStudy
+						src="/images/studies/wine.webp"
+						alt="Printed wine label on glass"
+						selection={JSON.stringify([wineConceptId])}
+						class="lg:sticky lg:top-24"
+					>
+						<Div variants={['illustration']} class="h-144 p-6 sm:h-160" data-wine-preview>
+							<FlipPreview bind:isBack={isWineBack}>
+								{#snippet artwork(isReverseVisible: boolean)}<WineArtwork
+										concept={wineConcept.id}
+										isBack={isReverseVisible}
+									/>{/snippet}
+							</FlipPreview>
+						</Div>
+					</ProductStudy>
+					<Div class="py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 							A wine label can introduce the name, establish a visual character, and leave room for
 							the story on the reverse. Explore two design directions, then turn the example over to

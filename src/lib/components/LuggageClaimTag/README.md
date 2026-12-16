@@ -1,6 +1,6 @@
 # LuggageClaimTag
 
-Shared six-label luggage ticket and master claim stub based on the owner-supplied variable-data artwork. The native viewBox is 180 x 648. Header ends at y=88; labels start at 88, 160, 232, 304, 376, and 448; the stub starts at y=504. These are artwork coordinates, not physical dimensions.
+Shared six-label luggage ticket and master claim stub based on the owner-supplied variable-data artwork. The 180 x 360 tag has straight clipped shoulders. Its source artwork uses a 180 x 648 coordinate system. The preview places the six original label regions in two columns at half scale and moves the intact stub up by 288 units. Header ends at y=88; labels start at 88, 160, 232, 304, 376, and 448; the stub starts at y=504. These are artwork coordinates, not physical dimensions.
 
 `stock.svg` contains only the original stock outline and reinforcement paths. The default paper is white with reinforcement. Supply a `background` snippet to retain an existing printed template, as VariableDataTag does; its template, records, and generated barcode assets stay owned by that route.
 

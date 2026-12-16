@@ -4,21 +4,17 @@ import sharp from 'sharp';
 test.use({ launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } });
 
 for (const colorScheme of ['light', 'dark'] as const) {
-	test(`shipping bento land remains visible at every slot width in ${colorScheme} mode`, async ({
+	test(`shipping globe land remains visible at every screen width in ${colorScheme} mode`, async ({
 		page
 	}) => {
 		await page.setViewportSize({ width: 1440, height: 1000 });
 		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-		await page.goto('/');
-		await expect(page.locator('[data-bento-ready="true"]')).toBeVisible();
-		const tile = page.locator('[data-bento-topic="shipping"]');
-		await tile.scrollIntoViewIfNeeded();
-		await expect(tile.locator('[data-globe-ready=true]')).toBeVisible({ timeout: 60000 });
-		for (const span of [2, 4, 6]) {
-			await tile.evaluate((element, span) => {
-				element.classList.remove('lg:col-span-2', 'lg:col-span-4', 'lg:col-span-6');
-				element.classList.add(`lg:col-span-${span}`);
-			}, span);
+		await page.goto('/capabilities/shipping');
+		const tile = page.locator('main');
+		for (const width of [390, 820, 1440]) {
+			await page.setViewportSize({ width, height: 940 });
+			await tile.locator('[data-shipping-globe]').scrollIntoViewIfNeeded();
+			await expect(tile.locator('[data-globe-ready=true]')).toBeVisible({ timeout: 60000 });
 			const canvas = tile.locator('[data-shipping-globe] canvas');
 			await expect
 				.poll(() =>
@@ -26,7 +22,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				)
 				.toBe(true);
 			const screenshot = await canvas.screenshot({
-				path: `test-results/shipping-${colorScheme}-${span}.png`
+				path: `test-results/shipping-${colorScheme}-${width}.png`
 			});
 			const { data, info } = await sharp(screenshot)
 				.removeAlpha()

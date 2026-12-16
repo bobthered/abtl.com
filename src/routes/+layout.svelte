@@ -5,19 +5,23 @@
 		A,
 		Button,
 		Container,
+		Dialog,
 		Div,
 		Footer,
+		H2,
 		Header,
-		Img,
 		Logo,
 		Nav,
 		P,
 		Popover,
+		SearchField,
 		ShopNavigation,
 		SiteNavigation,
+		Span,
 		ThemeComparison
 	} from '#lib/components';
 	import { allNavigation, mobileNavigation } from '#lib/data/navigation.js';
+	import { ArrowRight, ArrowUp, ChevronDown, Menu, Minus, Plus, Search, X } from '#lib/icons';
 	import {
 		backgroundImages,
 		scrollReveal,
@@ -25,12 +29,13 @@
 		setScrollRevealNavigation
 	} from '#lib/attachments';
 	import { browser } from '$app/env';
-	import { ChevronDown, Menu, X } from '#lib/icons';
 	import type { ComponentProps } from 'svelte';
+	import { contactDetails } from '#lib/data/contact.js';
 	import { createPageTitle } from '#lib/pageTitle.js';
 	import { fade, slide } from 'svelte/transition';
 	import favicon from '#lib/assets/favicon.svg';
 	import faviconDark from '#lib/assets/favicon-dark.svg';
+	import { goto } from '$app/navigation';
 	import { initializeTheme } from '#lib/theme.js';
 	import type { LayoutProps } from './$types';
 	import { onMount } from 'svelte';
@@ -43,13 +48,62 @@
 	type ColorMode = 'dark' | 'light';
 
 	// consts
-	const footerClass = 'text-sm leading-relaxed';
-
+	const footerClass =
+		'justify-start py-1 text-sm font-normal text-gray-600 hover:text-black dark:text-gray-300 dark:hover:text-white';
+	const footerGroups = [
+		{
+			title: 'Company',
+			links: [
+				{ href: '/about', label: 'About us' },
+				{ href: '/work', label: 'Our work' },
+				{ href: '/news', label: 'News' },
+				{ href: '/careers', label: 'Careers' },
+				{ href: '/contact', label: 'Contact' }
+			]
+		},
+		{ title: 'Explore', links: allNavigation.filter((item) => item.children.length) },
+		{
+			title: 'Connect',
+			links: [
+				{ href: '/contact#contact-inquiry', label: 'Get a quote' },
+				{ href: '/resources/stock-colors', label: 'Request samples' },
+				{ href: 'https://www.linkedin.com/company/abtaglabel', label: 'LinkedIn' }
+			]
+		}
+	];
 	const mobileLinkClass =
-		'flex min-h-11 w-full items-center justify-start px-0 py-3 text-sm font-medium';
-
-	const siteFrameClass =
-		'[--site-header-height:calc(var(--spacing)*24+1px)] sm:[--site-header-height:calc(var(--spacing)*26+1px)] lg:[--site-header-height:calc(var(--spacing)*34+1px)]';
+		'flex min-h-12 w-full items-center justify-start px-0 py-4 text-xl font-medium';
+	const pages = [
+		...allNavigation.flatMap(({ href, label, description, children }) => [
+			{ href, label, description },
+			...children
+		]),
+		{ href: '/careers', label: 'Careers', description: 'jobs' },
+		{ href: '/work#studio', label: 'Tag studio', description: 'personalize a tag' },
+		{ href: '/sign-in', label: 'Sign in', description: 'Order online' }
+	];
+	const searchGroups = [
+		{
+			title: 'Markets',
+			items: pages.filter((item) =>
+				['/markets/beverage', '/markets/merchandise-tags', '/markets/tree-tags'].includes(item.href)
+			)
+		},
+		{
+			title: 'Popular topics',
+			items: pages.filter((item) =>
+				[
+					'/products/labels',
+					'/products/tags',
+					'/resources/artwork',
+					'/work#studio',
+					'/capabilities/attachments',
+					'/resources/stock-colors'
+				].includes(item.href)
+			)
+		}
+	];
+	const siteFrameClass = '[--site-header-height:4.5625rem]';
 
 	// helpers
 	const initializeFaviconTheme = () => {
@@ -84,6 +138,42 @@
 		return () => preference.removeEventListener('change', updatePreference);
 	};
 
+	// $props()
+	let { children, data }: LayoutProps = $props();
+
+	// $state
+	let colorMode = $state<ColorMode>('light');
+	let isGroupOpen = $state<Record<number, boolean>>({});
+	let isMenuVisible = $state(false);
+	let isMobileSubmenuVisible = $state<Record<string, boolean>>({});
+	let isNavigationVisible = $state(false);
+	let isReducedMotion = $state(false);
+	let isSearchVisible = $state(false);
+	let query = $state('');
+	let searchForm = $state<HTMLFormElement | null>(null);
+	let scrollY = $state(0);
+
+	// $derived
+	const faviconHref = $derived(colorMode === 'dark' ? faviconDark : favicon);
+	const isOverImage = $derived(page.url.pathname === '/' && scrollY <= 8);
+	const matches = $derived.by(() => {
+		const term = query.toLowerCase().trim();
+		if (!term) return [];
+		return pages
+			.filter((item) =>
+				(item.label + ' ' + item.description + ' ' + item.href).toLowerCase().includes(term)
+			)
+			.sort(
+				(a, b) =>
+					Number(b.label.toLowerCase().includes(term)) -
+					Number(a.label.toLowerCase().includes(term))
+			);
+	});
+	const pageTitle = $derived(
+		createPageTitle(browser ? (page.shallow?.url ?? page.url).pathname : data.pathname)
+	);
+
+	// $effects
 	onNavigate(() => {
 		setScrollRevealNavigation(true);
 		setBackgroundImagesNavigation(true);
@@ -94,36 +184,16 @@
 	});
 
 	initializeTheme();
+	$effect(() => {
+		if (!isSearchVisible || !searchForm) return;
+		const form = searchForm;
+		const frame = requestAnimationFrame(() => form.querySelector('input')?.focus());
+		return () => cancelAnimationFrame(frame);
+	});
 	onMount(initializeFaviconTheme);
 	onMount(initializeMenuBreakpoint);
 	onMount(initializeMotionPreference);
-	onMount(() => {
-		const updateScroll = () => {
-			isScrolled = window.scrollY > 0;
-		};
-		updateScroll();
-		window.addEventListener('scroll', updateScroll, { passive: true });
-		return () => window.removeEventListener('scroll', updateScroll);
-	});
 
-	// $props()
-	let { children, data }: LayoutProps = $props();
-
-	// $state
-	let colorMode = $state<ColorMode>('light');
-	let isMenuVisible = $state(false);
-	let isMobileSubmenuVisible = $state<Record<string, boolean>>({});
-	let isNavigationVisible = $state(false);
-	let isReducedMotion = $state(false);
-	let isScrolled = $state(false);
-
-	// $derived
-	const faviconHref = $derived(colorMode === 'dark' ? faviconDark : favicon);
-	const pageTitle = $derived(
-		createPageTitle(browser ? (page.shallow?.url ?? page.url).pathname : data.pathname)
-	);
-
-	// $effects
 	$effect(() => {
 		if (!isMenuVisible) {
 			isNavigationVisible = false;
@@ -147,6 +217,7 @@
 	});
 </script>
 
+<svelte:window bind:scrollY />
 <svelte:head>
 	<title>{pageTitle}</title>
 	<link rel="icon" type="image/svg+xml" sizes="any" href={faviconHref} />
@@ -159,45 +230,72 @@
 >
 	Skip to content
 </A>
-<Div
-	{@attach backgroundImages}
-	{@attach scrollReveal}
-	class={twMerge(
-		siteFrameClass,
-		isScrolled ? 'lg:[--site-header-height:calc(var(--spacing)*22+1px)]' : ''
-	)}
->
+<Div id="site-top" {@attach backgroundImages} {@attach scrollReveal} class={siteFrameClass}>
 	<Header
-		class="sticky top-0 z-20 border-0 border-b border-gray-200 bg-white backdrop-blur-none dark:border-gray-800 dark:bg-gray-950"
+		class={twMerge(
+			'sticky top-0 z-20 overflow-x-clip border-0 motion-safe:transition-[background-color,box-shadow] motion-safe:duration-300',
+			scrollY > 8
+				? 'bg-white/95 shadow-sm shadow-gray-950/5 backdrop-blur-xl dark:bg-gray-950/95'
+				: 'bg-transparent backdrop-blur-none dark:bg-transparent'
+		)}
 	>
-		<Container
-			class={twMerge(
-				'min-h-[calc(var(--site-header-height)-1px)]',
-				'relative flex items-center justify-between gap-3 py-6 transition-all duration-200 motion-reduce:transition-none sm:gap-6',
-				isScrolled ? 'lg:py-4' : 'lg:py-10'
-			)}
-		>
-			<A href="/" aria-label="Allen-Bailey Tag and Label home" variants={['ghost', 'brand']}>
-				<Logo aria-hidden="true" variants={['onSurface', 'site']} />
+		<Container class="flex h-18 items-center justify-between gap-2 sm:gap-4">
+			<A
+				href="/"
+				aria-label="Allen-Bailey Tag and Label home"
+				variants={['ghost']}
+				class="justify-self-start"
+			>
+				<Logo
+					variants={['site', 'onSurface']}
+					class={twMerge('w-14 min-[360px]:w-17 sm:w-20', isOverImage && 'md:[&_path]:fill-white')}
+				/>
 			</A>
-			<SiteNavigation {isReducedMotion} />
-			<Div class="hidden items-center gap-2 xl:flex">
-				{#if data.isShopSignedIn}<ShopNavigation {isReducedMotion} />{:else}<A
+			<SiteNavigation {isOverImage} {isReducedMotion} />
+			<Div class="hidden items-center gap-2 justify-self-end whitespace-nowrap xl:flex">
+				{#if data.isShopSignedIn}<ShopNavigation {isReducedMotion} />{:else}
+					<A
+						variants={['ghost']}
 						href="/sign-in"
-						variants={['button.base']}
+						class={twMerge(
+							'group inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-gray-950 hover:text-primary-700 dark:text-white dark:hover:text-primary-200',
+							isOverImage &&
+								'text-white hover:text-cyan-100 hover:underline focus-visible:outline-white'
+						)}
 					>
-						Sign in
+						Sign in <ArrowRight
+							aria-hidden="true"
+							class="size-3.5 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+						/>
+					</A><A
+						href="/contact#contact-inquiry"
+						variants={['button.base', 'button.variant.ocean']}
+						class="group gap-2 px-4"
+					>
+						Get a quote<ArrowRight
+							aria-hidden="true"
+							class="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+						/>
 					</A>{/if}
+				{@render siteSearch()}
 			</Div>
-			<Div class="xl:hidden">
+			<Div class="flex items-center gap-1 xl:hidden">
+				<A
+					href="/contact#contact-inquiry"
+					variants={['button.base', 'button.variant.ocean']}
+					class="min-h-10 px-2 py-2 whitespace-nowrap min-[360px]:px-3 max-[360px]:[&_svg]:hidden"
+				>
+					Get a quote <ArrowRight aria-hidden="true" class="size-3.5" />
+				</A>
+				{@render siteSearch()}
 				<Popover
 					id="mobile-navigation"
 					bind:isVisible={isMenuVisible}
-					trigger={mobileMenuTrigger}
+					trigger={openMenuTrigger}
 					transition={[fade, { duration: isReducedMotion ? 0 : 200 }]}
-					class="inset-0! m-0! h-dvh max-h-none w-full max-w-none overflow-y-auto rounded-none bg-white p-0 shadow-none inset-ring-0 data-anchored:[position-anchor:auto] data-anchored:[position-area:none] xl:hidden dark:bg-gray-950"
+					class="inset-0! m-0! h-dvh max-h-none w-full max-w-none overflow-y-auto rounded-none bg-white p-0 text-gray-950 shadow-none inset-ring-0 data-anchored:[position-anchor:auto] data-anchored:[position-area:none] xl:hidden dark:bg-gray-950 dark:text-white"
 				>
-					<Container class="flex items-center justify-between gap-6 py-6">
+					<Container class="flex items-center justify-between gap-6 py-4">
 						<A
 							href="/"
 							onclick={() => {
@@ -206,7 +304,7 @@
 							aria-label="Allen-Bailey Tag and Label home"
 							variants={['ghost', 'brand']}
 						>
-							<Logo aria-hidden="true" variants={['onSurface', 'site']} />
+							<Logo variants={['site', 'onSurface']} />
 						</A>
 						{@render mobileMenuTrigger({
 							onclick: () => {
@@ -296,67 +394,107 @@
 
 	{@render children()}
 
-	<Footer
-		class="relative z-10 border-t border-gray-200 bg-white p-0 backdrop-blur-none dark:border-gray-800 dark:bg-gray-950 [&_a]:rounded-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-primary-600 dark:[&_a:focus-visible]:outline-primary-300"
-	>
-		<Container class="relative z-10 space-y-10 py-12 lg:py-16">
-			<Div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-				<Div class="space-y-4">
-					<A
-						href="/"
-						aria-label="Allen-Bailey Tag and Label home"
-						variants={['ghost', 'brand']}
-						class="w-fit items-start"
+	<Footer class="border-t border-gray-200 bg-gray-50 p-0 dark:border-gray-800 dark:bg-gray-950">
+		<Container class="pt-14 pb-14 md:pt-24">
+			<Div class="grid gap-4 md:grid-cols-[1fr_2fr_auto]">
+				<Div class="mb-8">
+					<P
+						class="max-w-xs text-3xl leading-tight font-light tracking-tight text-gray-950 lg:text-4xl dark:text-white"
 					>
-						<Logo aria-hidden="true" variants={['onSurface', 'site']} />
-					</A>
-					<P class={footerClass}>Stock and custom tags and labels.</P>
+						Allen-Bailey<Span class="block">Tag &amp; Label</Span>
+					</P>
+					<Div class="mt-7 flex flex-col items-start">
+						<A variants={['ghost']} href={contactDetails.mapsHref} class={footerClass}>
+							<Span class="block">
+								{contactDetails.street}<Span class="block">{contactDetails.locality}</Span>
+							</Span>
+						</A>
+						<A href={contactDetails.phoneHref} variants={['ghost']} class={footerClass}>
+							{contactDetails.phone}
+						</A>
+						<A href={'mailto:' + contactDetails.email} variants={['ghost']} class={footerClass}>
+							{contactDetails.email}
+						</A>
+					</Div>
 				</Div>
-				<Div>
-					<Nav aria-label="Footer navigation" class="grid grid-cols-2 gap-4">
-						{#each allNavigation as item (item.label)}
-							<A href={item.href} variants={['ghost', 'navigation']} class="justify-start">
-								{item.label}
-							</A>
-						{/each}
-					</Nav>
-				</Div>
-				<Div class="space-y-4">
-					<P variants={['eyebrow']}>Let's talk about your project</P>
-					<A href="mailto:sales@abtl.com" variants={['ghost']}>sales@abtl.com</A>
-				</Div>
+				<Nav aria-label="Footer navigation" class="grid items-start gap-4 md:grid-cols-3">
+					{#each footerGroups as group, i (group.title)}
+						<Div class="border-t border-gray-300 md:border-t-0 dark:border-gray-700">
+							<P class="hidden text-base font-semibold md:block [@media(scripting:none)]:block">
+								{group.title}
+							</P>
+							<Button
+								variants={['ghost']}
+								class="w-full justify-between px-0 text-gray-950 md:hidden dark:text-white [@media(scripting:none)]:hidden"
+								aria-expanded={!!isGroupOpen[i]}
+								aria-controls={'footer-list-' + i}
+								onclick={() => (isGroupOpen[i] = !isGroupOpen[i])}
+							>
+								{group.title}{#if isGroupOpen[i]}<Minus
+										aria-hidden="true"
+										class="size-4"
+									/>{:else}<Plus aria-hidden="true" class="size-4" />{/if}
+							</Button>
+							<Div
+								id={'footer-list-' + i}
+								class={twMerge(
+									'mt-2 flex flex-col items-start gap-1',
+									!isGroupOpen[i] && 'hidden md:flex [@media(scripting:none)]:flex'
+								)}
+							>
+								{#each group.links as link (link.href)}<A
+										href={link.href}
+										variants={['ghost']}
+										class={footerClass}
+									>
+										{link.label}
+									</A>{/each}
+							</Div>
+						</Div>
+					{/each}
+				</Nav>
+				<A
+					href="#site-top"
+					variants={['ghost']}
+					class="flex h-fit min-h-11 items-center gap-2 text-sm text-gray-950 hover:underline dark:text-white"
+				>
+					<ArrowUp class="size-4 text-orange-700 dark:text-orange-300" aria-hidden="true" />Back to
+					top
+				</A>
 			</Div>
-			<P class={footerClass}>© {new Date().getFullYear()} Allen-Bailey Tag & Label.</P>
-		</Container>
-		<Div
-			class="pointer-events-none relative isolate -mt-28 sm:-mt-32 lg:-mt-52 xl:-mt-56 2xl:-mt-72"
-		>
-			<Img
-				src="/images/footer/footer-landscape-v2.webp"
-				data-footer-artwork
-				alt="Rolling hills and a winding road lined with tagged Christmas trees, with a delivery truck carrying label rolls and a tagged fire extinguisher"
-				width={2172}
-				height={724}
-				loading="lazy"
-				decoding="async"
-				class="block h-64 w-full object-cover object-right sm:h-auto"
-			/>
-			<!-- Color blending preserves the artwork's luminance; the matching alpha mask preserves its transparency. -->
+			<A
+				href="/"
+				aria-label="Allen-Bailey Tag and Label home"
+				variants={['ghost', 'brand']}
+				class="mt-12 w-fit lg:mt-20"
+			>
+				<Logo variants={['site', 'onSurface']} aria-hidden="true" class="w-20 sm:w-24" />
+			</A>
 			<Div
-				data-footer-tint
-				aria-hidden="true"
-				class="absolute inset-0 hidden bg-primary-500 mask-[url('/images/footer/footer-landscape-v2.webp')] mask-cover mask-right mix-blend-color [[data-site-theme=monochrome]_&]:block"
-			/>
-		</Div>
+				class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-gray-300 pt-5 pb-6 sm:pr-48 dark:border-gray-700"
+			>
+				<P class="text-xs text-gray-600 dark:text-gray-300">
+					&copy; {new Date().getFullYear()} Allen-Bailey Tag &amp; Label
+				</P>
+				<ThemeComparison />
+			</Div>
+		</Container>
 	</Footer>
-	<ThemeComparison />
 </Div>
 
-{#snippet mobileMenuTrigger(props: ComponentProps<typeof Button>)}
+{#snippet openMenuTrigger(props: ComponentProps<typeof Button>)}
+	{@render mobileMenuTrigger(props, true)}
+{/snippet}
+{#snippet mobileMenuTrigger(props: ComponentProps<typeof Button>, isOpener = false)}
 	<Button
 		{...props}
+		inert={isOpener && isMenuVisible}
 		aria-label={isMenuVisible ? 'Close navigation menu' : 'Open navigation menu'}
 		variants={['ghost', 'icon']}
+		class={twMerge(
+			'text-gray-950 hover:text-primary-600 dark:text-white dark:hover:text-primary-200',
+			isOverImage && isOpener && 'md:text-white md:hover:text-cyan-100'
+		)}
 	>
 		{#if isMenuVisible}
 			<X aria-hidden="true" strokeWidth={1.6} class="size-6" />
@@ -365,3 +503,99 @@
 		{/if}
 	</Button>
 {/snippet}
+
+{#snippet siteSearch()}
+	<Button
+		variants={['ghost', 'icon']}
+		aria-label="Search site"
+		aria-haspopup="dialog"
+		class="bg-slate-200 text-cyan-950 hover:bg-cyan-100 hover:text-cyan-950 focus:bg-cyan-100 focus:text-cyan-950 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600 dark:hover:text-white dark:focus:bg-gray-600 dark:focus:text-white [@media(scripting:none)]:hidden"
+		onclick={() => {
+			query = '';
+			isSearchVisible = true;
+		}}
+	>
+		<Search class="size-5" aria-hidden="true" />
+	</Button>
+{/snippet}
+<Dialog
+	bind:isVisible={isSearchVisible}
+	aria-labelledby="site-search-title"
+	data-scroll-reveal="off"
+	class="inset-x-0 top-0 bottom-auto m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-none p-0 backdrop:bg-cyan-950/80 dark:backdrop:bg-black/80"
+>
+	<Container class="pt-8 pb-12 lg:py-16">
+		<Div class="mb-5 flex items-center justify-between gap-4">
+			<H2 id="site-search-title" class="text-2xl">Search Allen-Bailey</H2>
+			<Button
+				aria-label="Close search"
+				variants={['ghost', 'icon']}
+				onclick={() => (isSearchVisible = false)}
+			>
+				<X aria-hidden="true" class="size-5" />
+			</Button>
+		</Div>
+		<SearchField
+			bind:element={searchForm}
+			label="Search by keyword"
+			placeholder="Try labels, tree tags or artwork"
+			bind:value={query}
+			onSearch={() => {
+				if (matches.length) {
+					isSearchVisible = false;
+					void goto(matches[0].href);
+				}
+			}}
+		/>
+		{#if !query.trim()}
+			<Div class="mt-10 grid gap-4 sm:grid-cols-2">
+				{#each searchGroups as group (group.title)}
+					<Div>
+						<P class="mb-4 text-sm font-medium text-orange-700 dark:text-orange-300">
+							{group.title}
+						</P>
+						<Div class="flex flex-wrap gap-2">
+							{#each group.items as item (item.href)}
+								<A
+									href={item.href}
+									onclick={() => (isSearchVisible = false)}
+									variants={['button.base', 'button.variant.neutral']}
+									class="px-4"
+								>
+									{item.label}
+								</A>
+							{/each}
+						</Div>
+					</Div>
+				{/each}
+			</Div>
+		{:else}
+			<P class="mt-6 text-sm text-gray-600 dark:text-gray-300" role="status">
+				{matches.length}
+				{matches.length === 1 ? 'match' : 'matches'}
+			</P>
+			<Div class="mt-3">
+				{#each matches as item (item.href)}
+					<A
+						href={item.href}
+						variants={['ghost', 'navigationItem']}
+						class="flex w-full justify-between"
+						onclick={() => (isSearchVisible = false)}
+					>
+						{item.label}<ArrowRight class="size-4" aria-hidden="true" />
+					</A>
+				{:else}
+					<P>
+						Try another term or <A
+							href="/contact"
+							variants={['accent']}
+							onclick={() => (isSearchVisible = false)}
+						>
+							ask our team
+						</A>.
+					</P>
+				{/each}
+			</Div>
+		{/if}
+	</Container>
+</Dialog>

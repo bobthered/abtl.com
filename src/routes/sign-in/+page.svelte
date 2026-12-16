@@ -3,13 +3,13 @@
 	import {
 		A,
 		ActionLabel,
-		Br,
 		Button,
 		Container,
 		Div,
 		Form,
 		H1,
 		H2,
+		Img,
 		Input,
 		Label,
 		Main,
@@ -17,7 +17,6 @@
 		Section,
 		Select
 	} from '#lib/components';
-	import { ArrowRight, ShieldCheck } from '#lib/icons';
 	import { betaMarkets } from './_lib/invitations';
 	import { contactDetails } from '#lib/data/contact.js';
 	import { onMount } from 'svelte';
@@ -43,38 +42,14 @@
 </svelte:head>
 <Main id="main-content" tabindex={-1} data-sign-in-ready={isReady}>
 	<Section variants={['surface']}>
-		<Container class="py-12 sm:py-16 lg:py-28">
-			<Div class="grid items-center gap-4 lg:grid-cols-2">
-				<Div class="lg:pr-12">
-					<P variants={['eyebrow']}>Allen-Bailey / Customer beta</P><H1
-						variants={['h2.variant.section']}
-					>
-						Your next order.<Br />A simpler start.
-					</H1><P class="mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-300">
-						A dedicated shop for the products your team uses. Access is by invitation while we build
-						the experience with our beta customers.
-					</P><A
-						href="/markets/fire-suppression"
-						class="mt-6 inline-flex items-center gap-2 text-primary-600 dark:text-primary-300"
-					>
-						Explore fire suppression<ArrowRight class="size-4" aria-hidden="true" />
+		<Container class="grid items-center gap-4 py-12 md:grid-cols-2 lg:py-20">
+			<Div class="mx-auto w-full max-w-md">
+				<H1 class="text-5xl">Shop sign in</H1>
+				<P class="my-6 text-gray-600 dark:text-gray-300">
+					Shop access is by invitation. <A variants={['accent']} href="#request-beta">
+						Request a beta invitation
 					</A>
-					<Div class="mt-8">
-						<A href="#request-beta" variants={['button.base']}>
-							<ActionLabel>Request a beta invitation</ActionLabel>
-						</A>
-					</Div>
-				</Div>
-				<Div
-					class="rounded-sm bg-white p-8 shadow-sm inset-ring-1 inset-ring-gray-200 sm:p-12 dark:bg-gray-900 dark:inset-ring-gray-800"
-				>
-					<ShieldCheck class="mb-6 size-8 text-primary-500" aria-hidden="true" /><H2
-						class="text-3xl"
-					>
-						Invited customers only.
-					</H2>
-					<P class="mt-4 text-gray-600 dark:text-gray-300">Sign in to your company's shop.</P>
-					{#each signIn.fields.allIssues() ?? [] as issue, index (index)}<P
+				</P>{#if data.isDemoEnabled}{#each signIn.fields.allIssues() ?? [] as issue, index (index)}<P
 							role="alert"
 							class="mt-4 text-red-600 dark:text-red-300"
 						>
@@ -116,35 +91,39 @@
 								Development preview only. No real orders or customer information.
 							</P>
 						</Div>
-					{:else}<P class="mt-4 text-sm">Customer sign-in is not available yet.</P>{/if}
-					<A href="/contact" class="mt-6 inline-block">Need help accessing your account?</A>
-					<P class="mt-4 text-sm text-gray-500 dark:text-gray-400">
-						Already working with Allen-Bailey? Your existing ordering process is still available.
-					</P>
-				</Div>
-			</Div>
-		</Container>
-	</Section>
-	<Section id="request-beta" variants={['surfaceAlternate']} aria-labelledby="request-beta-heading">
-		<Container class="grid items-start gap-4 py-12 sm:py-16 lg:grid-cols-2">
-			<Div class="lg:pr-12">
-				<P variants={['eyebrow']}>Not invited yet?</P><H2
-					id="request-beta-heading"
-					class="text-3xl sm:text-4xl"
-				>
-					Request access to the beta.
-				</H2><P class="mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-300">
-					Tell us a little about your business and the products you order. Our team will review your
-					request and follow up about availability.
-				</P><P class="mt-6 text-gray-600 dark:text-gray-300">
-					We're starting with fire suppression. You can also register interest in another market.
-					Requesting an invitation does not create an account or grant shop access.
+					{/if}{:else}<P class="mb-6 text-lg">
+						Online sign-in is currently closed. For a repeat order, include your previous order
+						number and any changes in your request.
+					</P><A href="/contact#contact-inquiry" variants={['button.base']}>
+						Ask about a reorder
+					</A>{/if}
+				<A href="/contact" class="mt-6 block">Need help accessing your account?</A>
+				<P class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+					Already working with Allen-Bailey? Your existing ordering process is still available.
 				</P>
 			</Div>
-			<Div
-				class="rounded-sm bg-gray-50 p-6 inset-ring-1 inset-ring-gray-200 sm:p-8 dark:bg-gray-950 dark:inset-ring-gray-800"
-			>
-				{#if requestInvitation.result?.isSent}<P role="status">
+			<Img
+				src="/images/studies/storage.webp"
+				class="aspect-5/4 w-full rounded-sm object-cover"
+				alt=""
+			/>
+		</Container>
+	</Section>
+	<Section
+		id="request-beta"
+		class="scroll-mt-24"
+		variants={['surfaceAlternate']}
+		aria-labelledby="request-beta-heading"
+	>
+		<Container class="py-16 lg:py-24">
+			<Div class="mx-auto max-w-md">
+				<H2 id="request-beta-heading" class="text-4xl">Request access to the beta.</H2>
+				<P class="my-6 text-gray-600 dark:text-gray-300">
+					We're starting with <A href="/markets/fire-suppression" variants={['accent']}>
+						fire suppression
+					</A>. You can register interest in another market, too. We'll review your request before
+					granting access.
+				</P>{#if requestInvitation.result?.isSent}<P role="status">
 						Your request has been sent to our team. We'll review it and contact you about the beta.
 					</P>{/if}
 				{#each requestInvitation.fields.allIssues() ?? [] as issue, index (index)}<P

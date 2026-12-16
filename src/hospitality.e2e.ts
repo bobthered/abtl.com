@@ -13,7 +13,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			);
 			await expect(page).toHaveTitle('Hospitality | Allen-Bailey Tag & Label');
 			await expect(page.locator('[data-content-body] > section')).toHaveCount(3);
-			await expect(page.locator('[data-content-cta] a')).toHaveAttribute('href', '/contact');
+			await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
+				'href',
+				'/contact#contact-inquiry'
+			);
 			await page.getByRole('textbox', { name: 'Property name' }).fill('Your Grand Hotel');
 			await page.getByRole('textbox', { name: 'Claim number' }).fill('04732');
 			const claim = page.locator('[data-hospitality-claim]');
@@ -91,7 +94,7 @@ test('hospitality applications remain discoverable without JavaScript', async ({
 	const page = await context.newPage();
 	await page.goto('/markets/hospitality');
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-	await expect(page.getByRole('heading', { name: /Their bag/ })).toBeAttached();
+	await expect(page.getByRole('heading', { name: 'Luggage claim tags' })).toBeAttached();
 	for (const application of applications) {
 		await expect(page.getByRole('radio', { name: application.name, exact: true })).toBeAttached();
 	}

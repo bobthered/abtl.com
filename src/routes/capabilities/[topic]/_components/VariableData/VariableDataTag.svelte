@@ -9,6 +9,7 @@
 </script>
 
 <LuggageClaimTag
+	backingClass="fill-[#9986bf]"
 	role="img"
 	aria-label={`Sample tag ${record.number}, reference ${record.reference}, ${record.pieces} pieces for ${record.name}`}
 	data-variable-ticket={record.reference}

@@ -31,9 +31,17 @@ it('combines inclusive dates, product type, and keywords', () => {
 		).orders.map((order) => order.id)
 	).toEqual(['demo-inspection']);
 	expect(
-		searchFireOrders(demoMember, new URLSearchParams({ type: 'collars', to: '2026-06-01' }))
-			.pagination.total
+		searchFireOrders(
+			demoMember,
+			new URLSearchParams({ type: 'collars', to: '2026-07-08', from: '2026-07-01' })
+		).pagination.total
 	).toBe(1);
+	expect(
+		searchFireOrders(
+			demoMember,
+			new URLSearchParams({ type: 'collars', to: '2026-07-07', from: '2026-07-01' })
+		).pagination.total
+	).toBe(0);
 	expect(
 		searchFireOrders(demoMember, new URLSearchParams({ from: '2026-02-30' })).filterError
 	).toBeTruthy();

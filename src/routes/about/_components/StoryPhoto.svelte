@@ -6,7 +6,7 @@
 	// $props()
 	let {
 		alt,
-		caption = 'Generated photo placeholder',
+		caption = 'Illustrative reconstruction',
 		class: className = '',
 		height = 533,
 		imageClass = '',

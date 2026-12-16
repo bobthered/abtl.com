@@ -10,12 +10,9 @@
 </svelte:head>
 <Main id="main-content" tabindex={-1}>
 	<Section variants={['surface']}>
-		<Container class="py-12 sm:py-16">
-			<P variants={['eyebrow']}>Your shop / Cart</P><H1 variants={['h2.variant.section']}>
-				Your cart
-			</H1>
-			<ShoppingCart class="mt-12 size-10 text-primary-500" aria-hidden="true" />
-			<P class="mt-6 text-2xl">Your cart is empty.</P><P
+		<Container class="flex min-h-[68svh] flex-col items-center justify-center py-20 text-center">
+			<ShoppingCart class="size-12 text-primary-500" aria-hidden="true" />
+			<H1 class="mt-6 text-5xl">Your cart is empty.</H1><P
 				class="mt-4 max-w-xl text-gray-600 dark:text-gray-300"
 			>
 				Find a previous product to review your next order. Demo reorder reviews do not add items to

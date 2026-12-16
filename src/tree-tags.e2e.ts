@@ -19,7 +19,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			);
 			await expect(page).toHaveTitle('Tree Tags | Allen-Bailey Tag & Label');
 			await expect(page.locator('[data-content-body] > section')).toHaveCount(2);
-			await expect(page.locator('[data-content-cta] a')).toHaveAttribute('href', '/contact');
+			await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
+				'href',
+				'/contact#contact-inquiry'
+			);
 
 			const standardSection = page.locator('#tree-standard');
 			const dieCutSection = page.locator('#tree-die-cut');
@@ -32,7 +35,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await expect(
 				standard.locator('[data-flip-face="front"] [data-tree-outline]')
 			).toHaveAttribute('d', standardPath);
-			await expect(standard.locator('[data-flip-face="front"] [data-tree-patch]')).toHaveCount(1);
+			for (const design of [standard, dieCut])
+				await expect(design.locator('[data-flip-face="front"] [data-tree-patch]')).toHaveCount(1);
 			await expect(
 				dieCut.locator('[data-flip-face="front"] [data-tree-outline]')
 			).not.toHaveAttribute('d', standardPath);

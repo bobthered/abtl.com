@@ -4,7 +4,7 @@ Route-owned market page using `ContentLayout` for the shared title, two alternat
 
 The owner supplies the product scope: standard tag shape and custom die-cut tree shapes, available on any substrate, with Polyart and Tyvek most popular. Copy does not infer grades, dimensions, material performance, or certifications. The introduction contains the owner-provided substrate overview.
 
-`TreeTagArtwork` uses the exact supplied `tag-shape.svg` and `tag-patch.svg` paths for standard tags. The custom profile and printed evergreen artwork are original concepts, including an extended stem and open fastening slot. Clip paths keep print inside the silhouettes and openings transparent. Reference images were inspected for format inspiration only; external images, branding, wording, and source URLs are not shipped. The illustrations do not define a production die or fastening specification.
+`TreeTagArtwork` uses the exact supplied `tag-shape.svg` and `tag-patch.svg` paths for standard tags. The custom example uses wider clipped shoulders on the same stock with the same reinforcement and hole. Clip paths keep print inside the silhouettes and openings transparent. Reference images were inspected for format inspiration only; external images, branding, wording, and source URLs are not shipped. The illustrations do not define a production die or fastening specification.
 
 Shared `FlipPreview` provides readable animated fronts and backs, a stationary bottom control, keyboard support, and reduced motion. Each artwork instance has an independent clip ID. Both dedicated shape previews remain fixed in size and flip independently.
 

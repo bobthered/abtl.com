@@ -18,7 +18,7 @@ test('demo sign-in, protected access, and sign-out work without JavaScript', asy
 		await page.getByLabel('Password').fill('FireBeta2026!');
 		await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 		await expect(page).toHaveURL(/\/shop$/);
-		await expect(page.getByRole('heading', { name: 'Reorder your products.' })).toBeVisible();
+		await expect(page.getByRole('heading', { name: 'Order history' })).toBeVisible();
 		const cookie = (await context.cookies()).find((entry) => entry.name === 'abtl-demo-session');
 		expect(cookie?.httpOnly).toBe(true);
 		expect(cookie?.sameSite).toBe('Lax');
@@ -62,7 +62,7 @@ test('remote sign-in enhances the form and route-group protection covers signed-
 	await page.getByLabel('Password').fill('FireBeta2026!');
 	await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 	await expect(page).toHaveURL(/\/shop$/);
-	await expect(page.getByRole('heading', { name: 'Reorder your products.' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Order history' })).toBeVisible();
 	await page.getByRole('button', { name: 'Shop menu' }).first().click();
 	await page.getByRole('link', { name: 'View cart' }).click();
 	await expect(page).toHaveURL(/\/shop\/cart$/);

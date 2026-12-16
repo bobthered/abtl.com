@@ -1,13 +1,14 @@
 import { topics, topicHref } from '../lib/data/topics';
-import { expect } from '@playwright/test';
-import { selectBentoTopics, test } from './_test/bento';
+import { expect, test } from '@playwright/test';
 
 test('new content reveals once, staggers a row, and counts up without layout overflow', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 1200, height: 900 });
 	await page.goto('/');
-	await expect(page.locator('main h1')).toHaveAttribute('data-scroll-reveal-state', 'complete', {
+	await expect(
+		page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
+	).toHaveAttribute('data-scroll-reveal-state', 'complete', {
 		timeout: 20000
 	});
 	await page.evaluate(() => {
@@ -50,7 +51,7 @@ test('new content reveals once, staggers a row, and counts up without layout ove
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1200);
 });
 
-test('reduced motion finishes active counts and applies to newly opened dialogs', async ({
+test('reduced motion finishes active counts and applies to newly loaded pages', async ({
 	page
 }) => {
 	await page.goto('/resources/stock-colors');
@@ -64,17 +65,12 @@ test('reduced motion finishes active counts and applies to newly opened dialogs'
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await expect(count).toHaveText('21');
 	expect(await count.evaluate((element) => element.getAnimations().length)).toBe(0);
-	await page.goto('/');
-	await expect(page.locator('[data-bento-ready="true"]')).toBeVisible();
-	await page.locator('[data-bento-topic="shipping"]').click();
-	const dialog = page.getByRole('dialog', { name: 'Your tags. A world of possibilities.' });
-	const states = dialog.locator('[data-shipping-state-count]');
+	await page.goto('/capabilities/shipping');
+	const states = page.locator('[data-shipping-state-count]');
 	await states.scrollIntoViewIfNeeded();
 	await expect(states).toHaveAttribute('data-scroll-reveal-state', 'complete');
 	await expect(states).toHaveText('50');
 	expect(await states.evaluate((element) => element.getAnimations().length)).toBe(0);
-	await page.keyboard.press('Escape');
-	await expect(dialog).toHaveCount(0);
 });
 
 test('content and final numbers remain available without JavaScript', async ({
@@ -93,9 +89,11 @@ for (const height of [600, 900]) {
 	test(`reveal is hidden until its top reaches 80% of a ${height}px viewport`, async ({ page }) => {
 		await page.setViewportSize({ width: 1200, height });
 		await page.goto('/');
-		await expect(page.locator('main h1')).toHaveAttribute('data-scroll-reveal-state', 'complete');
+		await expect(
+			page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
+		).toHaveAttribute('data-scroll-reveal-state', 'complete');
 		await page.evaluate(() => window.scrollTo({ top: 100, behavior: 'instant' }));
-		await expect(page.locator('header > div').first()).toHaveCSS('padding-top', '16px');
+		await expect(page.locator('header')).toHaveCSS('position', 'sticky');
 		await page.evaluate(() => {
 			const target = document.createElement('div');
 			target.dataset.scrollReveal = '';
@@ -111,7 +109,6 @@ for (const height of [600, 900]) {
 			});
 		});
 		const target = page.locator('[data-offset-test]');
-		// Reposition after the sticky header has finished shrinking.
 		await page.waitForTimeout(250);
 		await target.evaluate((element) =>
 			window.scrollTo({
@@ -153,6 +150,7 @@ test('keyboard focus and reduced motion expose pending content immediately', asy
 	const footerNote = page.locator('footer p').last();
 	await expect(footerNote).toHaveCSS('opacity', '0');
 	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await expect(footerNote).toHaveAttribute('data-scroll-reveal-state', 'complete');
 	await expect(footerNote).toHaveCSS('opacity', '1');
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await expect(footerNote).toHaveCSS('opacity', '1');
@@ -160,7 +158,9 @@ test('keyboard focus and reduced motion expose pending content immediately', asy
 
 test('content at the scroll limit is revealed even below the trigger line', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.locator('main h1')).toHaveAttribute('data-scroll-reveal-state', 'complete');
+	await expect(
+		page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
+	).toHaveAttribute('data-scroll-reveal-state', 'complete');
 	await page.evaluate(() => {
 		const target = document.createElement('div');
 		target.dataset.scrollReveal = '';
@@ -235,7 +235,7 @@ test('stock photo marquee reveals its stationary wrapper without revealing repea
 		.toBe(true);
 });
 
-test('shipping dialog reveals state artwork and staggers its fifty state tiles on entry', async ({
+test('shipping page reveals state artwork and staggers its fifty state tiles on entry', async ({
 	page
 }) => {
 	await page.addInitScript(() => {
@@ -252,11 +252,8 @@ test('shipping dialog reveals state artwork and staggers its fifty state tiles o
 		};
 	});
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await page.goto('/');
-	await expect(page.locator('[data-bento-ready="true"]')).toBeVisible();
-	await page.locator('[data-bento-topic="shipping"]').click();
-	const dialog = page.getByRole('dialog', { name: 'Your tags. A world of possibilities.' });
-	const map = dialog.getByRole('img', {
+	await page.goto('/capabilities/shipping');
+	const map = page.getByRole('img', {
 		name: 'Tile map of all 50 U.S. states, including Alaska and Hawaii'
 	});
 	const artwork = map.locator('..');
@@ -282,52 +279,43 @@ test('shipping dialog reveals state artwork and staggers its fifty state tiles o
 	await expect
 		.poll(() => map.evaluate((element) => element.getAnimations({ subtree: true }).length))
 		.toBe(0);
-	await page.keyboard.press('Escape');
-	await expect(dialog).toHaveCount(0);
 });
 
-for (const isDialog of [false, true]) {
-	test(`stock color preview and sample action reveal in the ${isDialog ? 'dialog' : 'standalone page'}`, async ({
-		page
-	}) => {
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto(isDialog ? '/' : '/resources/stock-colors');
-		if (isDialog) {
-			await expect(page.locator('[data-bento-ready="true"]')).toBeVisible();
-			await page.locator('[data-bento-topic="colors"]').click();
-		}
-		const content = page.locator('[data-stock-color-content]');
-		const preview = content.locator('figure');
-		const swatches = content.getByRole('radiogroup', { name: 'Preview stock colors' });
-		const samples = content.getByRole('button', { name: 'Request Samples', exact: true });
-		for (const item of [preview, swatches.locator('label').first(), samples]) {
-			await expect(item).not.toHaveAttribute('data-scroll-reveal');
-			await expect(item).toHaveCSS('opacity', '0');
-		}
-		await preview.scrollIntoViewIfNeeded();
-		await expect(preview).toHaveAttribute('data-scroll-reveal-state', 'complete');
-		await expect(swatches).toHaveAttribute('data-scroll-reveal-state', 'complete');
-		await expect(preview).toHaveCSS('opacity', '1');
-		await swatches.getByRole('radio', { name: 'Preview White', exact: true }).click();
-		await expect(preview.locator('[data-stock-preview-color]')).toHaveAttribute(
-			'data-stock-preview-color',
-			'white'
-		);
-		await preview.getByRole('button', { name: 'Flip tag' }).click();
-		await expect(preview.locator('[data-stock-preview-side]')).toHaveAttribute(
-			'data-stock-preview-side',
-			'back'
-		);
-		// Bring the CTA past the 20% inset, rather than merely inside the viewport.
-		await samples.evaluate((element) =>
-			element.scrollIntoView({ block: 'center', behavior: 'instant' })
-		);
-		await expect(samples).toHaveAttribute('data-scroll-reveal-state', 'complete');
-		await expect(samples).toHaveCSS('opacity', '1');
-		await samples.click();
-		await expect(page.getByRole('dialog').last()).toContainText('Select all');
-	});
-}
+test('stock color preview and sample action reveal on the standalone page', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/resources/stock-colors');
+	const content = page.locator('[data-stock-color-content]');
+	const preview = content.locator('[data-color-section="color-studio"] figure');
+	const swatches = content.getByRole('radiogroup', { name: 'Preview stock colors' });
+	const samples = content.getByRole('button', { name: 'Request Samples', exact: true });
+	for (const item of [preview, swatches.locator('label').first(), samples]) {
+		await expect(item).not.toHaveAttribute('data-scroll-reveal');
+		await expect(item).toHaveCSS('opacity', '0');
+	}
+	await preview.scrollIntoViewIfNeeded();
+	await expect(preview).toHaveAttribute('data-scroll-reveal-state', 'complete');
+	await expect(swatches).toHaveAttribute('data-scroll-reveal-state', 'complete');
+	await expect(preview).toHaveCSS('opacity', '1');
+	await swatches.getByRole('radio', { name: 'Preview White', exact: true }).click();
+	await expect(preview.locator('[data-stock-preview-color]')).toHaveAttribute(
+		'data-stock-preview-color',
+		'white'
+	);
+	await page.getByRole('button', { name: 'Customize', exact: true }).click();
+	await preview.getByRole('button', { name: 'Flip tag' }).click();
+	await expect(preview.locator('[data-stock-preview-side]')).toHaveAttribute(
+		'data-stock-preview-side',
+		'back'
+	);
+	// Bring the CTA past the 20% inset, rather than merely inside the viewport.
+	await samples.evaluate((element) =>
+		element.scrollIntoView({ block: 'center', behavior: 'instant' })
+	);
+	await expect(samples).toHaveAttribute('data-scroll-reveal-state', 'complete');
+	await expect(samples).toHaveCSS('opacity', '1');
+	await samples.click();
+	await expect(page.getByRole('dialog').last()).toContainText('Select all');
+});
 
 // Audit every content leaf, including decorative artwork and labels, against actual registration.
 // A unit is covered by its own entrance or a revealed ancestor. Explicit opt-outs stay immediate.
@@ -336,7 +324,9 @@ for (const width of [390, 1440]) {
 		test(`all content has entrance coverage at ${width}px on ${route}`, async ({ page }) => {
 			await page.setViewportSize({ width, height: 900 });
 			await page.goto(route);
-			await expect(page.locator('main h1')).toHaveAttribute('data-scroll-reveal-state', 'complete');
+			await expect(
+				page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
+			).toHaveAttribute('data-scroll-reveal-state', 'complete');
 			const missing = await page.locator('main, footer').evaluateAll((roots) =>
 				roots.flatMap((root) =>
 					[
@@ -359,47 +349,13 @@ for (const width of [390, 1440]) {
 	}
 }
 
-for (const topic of topics) {
-	test(`all ${topic.id} dialog content and its bottom CTA have entrance coverage`, async ({
-		page
-	}) => {
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await selectBentoTopics(page, [topic.id]);
-		await page.goto('/');
-		await expect(page.locator('[data-bento-ready="true"]')).toBeVisible();
-		await page.locator(`[data-bento-topic="${topic.id}"]`).click();
-		const dialog = page.locator('[data-bento-dialog]');
-		await expect(dialog.locator('[data-topic-ready="true"]')).toBeVisible();
-		const missing = await dialog.evaluate((root) =>
-			[
-				...root.querySelectorAll(
-					'h1,h2,h3,h4,h5,h6,p,figure,figcaption,img,a,button,ul,ol,dl,[role="group"],svg,canvas,span'
-				)
-			]
-				.filter((element) => {
-					if (element.closest('.sr-only, [inert], [data-scroll-reveal="off"]')) return false;
-					if (!element.getBoundingClientRect().width || !element.getBoundingClientRect().height)
-						return false;
-					return !element.closest('[data-scroll-reveal-state]');
-				})
-				.map((element) => element.outerHTML.slice(0, 220))
-		);
-		expect(missing).toEqual([]);
-		const cta = dialog.locator('section').last().locator('a,button').last();
-		await expect(cta).toHaveAttribute('data-scroll-reveal-state', 'pending');
-		await expect(cta).toHaveCSS('opacity', '0');
-		await cta.scrollIntoViewIfNeeded();
-		await expect(cta).toHaveAttribute('data-scroll-reveal-state', 'complete');
-		await expect(cta).toHaveCSS('opacity', '1');
-		await expect(dialog.getByRole('button', { name: 'Close topic' })).toBeEnabled();
-	});
-}
-
 test('unmarked SVG, canvas, decorative groups and CSS artwork are discovered automatically', async ({
 	page
 }) => {
 	await page.goto('/');
-	await expect(page.locator('main h1')).toHaveAttribute('data-scroll-reveal-state', 'complete');
+	await expect(
+		page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
+	).toHaveAttribute('data-scroll-reveal-state', 'complete');
 	await page.evaluate(() => {
 		const section = document.createElement('section');
 		section.dataset.automaticRevealTest = '';
@@ -437,7 +393,9 @@ test('larger automatic control groups have a longer wave and shorter individual 
 	page
 }) => {
 	await page.goto('/');
-	await expect(page.locator('main h1')).toHaveAttribute('data-scroll-reveal-state', 'complete');
+	await expect(
+		page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
+	).toHaveAttribute('data-scroll-reveal-state', 'complete');
 	await page.evaluate(() => {
 		for (const count of [2, 10]) {
 			const group = document.createElement('div');
@@ -474,43 +432,36 @@ test('larger automatic control groups have a longer wave and shorter individual 
 	expect(new Set(delays[1]).size).toBe(10);
 });
 
-for (const isDialog of [false, true]) {
-	test(
-		'stock swatches stagger individually in ' + (isDialog ? 'dialog' : 'standalone route'),
-		async ({ page }) => {
-			await page.setViewportSize({ width: 1440, height: 900 });
-			await page.goto(isDialog ? '/' : '/resources/stock-colors');
-			if (isDialog) {
-				await expect(page.locator('[data-bento-ready="true"]')).toBeVisible();
-				await page.locator('[data-bento-topic="colors"]').click();
-			}
-			const group = page.getByRole('radiogroup', { name: 'Preview stock colors' });
-			const buttons = group.locator('label');
-			await expect(buttons).toHaveCount(21);
-			await expect(buttons.first()).toHaveCSS('opacity', '0');
-			await group.scrollIntoViewIfNeeded();
-			await expect(group.locator('[data-scroll-reveal-state="complete"]')).toHaveCount(21);
-			const delays = await buttons.evaluateAll((elements) =>
-				elements.map((element) => Number((element as HTMLElement).dataset.scrollRevealDelay))
-			);
-			expect(delays[0]).toBe(0);
-			expect(new Set(delays).size).toBe(21);
-			expect(delays.at(-1)).toBeGreaterThan(500);
-			expect(delays[1]).toBeLessThan(140);
-			await buttons.last().getByRole('radio').focus();
-			await expect(buttons.last()).toHaveCSS('opacity', '1');
-			await expect
-				.poll(() => buttons.last().evaluate((element) => element.getAnimations().length))
-				.toBe(0);
-			await page.emulateMedia({ reducedMotion: 'reduce' });
-			for (const button of await buttons.all()) await expect(button).toHaveCSS('opacity', '1');
-		}
+test('stock swatches stagger individually', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/resources/stock-colors');
+	const group = page.getByRole('radiogroup', { name: 'Preview stock colors' });
+	const buttons = group.locator('label');
+	await expect(buttons).toHaveCount(21);
+	await expect(buttons.first()).toHaveCSS('opacity', '0');
+	await group.scrollIntoViewIfNeeded();
+	await expect(group.locator('[data-scroll-reveal-state="complete"]')).toHaveCount(21);
+	const delays = await buttons.evaluateAll((elements) =>
+		elements.map((element) => Number((element as HTMLElement).dataset.scrollRevealDelay))
 	);
-}
+	expect(delays[0]).toBe(0);
+	expect(new Set(delays).size).toBe(21);
+	expect(delays.at(-1)).toBeGreaterThan(500);
+	expect(delays[1]).toBeLessThan(140);
+	await buttons.last().getByRole('radio').focus();
+	await expect(buttons.last()).toHaveCSS('opacity', '1');
+	await expect
+		.poll(() => buttons.last().evaluate((element) => element.getAnimations().length))
+		.toBe(0);
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	for (const button of await buttons.all()) await expect(button).toHaveCSS('opacity', '1');
+});
 test('navigation smooth scroll does not consume incoming below-fold reveals', async ({ page }) => {
 	await page.setViewportSize({ width: 1200, height: 900 });
 	await page.goto('/about');
-	await expect(page.locator('main h1')).toHaveAttribute('data-scroll-reveal-state', 'complete');
+	await expect(
+		page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
+	).toHaveAttribute('data-scroll-reveal-state', 'complete');
 	await page.evaluate(() => {
 		const link = document.createElement('a');
 		link.href = '/resources/stock-colors';
@@ -522,7 +473,9 @@ test('navigation smooth scroll does not consume incoming below-fold reveals', as
 	await page.locator('[data-navigation-reveal-test]').click();
 	await expect(page).toHaveURL(/\/resources\/stock-colors$/);
 	await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-	await expect(page.locator('main h1')).toHaveAttribute('data-scroll-reveal-state', 'complete');
+	await expect(
+		page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
+	).toHaveAttribute('data-scroll-reveal-state', 'complete');
 	const swatches = page.getByRole('radiogroup', { name: 'Preview stock colors' }).locator('label');
 	await expect(swatches).toHaveCount(21);
 	await expect(swatches.first()).toHaveAttribute('data-scroll-reveal-state', 'pending');
@@ -536,11 +489,13 @@ for (const width of [390, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
 		await page.emulateMedia({ reducedMotion: 'no-preference' });
 		await page.goto('/about');
-		await expect(page.locator('main h1')).toHaveAttribute('data-scroll-reveal-state', 'complete', {
+		await expect(
+			page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
+		).toHaveAttribute('data-scroll-reveal-state', 'complete', {
 			timeout: 20000
 		});
 		const entries = page.locator('#our-story li');
-		await expect(entries).toHaveCount(8);
+		await expect(entries).toHaveCount(7);
 		await expect(entries.first()).toHaveAttribute('data-scroll-reveal-state', 'pending');
 		await expect(entries.first()).toHaveCSS('opacity', '0');
 		await expect(page.locator('#our-story ol')).not.toHaveAttribute('data-scroll-reveal-state');
@@ -569,7 +524,9 @@ test('future unmarked rich list entries get independent scroll reveals', async (
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await page.setViewportSize({ width: 1200, height: 900 });
 	await page.goto('/about');
-	await expect(page.locator('main h1')).toHaveAttribute('data-scroll-reveal-state', 'complete', {
+	await expect(
+		page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
+	).toHaveAttribute('data-scroll-reveal-state', 'complete', {
 		timeout: 20000
 	});
 	await page.evaluate(() => {

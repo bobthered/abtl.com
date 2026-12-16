@@ -19,7 +19,7 @@
 
 <LuggageClaimTag
 	class="h-full"
-	viewBox="-65 -10 390 750"
+	viewBox="-40 -12 320 450"
 	{isLabelSeparated}
 	{isSeparated}
 	aria-hidden="true"

@@ -12,9 +12,9 @@ import { stockPhotoExamples } from '../../resources/stock-colors/_components/Sto
 it('scrolls a constrained card through a full-screen backdrop and restores focus on Escape', async () => {
 	initializeTheme();
 	render(BentoSection);
-	const trigger = page.getByRole('link', { name: 'Explore What color will you choose?' });
+	const trigger = page.getByRole('link', { name: 'Explore Stock tag colors' });
 	await trigger.click();
-	const dialog = page.getByRole('dialog', { name: 'What color will you choose?' });
+	const dialog = page.getByRole('dialog', { name: 'Stock tag colors' });
 	await expect.element(dialog).toBeVisible();
 	const topGap = window.innerWidth >= 640 ? 64 : 32;
 	const card = dialog.element().querySelector<HTMLElement>('[data-bento-card]')!;
@@ -104,14 +104,12 @@ it('scrolls a constrained card through a full-screen backdrop and restores focus
 it('closes with the visible control and opens another topic with fresh scroll position', async () => {
 	initializeTheme();
 	render(BentoSection);
-	await page.getByRole('link', { name: 'Explore What color will you choose?' }).click();
-	await expect
-		.element(page.getByRole('dialog', { name: 'What color will you choose?' }))
-		.toBeVisible();
+	await page.getByRole('link', { name: 'Explore Stock tag colors' }).click();
+	await expect.element(page.getByRole('dialog', { name: 'Stock tag colors' })).toBeVisible();
 	await page.getByRole('button', { name: 'Close topic', exact: true }).click();
 	await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
-	await page.getByRole('link', { name: 'Explore Full color. Both sides.' }).click();
-	const dialog = page.getByRole('dialog', { name: 'Full color. Both sides.' });
+	await page.getByRole('link', { name: 'Explore Full-color printing' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Full-color printing' });
 	await expect.element(dialog).toBeVisible();
 	expect(dialog.element().scrollTop).toBe(0);
 	await page.getByRole('button', { name: 'Close topic', exact: true }).click();
@@ -121,8 +119,8 @@ it('closes with the visible control and opens another topic with fresh scroll po
 it('builds one sample request from selected colors and presents divided content sections', async () => {
 	initializeTheme();
 	render(BentoSection);
-	await page.getByRole('link', { name: 'Explore What color will you choose?' }).click();
-	const dialog = page.getByRole('dialog', { name: 'What color will you choose?' });
+	await page.getByRole('link', { name: 'Explore Stock tag colors' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Stock tag colors' });
 	await expect.element(dialog).toBeVisible();
 	const sampleTrigger = page.getByRole('button', { name: 'Request Samples', exact: true }).first();
 	await sampleTrigger.click();
@@ -185,12 +183,13 @@ it('builds one sample request from selected colors and presents divided content 
 it('previews stock colors and both artwork faces with a padded final sample section', async () => {
 	initializeTheme();
 	render(BentoSection);
-	await page.getByRole('link', { name: 'Explore What color will you choose?' }).click();
-	const dialog = page.getByRole('dialog', { name: 'What color will you choose?' });
+	await page.getByRole('link', { name: 'Explore Stock tag colors' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Stock tag colors' });
 	await page.getByRole('radio', { name: 'Preview Blue (Dark)', exact: true }).click();
 	const preview = dialog.element().querySelector<HTMLElement>('[data-stock-preview-color]')!;
 	expect(preview.dataset.stockPreviewColor).toBe('blue-dark');
 	expect(preview.dataset.stockPreviewSide).toBe('front');
+	await page.getByRole('button', { name: 'Customize', exact: true }).click();
 	await page.getByRole('button', { name: 'Flip tag', exact: true }).click();
 	await expect.poll(() => preview.dataset.stockPreviewSide).toBe('back');
 	await userEvent.hover(page.getByRole('button', { name: 'Show tag front', exact: true }));
@@ -461,15 +460,15 @@ it('preloads photos on hover and keyboard focus without repeating the same decod
 it('dismisses the bento dialog from its backdrop without dismissing content clicks or drags', async () => {
 	initializeTheme();
 	render(BentoSection);
-	const trigger = page.getByRole('link', { name: 'Explore What color will you choose?' });
+	const trigger = page.getByRole('link', { name: 'Explore Stock tag colors' });
 	await trigger.click();
-	const dialog = page.getByRole('dialog', { name: 'What color will you choose?' });
+	const dialog = page.getByRole('dialog', { name: 'Stock tag colors' });
 	await expect.element(dialog).toBeVisible();
 	const card = dialog.element().querySelector<HTMLElement>('[data-bento-card]')!;
 	await expect
 		.poll(() => Math.round(card.getBoundingClientRect().top))
 		.toBe(window.innerWidth >= 640 ? 64 : 32);
-	await page.getByRole('heading', { name: 'What color will you choose?', exact: true }).click();
+	await page.getByRole('heading', { name: 'Stock tag colors', exact: true }).click();
 	await expect.element(dialog).toBeVisible();
 	card.dispatchEvent(
 		new PointerEvent('pointerdown', { bubbles: true, isPrimary: true, button: 0 })
@@ -487,8 +486,8 @@ it('dismisses the bento dialog from its backdrop without dismissing content clic
 it('dismisses only the lightbox when its backdrop is clicked above a bento dialog', async () => {
 	initializeTheme();
 	render(BentoSection);
-	await page.getByRole('link', { name: 'Explore What color will you choose?' }).click();
-	const parent = page.getByRole('dialog', { name: 'What color will you choose?' });
+	await page.getByRole('link', { name: 'Explore Stock tag colors' }).click();
+	const parent = page.getByRole('dialog', { name: 'Stock tag colors' });
 	await expect.element(parent).toBeVisible();
 	const trigger = parent.element().querySelector<HTMLButtonElement>('[data-stock-photo-color]')!;
 	trigger.focus({ preventScroll: true });
@@ -514,8 +513,8 @@ it('dismisses only the lightbox when its backdrop is clicked above a bento dialo
 it('renders the stock total for root-layout count-up enhancement', async () => {
 	initializeTheme();
 	render(BentoSection);
-	await page.getByRole('link', { name: 'Explore What color will you choose?' }).click();
-	const dialog = page.getByRole('dialog', { name: 'What color will you choose?' });
+	await page.getByRole('link', { name: 'Explore Stock tag colors' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Stock tag colors' });
 	await expect.element(dialog).toBeVisible();
 	const number = dialog.element().querySelector<HTMLElement>('[data-stock-color-total]')!;
 	// The root layout enhances this final, accessible value when it enters the viewport.

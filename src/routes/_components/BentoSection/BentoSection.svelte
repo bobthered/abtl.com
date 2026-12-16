@@ -8,6 +8,8 @@
 		Container,
 		Dialog,
 		Div,
+		H2,
+		P,
 		Section
 	} from '#lib/components';
 	import BentoTopicContent from '../../capabilities/[topic]/_components/BentoTopicContent.svelte';
@@ -122,12 +124,14 @@
 
 <Section
 	id="possibilities"
-	variants={['surfaceAlternate']}
+	variants={['surface']}
 	aria-label="Tag and label options"
 	data-bento-section
 	data-bento-ready={isReady}
 >
 	<Container variants={['section']}>
+		<P variants={['eyebrow']}>Our capabilities</P>
+		<H2 variants={['section']}>From paper to finished print.</H2>
 		<Div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
 			{#each orderedTopics.slice(0, 6) as topic, index (topic.id)}
 				<BentoItem
@@ -188,7 +192,7 @@
 						<X class="size-5" aria-hidden="true" />
 					</Button>
 				</Div>
-				<BentoTopicContent topic={selectedTopic} onClose={closeDialog} />
+				<BentoTopicContent topic={selectedTopic} />
 			</Card>
 		</Container>
 	{/if}

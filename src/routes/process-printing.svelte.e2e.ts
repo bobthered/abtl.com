@@ -1,24 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-test('full-color printing opens a routed dialog, combines ink channels, and flips distinct artwork', async ({
-	page
-}) => {
+test('full-color printing combines ink channels and flips distinct artwork', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await page.goto('/');
-	await expect(page.locator('[data-bento-section]')).toHaveAttribute('data-bento-ready', 'true');
-	const trigger = page.locator('[data-bento-topic="full-color-printing"]');
-	await expect(page.locator('[data-bento-topic="materials"]')).toHaveCount(0);
-	await page.setViewportSize({ width: 1440, height: 900 });
-	const slot = await trigger.evaluate((element) =>
-		[...element.parentElement!.children].indexOf(element)
-	);
-	await expect(trigger).toHaveCSS('grid-column-end', 'span ' + [4, 2, 2, 2, 2, 6][slot]);
-	await trigger.scrollIntoViewIfNeeded();
-	await trigger.click();
-	await expect(page).toHaveURL(/\/capabilities\/full-color-printing$/);
-	const dialog = page.getByRole('dialog', { name: 'Full color. Both sides.' });
-	await expect(dialog).toBeVisible();
-	const studio = dialog.locator('[data-process-section="process"]');
+	await page.goto('/capabilities/full-color-printing');
+	const studio = page.locator('[data-process-section="process"]');
 	const artwork = studio.locator('[data-print-channels]');
 	await artwork.scrollIntoViewIfNeeded();
 	await expect(artwork).toHaveAttribute('data-print-ready', 'true');
@@ -59,8 +44,9 @@ test('full-color printing opens a routed dialog, combines ink channels, and flip
 			artwork.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL())
 		)
 		.toBe(composite);
-	const sides = dialog.locator('[data-process-section="sides"]');
+	const sides = page.locator('[data-process-section="sides"]');
 	const duplex = sides.locator('[data-flip-face][aria-hidden="false"] [data-print-duplex]');
+	await sides.getByRole('button', { name: 'Customize' }).click();
 	await sides.scrollIntoViewIfNeeded();
 	const face = await duplex
 		.locator('canvas')
@@ -73,14 +59,8 @@ test('full-color printing opens a routed dialog, combines ink channels, and flip
 			duplex.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL())
 		)
 		.not.toBe(face);
-	await page.keyboard.press('Escape');
-	await expect(page).toHaveURL(/\/$/);
-	await expect(trigger).toBeFocused();
-	await trigger.click();
 	await page.reload();
-	await expect(
-		page.getByRole('heading', { level: 1, name: 'Full color. Both sides.' })
-	).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Full-color printing' })).toBeVisible();
 	await expect(page.getByRole('dialog')).toHaveCount(0);
 	for (const width of [390, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
@@ -89,66 +69,4 @@ test('full-color printing opens a routed dialog, combines ink channels, and flip
 		expect(contact!.x).toBeCloseTo(0, 0);
 		expect(contact!.width).toBeCloseTo(width, 0);
 	}
-});
-
-test('printing tile registers on hover and keyboard focus, then rests', async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('[data-bento-section]')).toHaveAttribute('data-bento-ready', 'true');
-	const trigger = page.locator('[data-bento-topic="full-color-printing"]');
-	await trigger.scrollIntoViewIfNeeded();
-	await page.mouse.move(0, 0);
-	const artwork = trigger.locator('[data-print-preview]');
-	await expect(artwork).toHaveAttribute('data-print-motion', 'static');
-	const separated = await artwork
-		.locator('canvas')
-		.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
-	await trigger.hover();
-	await expect(artwork).toHaveAttribute('data-print-motion', 'active');
-	await expect(artwork).toHaveAttribute('data-print-motion', 'static');
-	const aligned = await artwork
-		.locator('canvas')
-		.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
-	expect(aligned).not.toBe(separated);
-	await page.mouse.move(0, 0);
-	await expect(artwork).toHaveAttribute('data-print-motion', 'static');
-	await expect
-		.poll(() =>
-			artwork.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL())
-		)
-		.toBe(separated);
-	await page.keyboard.press('Tab');
-	await trigger.focus();
-	await expect(artwork).toHaveAttribute('data-print-motion', 'static');
-	await expect
-		.poll(() =>
-			artwork.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL())
-		)
-		.toBe(aligned);
-});
-
-test('printing backdrop provides dark-mode ink contrast without filling the ink canvas', async ({
-	page
-}) => {
-	await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
-	await page.goto('/');
-	await expect(page.locator('[data-bento-section]')).toHaveAttribute('data-bento-ready', 'true');
-	const tile = page.locator('[data-bento-topic="full-color-printing"]');
-	await tile.scrollIntoViewIfNeeded();
-	await page.mouse.move(0, 0);
-	const art = tile.locator('[data-print-preview]');
-	await expect(art).toHaveAttribute('data-print-ready', 'true');
-	const canvas = art.locator('canvas');
-	const lightPixels = await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
-	const backdrop = art.locator('[data-print-backdrop]');
-	await expect(backdrop).toBeHidden();
-	await page.evaluate(() => {
-		document.documentElement.dataset.theme = 'dark';
-	});
-	await expect(backdrop).toBeVisible();
-	expect(await backdrop.evaluate((element) => getComputedStyle(element).backgroundImage)).toContain(
-		'radial-gradient'
-	);
-	expect(await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL())).toBe(
-		lightPixels
-	);
 });

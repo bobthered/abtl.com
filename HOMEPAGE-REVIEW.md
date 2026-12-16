@@ -1,13 +1,70 @@
-﻿# Site theme review
+# Storefront design review
 
-Use the fixed **Compare themes** button at the bottom right of any page. Its dialog switches the whole site between **A - Current ABTL theme** and **B - Monochrome** through Sveltewind's theme API. B derives its interface palette from the existing primary-500 color and its shades, with white surfaces and stronger headings. Photos, the main logo, swatches, stock colors, patches, eyelets, wire, string, and full-color printing elements retain their original colors. The dialog provides Dark, Light, and OS appearance choices. OS is the default and follows device changes live; explicit choices persist across reloads. Closing the dialog preserves the choice; Escape returns focus to the trigger.
+Use the local `design/corporate-redesign` branch. Run `npm run dev` and open the URL printed by Vite.
 
-Share explicit presentations with `/?siteTheme=current` or `/?siteTheme=monochrome` (the parameter works on any route). Valid parameters override saved choices. The selection persists across routes and reloads in local storage when allowed. With blocked storage, the current session remains usable; with JavaScript disabled, the existing A theme remains visible. The former `heroColor` and `heroVisual` experiments are retired.
+## Product showcase references
 
-The alternate component theme lives in `src/lib/themes/monochrome.ts`; `applySiteTheme` in `src/lib/theme.ts` swaps the complete Sveltewind theme and applies its Tailwind palette utilities to the document. The palette covers interface utility colors without overriding primary, brand, stock, patch, or process-ink tokens. Product images and canvases are not filtered, so product colors and full-color printing demonstrations stay accurate. Only the footer artwork is desaturated and tinted with primary-500 in B; a color blend preserves its light and shadow, and a matching alpha mask preserves transparency. Illustration panels use a stronger primary fill and ring to stay distinct from either section background in light and dark appearances. Attachment materials use dedicated color tokens so interface palette changes cannot recolor metal or string. Review both themes on desktop/mobile, in light/dark appearance, and on the same tasks and routes. Collect the exact URL alongside preference and task-completion feedback.
+| Site and recognition                                                                                                    | Design choice for Allen-Bailey                                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Cartier, Find Your Love](https://www.csswinner.com/details/cartier-find-your-love/19053), CSS Winner Site of the Day   | [Decimal's guided bracelet configurator](https://decimalstudios.com/projects/cartier-design-your-love-bracelet) puts a personal choice at the center of the experience. Give a visitor a tag to personalize in the tag studio and carry the same design into the quote. |
+| [My Little Storybook](https://lusion.co/projects/my_little_story_book/), Lusion, 2022 Webby winner                      | Connect an illustrated object to a larger scene. Here the mountain on the tag echoes the landscape behind it, while the cord anchors its motion.                                                                                                                        |
+| [B&O Play x Rapha](https://springsummer.dk/beoplay-rapha), Awwwards Site of the Day                                     | The cycling story connects the headphones to the people using them. Show the printed mountain beside the surrounding landscape, the label on the bottle and the tag against jacket fabric. Keep the quote link in place across all three scenes.                        |
+| [Setaprint](https://www.commarts.com/webpicks/setaprint), Communication Arts Webpick                                    | Its ink simulation makes an unfamiliar trade tangible. Let visitors move a loupe across printed details and bring four ink layers into alignment themselves.                                                                                                            |
+| [Kanak Naturals](https://www.cssdesignawards.com/sites/kanak-naturals/45795/), CSS Design Awards Website of the Day     | Scrolling reveals the products in three dimensions. Use ordinary page scrolling to bring the ink layers together. Once someone touches the slider, leave the position under their control.                                                                              |
+| [Miro Print Brokers](https://cssdesignawards.com/sites/miro-print-brokers/42821/), CSS Design Awards Website of the Day | Its animated color treatment makes printing memorable. Concentrate vivid color in the samples, process inks and actions. Keep the surrounding surfaces quiet.                                                                                                           |
 
-The requested reference, pancakestack.dev, could not be reached during implementation. B follows the requested primary-color treatment rather than a verified reproduction of that site.
+## Homepage
 
-This is a manual comparison strategy, not a randomized conversion experiment. No exposure or conversion events are collected. Before a production experiment, define a success metric, consent-aware analytics, random assignment, and an evaluation window.
+The [Blue Label Packaging homepage](https://www.bluelabelpackaging.com/) inspired the full-height slideshow, numbered alternating product rows, quotation, market tiles, photograph of a printer, related reading, contact band and grouped footer. Use Allen-Bailey destinations throughout. The Port & Co. brief is fictional and must stay labeled.
 
-Product photography and the facility replacement remain outstanding. Confirm physical stock weights, FlexDura/Durable specifications, patch colors and material compatibility, ribbon compatibility, and any XL purple collar offering before publishing specifications. Healthcare copy describes applications to discuss, not certified medical or sterilization performance. The corporate customer application remains a future integration; the short inquiry form remains in use. News remains explicitly labeled preview content.
+At desktop widths, check the transparent navigation against all three slides and its solid background after scrolling. On mobile, look for the heading above the imagery, three initial market tiles with a load-more control and collapsible footer links. Check hover, focus, touch, reduced motion, the header search and the quote link in light and dark mode with each palette.
+
+The first and last slides use generated product photography. The middle slide uses a locally encoded, muted WebM excerpt and poster from [Kuba Grzybek's industrial printing footage on Pexels](https://www.pexels.com/video/close-up-of-an-industrial-printing-machine-working-11730362/). The film and generated proof-checking scene are illustrative. The pictured press and operator do not document Allen-Bailey equipment or staff. The original product cutouts, market imagery, operator photo, film and poster are in `static/images/landing`. The message panel can open an email draft or pass the message to the existing contact form without adding text to the URL. Account ordering stays behind sign-in.
+
+## Work and sample tools
+
+Open `/work` for the interactive examples. The percentage describes the share of U.S. states served, calculated from 50 of 50 states. It is unrelated to shipments or delivery performance.
+
+[Shadcn Space Hero 77](https://shadcnspace.com/animated-blocks/hero-collection-orbiting-card-cloud-hero-section-77) inspired the full-width gallery. Watch 24 photographs enter clockwise, then follow the outer photos to both edges. The inner photos should fade behind the centered headline and its underlined italic phrase. Phones have two loops to keep the quote links clear.
+
+Scroll in both directions, hover to slow the photos and open one with a click or Enter. Escape should return focus to that photo. Check the pause control next to the sample brands stops both loops and the marquee. Enable reduced motion and check the photos remain selectable without moving.
+
+Use the product tiles by keyboard and pointer. Look for fine line patterns over each photo and a clear focus indicator. Follow the finishing link over the full-width image, then scroll to the four figures.
+
+### Illustrative work
+
+The six brand marks, two case studies, three carousel stories and their project figures are fictional. Keep their disclosures visible. Before substituting actual customer work, confirm the names, images and figures with the customer. The historical Kelly Bros. Nurseries account is separate from these examples.
+
+Advance the stories with the arrow buttons and swipe horizontally on a phone. The counter should wrap in both directions. On the Terra and Forma examples, open **Inspect print**, move the lens with a pointer or arrow keys and close with Escape. Try the same interaction on the beverage page.
+
+### Interactive samples
+
+Choose **Personalize this tag**. Try two lines of copy, switch between brass and zinc, and compare black and white elastic. The printed name should appear on both sides. Check that **Flip tag** turns the sample around the eyelet and reduced motion swaps faces immediately. The full photograph stays available when the interactive texture cannot load.
+
+Follow **Get a quote for this tag**. Check the message, email fallback and **Save both sides (PNG)**. The PNG is a visual reference for a conversation with sales. It is not print-ready artwork. The form carries a text description. Visitors can attach the image themselves if they choose to email. The browser keeps choices in history state for Back navigation. Check that a fresh visit to Contact opens a blank form and that the website URL contains no customer copy.
+
+Scroll to **Inside the press** and watch the four ink layers align. Try the slider with Home, End and the arrow keys. Change the design, scroll away and return to check the position holds. Reduced motion starts with the layers aligned. The demonstration approximates color separation for the screen. Use a physical proof to evaluate the actual inks and stock.
+
+- Follow **Request a quote** to the inquiry form. Check the email link when form delivery is unavailable.
+- Check the shipping globe on Work and the archive on About.
+- Turn JavaScript off and follow the product and quote links. The text and links should remain available.
+- On smaller screens, check that the navigation opens and closes and that selecting a product dismisses the menu.
+
+## Inside pages
+
+- Follow a chapter link in the artwork guide. The full text stays visible. On the attachments product page, open a different finish and confirm that the photograph changes with it.
+- Switch between the photo concept and the live preview. Change the patch color on the photo and try flat artwork on the beverage page. Verify the previous selection survives a trip back to the photo.
+- Use the chapter links on a capability or market page. Try a material, change an ink channel, flip a tag and open the stock sample picker.
+- Open a company archive image, read a newsroom preview, and check the directions link on Contact.
+- Use the footer's **Appearance** control to check light, dark and device settings. The Standard and Monochrome options preserve the product illustrations' material colors.
+- With demo access enabled locally, sign in, filter previous orders, review a reorder and open the empty cart. The demo does not submit live orders or accept payments.
+
+## Imagery
+
+The [gallery images](src/routes/work/_components/SiteHero/photography.md) and [application studies](src/lib/data/product-studies.md) are generated concepts. Check the examples against available products and replace them with approved production photography where appropriate before publishing. Use physical samples for color matching.
+
+## Tag image checks
+
+Inspect both tag shoulders, the square bottom corners and the reinforcement around the hole in each full-size image. Judge the 2:1 ratio on the paper, excluding the string and the scene. Test the patch picker with red and white on both phone and desktop. The manila paper and blue background should retain their original colors. Check the paper reinforcement under both eyelet finishes on each side of the studio preview and saved PNG.
+
+The stock gallery uses the supplied production paths. Regenerate its 21 examples with `node scripts/composite-stock-photos.mjs`. The legacy tag and label pairing and the illustrative cord reel, centenary and industrial print shop scenes were regenerated alongside the product studies. The historical archive photos are unchanged.

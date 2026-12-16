@@ -7,13 +7,11 @@ test('megamenu clips horizontal travel and animates height in both directions', 
 }) => {
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	await page.goto('/products');
-	await page.waitForFunction(() =>
-		document.getAnimations().some((animation) => animation.id === 'illustration-float')
-	);
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	// Stress natural content sizing now that compact labels normally fit the minimum panel height.
 	await page.addStyleTag({ content: '[data-nav-panel] nav > a { min-height: 100px; }' });
 	const navigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
-	await navigation.getByRole('button', { name: 'Markets', exact: true }).hover();
+	await navigation.getByRole('button', { name: 'Products', exact: true }).hover();
 	const viewport = page.locator('[data-nav-viewport]');
 	await expect(viewport).toBeVisible();
 	await viewport.evaluate(async (node) => {
@@ -55,7 +53,7 @@ test('megamenu clips horizontal travel and animates height in both directions', 
 	});
 	const largeHeight = (await viewport.boundingBox())!.height;
 	await expect(viewport).toHaveCSS('overflow-y', 'hidden');
-	await navigation.getByRole('button', { name: 'Markets', exact: true }).hover();
+	await navigation.getByRole('button', { name: 'Products', exact: true }).hover();
 	await expect.poll(heightFrames).toEqual([largeHeight, smallHeight]);
 	await expect(viewport).toHaveCSS('overflow-x', 'hidden');
 	await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -68,7 +66,7 @@ test('capability megamenu fits all links and scrolls within short viewports', as
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	await page.goto('/');
-	await expect(page.locator('[data-bento-ready]')).toHaveAttribute('data-bento-ready', 'true', {
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current', {
 		timeout: 60000
 	});
 	const trigger = page
@@ -83,14 +81,14 @@ test('capability megamenu fits all links and scrolls within short viewports', as
 			(await panel.boundingBox())!.y + (await panel.boundingBox())!.height
 		);
 	}
-	await page.setViewportSize({ width: 1440, height: 500 });
+	await page.setViewportSize({ width: 1440, height: 340 });
 	const last = links.last();
 	await last.focus();
 	await last.scrollIntoViewIfNeeded();
 	await expect(page.locator('[data-nav-viewport]')).toHaveCSS('overflow-y', 'auto');
 	const bounds = (await last.boundingBox())!;
 	expect(bounds.y).toBeGreaterThanOrEqual(0);
-	expect(bounds.y + bounds.height).toBeLessThanOrEqual(500);
+	expect(bounds.y + bounds.height).toBeLessThanOrEqual(340);
 	await expect(last).toBeFocused();
 });
 
@@ -105,7 +103,7 @@ const routes = [
 	'resources'
 ];
 
-test('navigation pages render with real links and a sign-in placeholder', async ({ page }) => {
+test('navigation pages render with real links and customer sign-in', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	for (const route of routes) {
@@ -126,9 +124,9 @@ test('navigation pages render with real links and a sign-in placeholder', async 
 					: createPageTitle(expectedRoute)
 		);
 		const mainNavigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
-		await expect(mainNavigation.getByRole('button', { name: 'Products', exact: true })).toHaveCount(
-			0
-		);
+		await expect(
+			mainNavigation.getByRole('button', { name: 'Products', exact: true })
+		).toBeVisible();
 		for (const section of sections) {
 			await expect(
 				mainNavigation.getByRole(section.children.length ? 'button' : 'link', {
@@ -147,19 +145,17 @@ test('navigation pages render with real links and a sign-in placeholder', async 
 			true
 		);
 	}
-	await expect(page.locator('header')).not.toContainText('Request a Quote');
+	await expect(page.locator('header a[href="/contact"]')).toBeVisible();
 });
 
 test('compact navigation reaches pages and closes after selection', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto('/products');
-	await page.waitForFunction(() =>
-		document.getAnimations().some((animation) => animation.id === 'illustration-float')
-	);
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	await page.getByRole('button', { name: 'Open navigation menu' }).click();
 	const navigation = page.getByRole('navigation', { name: 'Mobile navigation', exact: true });
-	await expect(navigation.getByRole('button', { name: 'Products', exact: true })).toHaveCount(0);
+	await expect(navigation.getByRole('button', { name: 'Products', exact: true })).toBeVisible();
 	for (const section of sections.filter((section) => section.children.length)) {
 		await navigation.getByRole('button', { name: section.label, exact: true }).click();
 		await expect(
@@ -199,9 +195,7 @@ test('landing pages fit compact screens in dark mode', async ({ page }) => {
 test('mega menu transitions directionally and supports keyboard dismissal', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	await page.goto('/products');
-	await page.waitForFunction(() =>
-		document.getAnimations().some((animation) => animation.id === 'illustration-float')
-	);
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	const mainNavigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
 	await mainNavigation.getByRole('button', { name: 'Capabilities', exact: true }).hover();
 	await expect(page.locator('[data-nav-panel]:not([inert])')).toHaveAttribute(
@@ -239,9 +233,7 @@ test('submenus show sorted route titles and all destinations exist', async ({ pa
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/products');
-	await page.waitForFunction(() =>
-		document.getAnimations().some((animation) => animation.id === 'illustration-float')
-	);
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	const mainNavigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
 	for (const section of sections) {
 		if (section.children.length) {
@@ -276,11 +268,9 @@ test('submenus show sorted route titles and all destinations exist', async ({ pa
 test('mega menu runs reveal and real horizontal panel transitions', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	await page.goto('/products');
-	await page.waitForFunction(() =>
-		document.getAnimations().some((animation) => animation.id === 'illustration-float')
-	);
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	const navigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
-	await navigation.getByRole('button', { name: 'Markets', exact: true }).hover();
+	await navigation.getByRole('button', { name: 'Products', exact: true }).hover();
 	const menu = page.locator('#desktop-subnavigation');
 	await expect(menu).toBeVisible();
 	expect(
@@ -314,11 +304,11 @@ test('mega menu runs reveal and real horizontal panel transitions', async ({ pag
 			};
 		});
 	await expect.poll(getTravel).toEqual({ start: 96, end: 0 });
-	await expect(page.locator('[data-nav-panel][inert]')).toContainText('Explore Markets');
+	await expect(page.locator('[data-nav-panel][inert]')).toContainText('Explore Products');
 	await menu.evaluate(async (node) => {
 		await Promise.all(node.getAnimations({ subtree: true }).map((animation) => animation.finished));
 	});
-	await navigation.getByRole('button', { name: 'Markets', exact: true }).hover();
+	await navigation.getByRole('button', { name: 'Products', exact: true }).hover();
 	await expect.poll(getTravel).toEqual({ start: -96, end: 0 });
 	await menu.evaluate(async (node) => {
 		await Promise.all(node.getAnimations({ subtree: true }).map((animation) => animation.finished));
@@ -339,20 +329,17 @@ test('mobile utilities live in the menu and submenus slide with matching link si
 }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto('/products');
-	await page.waitForFunction(() =>
-		document.getAnimations().some((animation) => animation.id === 'illustration-float')
-	);
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	const header = page.locator('header');
 	await expect(header.getByRole('link', { name: 'Contact', exact: true })).not.toBeVisible();
-	await expect(
-		header.getByRole('button', { name: 'Sign In (coming soon)', exact: true })
-	).not.toBeVisible();
+	await expect(header.getByRole('link', { name: 'Sign in', exact: true })).not.toBeVisible();
 	await page.getByRole('button', { name: 'Open navigation menu' }).click();
 	const menu = page.getByRole('navigation', { name: 'Mobile navigation', exact: true });
 	await expect(menu.getByRole('link', { name: 'Contact', exact: true })).toBeVisible();
-	await expect(
-		menu.getByRole('button', { name: 'Sign In (coming soon)', exact: true })
-	).toHaveAttribute('href', '/sign-in');
+	await expect(menu.getByRole('link', { name: 'Sign in', exact: true })).toHaveAttribute(
+		'href',
+		'/sign-in'
+	);
 	const resources = menu.getByRole('button', { name: 'Resources', exact: true });
 	const sizing = (node: HTMLElement | SVGElement) => {
 		const style = getComputedStyle(node);

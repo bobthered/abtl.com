@@ -22,27 +22,21 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				.fill('Can we discuss a tag project?');
 			expect(await form.evaluate((node) => (node as HTMLFormElement).checkValidity())).toBe(true);
 			await expect(form.getByRole('radio')).toHaveCount(0);
-			await expect(page.locator('[data-content-layout]')).toHaveCount(1);
-			await expect(page.locator('[data-content-body] > section')).toHaveCount(3);
-			await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
+			await expect(page.locator('#contact-inquiry h1')).toHaveText('Request a quote');
+			await expect(page.getByRole('link', { name: 'Email a quote request' })).toHaveAttribute(
 				'href',
-				'tel:+18005418868'
-			);
-			await expect(page.locator('#contact-location img')).toHaveAttribute(
-				'src',
-				'/images/about/golden-hour-industrial-complex-aerial.webp'
+				'mailto:sales@abtl.com?subject=Quote%20request'
 			);
 			await expect(page.locator('#contact-location iframe')).toHaveCount(0);
-			await expect(page.locator('#contact-location address')).toContainText('3177 Lehigh St.');
-			await expect(page.locator('#contact-location address')).toContainText('Caledonia, NY 14423');
+			await expect(page.locator('#contact-location')).toContainText('3177 Lehigh St.');
+			await expect(page.locator('#contact-location')).toContainText('Caledonia, NY 14423');
 			await expect(page.getByRole('link', { name: /Open directions/ })).toHaveAttribute(
 				'href',
 				/google.com\/maps\/search/
 			);
-			await expect(page.getByRole('link', { name: '800.541.8868', exact: true })).toHaveAttribute(
-				'href',
-				'tel:+18005418868'
-			);
+			await expect(
+				page.locator('#contact-phone').getByRole('link', { name: '800.541.8868', exact: true })
+			).toHaveAttribute('href', 'tel:+18005418868');
 			// Local delivery is intentionally unconfigured; no real emails are sent by browser checks.
 			await expect(form.getByRole('button', { name: 'Send inquiry', exact: true })).toBeDisabled();
 			await expect(form).toContainText('Online sending is currently unavailable.');
@@ -58,10 +52,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
 }
 
 test('contact action validates and preserves an undelivered inquiry without JavaScript', async ({
+	baseURL,
 	browser,
 	request
 }) => {
 	const invalid = await request.post('/contact', {
+		headers: { Origin: new URL(baseURL!).origin },
 		form: { name: ' ', email: 'bad', message: ' ' }
 	});
 	expect(invalid.status()).toBe(400);

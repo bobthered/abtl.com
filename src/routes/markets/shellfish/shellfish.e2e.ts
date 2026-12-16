@@ -13,7 +13,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			);
 			await expect(page).toHaveTitle('Shellfish | Allen-Bailey Tag & Label');
 			await expect(page.locator('[data-content-body] > section')).toHaveCount(3);
-			await expect(page.locator('[data-content-cta] a')).toHaveAttribute('href', '/contact');
+			await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
+				'href',
+				'/contact#contact-inquiry'
+			);
 			await page
 				.getByRole('textbox', { name: 'Company or harvester name' })
 				.fill('Example Shellfish Co.');
@@ -99,7 +102,10 @@ test('shellfish examples retain visible content without JavaScript', async ({ br
 	await expect(page.locator('[data-flip-face="front"] [data-shellfish-company]')).toHaveText(
 		'Your Shellfish Company'
 	);
-	await expect(page.locator('[data-content-cta] a')).toHaveAttribute('href', '/contact');
+	await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
+		'href',
+		'/contact#contact-inquiry'
+	);
 	await expect(page.locator('[data-shellfish-sheet-tag]')).toHaveCount(6);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 	await context.close();
@@ -113,6 +119,11 @@ test('pinfed feed animates while its viewport stays fixed', async ({ page }) => 
 		'true'
 	);
 	const panel = page.locator('[data-shellfish-pinfed]');
+	await page
+		.locator('[data-product-study]')
+		.filter({ has: panel })
+		.getByRole('button', { name: 'Customize' })
+		.click();
 	await panel.scrollIntoViewIfNeeded();
 	const height = (await panel.boundingBox())!.height;
 	const track = panel.locator('[data-shellfish-feed]');

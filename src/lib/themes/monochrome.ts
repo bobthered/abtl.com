@@ -4,63 +4,8 @@ import { twMerge } from 'tailwind-merge';
 type ThemeObject = ReturnType<Theme['get']['theme']>;
 
 // Literal utilities let Tailwind generate the palette without inline styles or custom CSS.
-// Brand, stock, patch, and process-ink tokens intentionally retain their original colors.
-export const monochromePalette = `[--color-gray-50:var(--color-primary-50)]
-[--color-gray-100:var(--color-primary-100)]
-[--color-gray-200:var(--color-primary-200)]
-[--color-gray-300:var(--color-primary-300)]
-[--color-gray-400:var(--color-primary-400)]
-[--color-gray-500:var(--color-primary-500)]
-[--color-gray-600:var(--color-primary-600)]
-[--color-gray-700:var(--color-primary-700)]
-[--color-gray-800:var(--color-primary-800)]
-[--color-gray-900:var(--color-primary-900)]
-[--color-gray-950:var(--color-primary-950)]
-[--color-slate-50:var(--color-primary-50)]
-[--color-slate-100:var(--color-primary-100)]
-[--color-slate-200:var(--color-primary-200)]
-[--color-slate-300:var(--color-primary-300)]
-[--color-slate-400:var(--color-primary-400)]
-[--color-slate-500:var(--color-primary-500)]
-[--color-slate-600:var(--color-primary-600)]
-[--color-slate-700:var(--color-primary-700)]
-[--color-slate-800:var(--color-primary-800)]
-[--color-slate-900:var(--color-primary-900)]
-[--color-slate-950:var(--color-primary-950)]
-[--color-zinc-50:var(--color-primary-50)]
-[--color-zinc-100:var(--color-primary-100)]
-[--color-zinc-200:var(--color-primary-200)]
-[--color-zinc-300:var(--color-primary-300)]
-[--color-zinc-400:var(--color-primary-400)]
-[--color-zinc-500:var(--color-primary-500)]
-[--color-zinc-600:var(--color-primary-600)]
-[--color-zinc-700:var(--color-primary-700)]
-[--color-zinc-800:var(--color-primary-800)]
-[--color-zinc-900:var(--color-primary-900)]
-[--color-zinc-950:var(--color-primary-950)]
-[--color-neutral-50:var(--color-primary-50)]
-[--color-neutral-100:var(--color-primary-100)]
-[--color-neutral-200:var(--color-primary-200)]
-[--color-neutral-300:var(--color-primary-300)]
-[--color-neutral-400:var(--color-primary-400)]
-[--color-neutral-500:var(--color-primary-500)]
-[--color-neutral-600:var(--color-primary-600)]
-[--color-neutral-700:var(--color-primary-700)]
-[--color-neutral-800:var(--color-primary-800)]
-[--color-neutral-900:var(--color-primary-900)]
-[--color-neutral-950:var(--color-primary-950)]
-[--color-stone-50:var(--color-primary-50)]
-[--color-stone-100:var(--color-primary-100)]
-[--color-stone-200:var(--color-primary-200)]
-[--color-stone-300:var(--color-primary-300)]
-[--color-stone-400:var(--color-primary-400)]
-[--color-stone-500:var(--color-primary-500)]
-[--color-stone-600:var(--color-primary-600)]
-[--color-stone-700:var(--color-primary-700)]
-[--color-stone-800:var(--color-primary-800)]
-[--color-stone-900:var(--color-primary-900)]
-[--color-stone-950:var(--color-primary-950)]
-[--color-red-50:var(--color-primary-50)]
+// Neutral, brand, stock, patch, and process-ink tokens intentionally retain their original colors.
+export const monochromePalette = `[--color-red-50:var(--color-primary-50)]
 [--color-red-100:var(--color-primary-100)]
 [--color-red-200:var(--color-primary-200)]
 [--color-red-300:var(--color-primary-300)]
@@ -281,10 +226,7 @@ export const createMonochromeTheme = (current: ThemeObject): ThemeObject => {
 	for (const name of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) {
 		alternate[name].base = twMerge(alternate[name].base, 'font-medium');
 	}
-	alternate.section.variants!.surface = 'bg-white dark:bg-gray-950';
-	alternate.section.variants!.surfaceAlternate = 'bg-primary-100 dark:bg-primary-900';
 	alternate.div.variants!.illustration =
-		'group relative overflow-hidden rounded-sm bg-primary-200 inset-ring-1 inset-ring-primary-300/60 dark:bg-primary-800 dark:inset-ring-primary-600/60';
-	alternate.img.base = twMerge(alternate.img.base, '[&[data-footer-artwork]]:grayscale');
+		'group relative overflow-hidden rounded-sm bg-gray-100 inset-ring-1 inset-ring-gray-300/60 dark:bg-gray-800 dark:inset-ring-gray-600/60';
 	return alternate;
 };

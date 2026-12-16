@@ -6,17 +6,12 @@ effect and settings, and topic artwork that can appear in both gallery previews 
 topic pages (BentoPreview, StockTagColumns, ShippingGlobe, ProcessArtwork,
 VariableDataPreview, WarehouseScene, WeatherTag).
 
-Homepage sections belong to `src/routes/_components`: SiteHero, its TagRain
-animation/viewer, ProductionMetrics, BentoSection, and NewsHighlights. The preserved TagMachine
-experiment also stays with the homepage.
+The homepage owns SiteHero, Collection, Reach, Projects, PrintRegister and TagStudio under `src/routes/_components`. The gallery uses direct links to standalone pages. PrintRegister creates a browser preview of the four process inks from a transparent tag image. PrintLoupe is shared by Projects, TagStudio and ProductStudy. Place it alongside an object-cover photo with percentage-based object positioning in a positioned wrapper matching the displayed image. BentoSection, TagRain and TagMachine are retained experiments. StockTagColumns tests still use BentoSection to check the artwork in a tile.
 
-Topic page content belongs to `src/routes/capabilities/[topic]/_components`, grouped by topic.
-BentoTopicContent selects that content for the standalone route and the homepage
-dialog. Its content, sample picker, example marquees, and private data are not
-shared UI exports. Shared stock colors and the topic registry live in `src/lib/data`.
+Topic pages own their content and sample pickers. BentoTopicContent selects the capability or stock color content, and ContentLayout provides the shared introduction, chapter navigation and closing action. Shared stock colors and the topic registry live in `src/lib/data`.
 
-Move private helpers and tests with their component. Reusable components should
-not import route components. The StockTagColumns integration test imports the
-homepage gallery solely to verify the illustration in its real tile layout.
+SampleStories pairs a series of expandable examples with photographs. Use it on product pages where the reader is comparing options. Keep long-form guides open for reading and link directly to their chapters.
 
-Product illustration panels share the Div `illustration` theme variant for the stock-color studio gradient and radius. Apply `floatIllustration` from `#lib/attachments` to an inner artwork wrapper, keeping controls/captions stationary and existing rotation or canvas interactions on its children. The shared motion pauses during interaction, offscreen, in hidden tabs, and for reduced motion.
+ProductStudy pairs a photo with its interactive preview. Give it a selection value when external settings should open the preview, or a photo snippet when the settings update the photo directly. The hidden preview stays mounted and inert so a visitor can switch views without losing their work. See the [image prompts](../data/product-studies.md) before replacing any photo used with an overlay.
+
+Product illustration panels share the Div `illustration` theme variant for their neutral surface and radius. Apply `floatIllustration` from `#lib/attachments` to an inner artwork wrapper, keeping controls/captions stationary and existing rotation or canvas interactions on its children. The shared motion pauses during interaction, offscreen, in hidden tabs, and for reduced motion.

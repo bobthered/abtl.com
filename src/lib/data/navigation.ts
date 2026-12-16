@@ -77,7 +77,7 @@ export const navigation: NavigationSection[] = [
 			{
 				href: '/markets/merchandise-tags',
 				label: 'Merchandise Tags',
-				description: 'Scalloped marking and jewelry tags in 21 stock colors.'
+				description: 'Merchandise, marking and jewelry tags in 21 stock colors.'
 			},
 			{
 				href: '/markets/shellfish',
@@ -87,7 +87,7 @@ export const navigation: NavigationSection[] = [
 			{
 				href: '/markets/tree-tags',
 				label: 'Tree Tags',
-				description: 'Standard and custom tree-shaped tags on your choice of substrate.'
+				description: 'Standard and custom tree tags on your choice of substrate.'
 			}
 		]
 	},
@@ -156,12 +156,6 @@ export const navigation: NavigationSection[] = [
 		description: 'Our Caledonia roots and more than a century of manufacturing.',
 		children: []
 	},
-	// {
-	// 	href: '/careers',
-	// 	label: 'Careers',
-	// 	description: '',
-	// 	children: []
-	// },
 	{
 		href: '/news',
 		label: 'News',
@@ -186,6 +180,12 @@ export const contactNavigation = { href: '/contact', label: 'Contact' };
 // Contact joins the main links on desktop, mobile, and in the footer.
 export const allNavigation = [
 	...navigation,
+	{
+		href: '/work',
+		label: 'Work',
+		description: 'Explore print samples, customer stories and the tag studio.',
+		children: []
+	},
 	{ ...contactNavigation, description: '', children: [] }
 ].sort(
 	(first, second) =>
@@ -193,6 +193,8 @@ export const allNavigation = [
 		first.label.localeCompare(second.label)
 );
 
-// Products remains available in the footer; primary navigation focuses on capabilities and markets.
-export const mainNavigation = allNavigation.filter((section) => section.href !== '/products');
-export const mobileNavigation = allNavigation.filter((section) => section.href !== '/products');
+// Keep all menu destinations available, with products first on both screen sizes.
+export const mainNavigation = [...allNavigation].sort(
+	(a, b) => Number(b.href === '/products') - Number(a.href === '/products')
+);
+export const mobileNavigation = mainNavigation;

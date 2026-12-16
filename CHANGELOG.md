@@ -5,21 +5,31 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-
-<!-- pending-base: d0534df68efb1cf0f4250eeb0275967b39912140 -->
+<!-- pending-base: 912d7f5819ecfcddf9c871e158503abc026b4462 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-fix: tint theme B footer artwork with the primary color
+feat: rebuild the storefront homepage and add an interactive Work gallery
 
-Apply a primary-500 color blend to the footer artwork in B while preserving luminance, transparency, and theme A's original colors. Update review guidance and browser checks for light and dark appearances, and record the committed appearance and product-color fixes in the changelog.
+Pair a three-slide hero with press footage, four product features, an illustrative brief, nine market tiles, an About feature, related articles and contact options. Carry message drafts into Contact or email.
+
+Add sticky navigation, keyword search, resource links and a responsive footer. Fix button hover and focus contrast in both themes.
+
+Move the 24-photo gallery, sample stories, metrics, shipping globe, print loupe and ink alignment demo to Work. Carry two-sided tag designs into editable quotes and PNG downloads.
+
+Document tag proportions, corner cuts and reinforcement patches in AGENTS.md. Regenerate product imagery and update interactive stock, attachment, merchandise, tree, shellfish and claim tag previews.
+
+Expand six articles and replace repetitive checklists with linked guidance. Refresh the archive, careers, sign-in, shop and error pages. Update design notes, browser and component coverage, demo order date tests and changelog history.
 ```
 
 ## 2026-10-31
 
+- **fix: tint theme B footer artwork with the primary color** (`912d7f5`)
+  Apply a masked primary-color blend to the grayscale footer illustration in theme B. Preserve theme A artwork and document light and dark appearance checks.
+
 - **fix: preserve product colors and refine theme comparison** (`d0534df`)
-  Add persisted Dark, Light, and OS appearance controls with live device updates. Derive B from the primary palette while preserving brand, stock, patch, process-ink, and attachment-material colors. Remove global artwork filters, apply footer grayscale, restore illustration-panel contrast, and update documentation and browser coverage. The footer grayscale treatment is extended with a primary tint in the pending work.
+  Add persisted Dark, Light, and OS appearance controls with live device updates. Derive B from the primary palette while preserving brand, stock, patch, process-ink, and attachment-material colors. Remove global artwork filters, apply footer grayscale, restore illustration-panel contrast, and update documentation and browser coverage. The footer grayscale treatment was extended with a primary tint in `912d7f5`.
 
 - **feat: add site theme comparison with a white and blue option** (`1123a9a`)
   Replace homepage-only comparisons with a floating dialog available across routes, persisted theme selection, and shareable URLs. Introduce the secondary Sveltewind theme, blue palette, artwork filters, canvas palette refreshes, documentation, and browser checks. The correction in `d0534df` replaces the blue palette with primary shades and preserves product and brand colors.

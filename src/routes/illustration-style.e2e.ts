@@ -8,11 +8,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' });
 		await page.goto('/resources/stock-colors', { waitUntil: 'domcontentloaded' });
 		const reference = page.locator('[data-illustration-surface]');
+		await page.getByRole('button', { name: 'Customize' }).click();
 		await reference.scrollIntoViewIfNeeded();
 		const background = await reference.evaluate(
-			(element) => getComputedStyle(element).backgroundImage
+			(element) => getComputedStyle(element).backgroundColor
 		);
-		expect(background).not.toBe('none');
+		expect(background).not.toBe('rgba(0, 0, 0, 0)');
 		for (const [route, count] of [
 			['synthetic-materials', 2],
 			['full-color-printing', 2]
@@ -22,9 +23,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await expect(surfaces).toHaveCount(count);
 			for (let index = 0; index < count; index++) {
 				const surface = surfaces.nth(index);
+				await page
+					.locator('[data-product-study]')
+					.nth(index)
+					.getByRole('button', { name: 'Customize' })
+					.click();
 				await surface.scrollIntoViewIfNeeded();
 				await page.mouse.move(0, 0);
-				expect(await surface.evaluate((element) => getComputedStyle(element).backgroundImage)).toBe(
+				expect(await surface.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe(
 					background
 				);
 				await expect
@@ -59,7 +65,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await page.setViewportSize({ width: 390, height: 844 });
 			for (const surface of await surfaces.all()) {
 				await surface.scrollIntoViewIfNeeded();
-				expect(await surface.evaluate((element) => getComputedStyle(element).backgroundImage)).toBe(
+				expect(await surface.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe(
 					background
 				);
 			}
@@ -97,15 +103,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				expect(sliderBounds.x - studioBounds.x).toBeCloseTo(24, 0);
 				await wind.fill('100');
 				await expect(wind).toHaveValue('100');
-				await expect(page.locator('[data-weather-tag]').first()).toHaveAttribute(
-					'data-weather-wind',
-					'100'
-				);
+				await expect(
+					page.locator('[data-synthetic-section="weather"] [data-weather-tag]')
+				).toHaveAttribute('data-weather-wind', '100');
 				await wind.fill('35');
-				await expect(page.locator('[data-weather-tag]').first()).toHaveAttribute(
-					'data-weather-wind',
-					'35'
-				);
+				await expect(
+					page.locator('[data-synthetic-section="weather"] [data-weather-tag]')
+				).toHaveAttribute('data-weather-wind', '35');
 				await wind.focus();
 				await page.keyboard.press('ArrowRight');
 				await expect(wind).toHaveValue('36');

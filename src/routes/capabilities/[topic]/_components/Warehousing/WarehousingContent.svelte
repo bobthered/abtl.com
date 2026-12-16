@@ -3,22 +3,24 @@
 	import {
 		A,
 		ActionLabel,
-		Br,
 		Button,
 		Container,
 		Div,
 		H2,
 		H3,
+		Img,
 		P,
+		ProductStudy,
 		RadioChoice,
 		Section,
 		Span,
 		WarehouseScene
 	} from '#lib/components';
-	import { Boxes, Check, PackageCheck, RotateCcw, Truck } from '#lib/icons';
+	import { Boxes, Check, RotateCcw, Truck } from '#lib/icons';
 	import { ContentLayout } from '#lib/layouts';
 	import type { Snippet } from 'svelte';
 	import { twMerge } from 'tailwind-merge';
+	import warehouse from '#lib/assets/tags/photos/blue-warehouse.webp';
 
 	// consts
 	const allocations = [2, 4, 6];
@@ -61,12 +63,15 @@
 		data-warehouse-section="volume"
 		aria-labelledby="warehouse-volume-heading"
 	>
+		<H3
+			id="warehouse-volume-heading"
+			variants={['h2.variant.section']}
+			class="mb-10 scroll-mt-20 text-center"
+		>
+			Production runs
+		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-5">
-			<Div class="lg:col-span-2">
-				<P variants={['eyebrow']}>Make more at once</P>
-				<H3 id="warehouse-volume-heading" class="text-4xl sm:text-5xl">
-					Think bigger.<Br />Ship in chapters.
-				</H3>
+			<Div class="order-last lg:col-span-2 lg:pl-10">
 				<P variants={['dialogBody']} class="mt-6">
 					A larger production run creates efficiencies that lower your unit price. You don't have to
 					receive it all at once. We can warehouse your finished tags and labels, then ship portions
@@ -77,45 +82,12 @@
 					<Span class="text-sm font-medium">One production run. Multiple releases.</Span>
 				</Div>
 			</Div>
-			<Div
-				class="overflow-hidden rounded-sm bg-gray-100 p-6 sm:p-10 lg:col-span-3 dark:bg-gray-900"
-			>
-				<Div class="flex items-center justify-between gap-4">
-					<Span class="text-sm font-medium">Produced together</Span>
-					<Span class="text-xs text-gray-500 dark:text-gray-400">Released over time</Span>
-				</Div>
-				<Div class="mt-8 grid grid-cols-12 gap-1.5" aria-hidden="true">
-					{#each Array.from({ length: 36 }, (_, i) => i) as item (item)}
-						<Div
-							class={twMerge(
-								'aspect-square rounded-sm motion-safe:transition-colors motion-safe:duration-700',
-								item < 12 ? 'bg-primary-500' : item < 24 ? 'bg-secondary-500' : 'bg-tertiary-500'
-							)}
-						/>
-					{/each}
-				</Div>
-				<Div class="mt-8 grid grid-cols-3 gap-4">
-					{#each ['First release', 'Next release', 'Held for later'] as label, index (label)}
-						<Div class="rounded-sm bg-white p-3 text-center dark:bg-gray-950">
-							<Span
-								class={twMerge(
-									'mb-3 block h-1 rounded-sm',
-									index === 0
-										? 'bg-primary-500'
-										: index === 1
-											? 'bg-secondary-500'
-											: 'bg-tertiary-500'
-								)}
-							/>
-							<P class="text-xs font-medium sm:text-sm">{label}</P>
-						</Div>
-					{/each}
-				</Div>
-				<P class="mt-6 text-xs text-gray-500 dark:text-gray-400">
-					A simplified view of a split-shipment order. Quantities and release plans are arranged
-					with your team.
-				</P>
-			</Div>
+			<Img
+				src="/images/studies/storage.webp"
+				alt="Labeled cartons on warehouse racks"
+				loading="lazy"
+				class="aspect-video w-full rounded-sm object-cover lg:col-span-3"
+			/>
 		</Div>
 	</Section>
 {/snippet}
@@ -126,11 +98,14 @@
 		data-warehouse-section="shelf"
 		aria-labelledby="warehouse-shelf-heading"
 	>
-		<Div class="max-w-3xl">
-			<P variants={['eyebrow']}>Your next order is already made</P>
-			<H3 id="warehouse-shelf-heading" class="text-4xl sm:text-5xl">
-				From our shelf.<Br />Into your workflow.
-			</H3>
+		<H3
+			id="warehouse-shelf-heading"
+			variants={['h2.variant.section']}
+			class="mb-10 scroll-mt-20 text-center"
+		>
+			Stock releases
+		</H3>
+		<Div class="mx-auto max-w-3xl text-center">
 			<P variants={['dialogBody']} class="mt-6">
 				When finished product is on the shelf, there's no new production run standing between you
 				and a release. Tell us what you need shipped. Your warehoused stock is available for
@@ -141,7 +116,13 @@
 			class="mt-10 grid gap-4 overflow-hidden rounded-sm bg-gray-100 lg:grid-cols-3 dark:bg-gray-900"
 		>
 			<Div class="relative min-w-0 lg:col-span-2">
-				<WarehouseScene class="min-h-80 sm:min-h-112" release={releases} {stock} />
+				<ProductStudy
+					src={warehouse}
+					alt="Inventory tag in a warehouse"
+					selection={JSON.stringify([stock, quantity])}
+				>
+					<WarehouseScene class="min-h-80 sm:min-h-112" release={releases} {stock} />
+				</ProductStudy>
 			</Div>
 			<Div class="flex flex-col justify-center gap-6 p-6 sm:p-8">
 				<Div aria-live="polite" aria-atomic="true">
@@ -182,12 +163,15 @@
 		data-warehouse-section="timing"
 		aria-labelledby="warehouse-timing-heading"
 	>
-		<Div class="grid items-center gap-4 lg:grid-cols-2">
-			<Div>
-				<P variants={['eyebrow']}>Move the waiting upstream</P>
-				<H3 id="warehouse-timing-heading" class="text-4xl sm:text-5xl">
-					Don't start the press.<Br />Start the shipment.
-				</H3>
+		<H3
+			id="warehouse-timing-heading"
+			variants={['h2.variant.section']}
+			class="mb-10 scroll-mt-20 text-center"
+		>
+			Delivery timing
+		</H3>
+		<Div class="grid items-center gap-4 lg:grid-cols-[1.15fr_1fr]">
+			<Div class="order-last lg:pl-8">
 				<P variants={['dialogBody']} class="mt-6">
 					Production takes place before the need becomes urgent. Warehousing moves that step out of
 					your next release, so your team can draw on finished inventory instead of waiting for it
@@ -250,19 +234,13 @@
 {/snippet}
 
 {#snippet callToAction()}
-	<Div><PackageCheck class="size-8" aria-hidden="true" /></Div>
-	<P variants={['eyebrow']} class="text-gray-300 dark:text-gray-600">
-		Plan the run. Choose the releases.
-	</P>
-	<H2 class="max-w-3xl text-4xl font-light tracking-tight sm:text-5xl">
-		Make room for what's next.<Br />We'll hold the tags.
-	</H2>
-	<P class="max-w-xl text-lg text-gray-300 dark:text-gray-600">
+	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">Plan your releases.</H2>
+	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		Tell us what you use, how much you need, and how often you need it. Let's plan a production
 		order and a warehousing arrangement around your workflow.
 	</P>
 	<A
-		variants={['button.base', 'button.variant.large', 'button.variant.neutral']}
+		variants={['button.base', 'button.variant.large']}
 		href="mailto:sales@abtl.com?subject=Warehousing%20%26%20scheduled%20releases&body=Tags%20or%20labels%3A%0AEstimated%20total%20quantity%3A%0ATypical%20release%20quantity%3A%0ARelease%20frequency%3A%0AShip-to%20locations%3A"
 	>
 		<ActionLabel>Plan your stock & releases</ActionLabel>
@@ -271,6 +249,12 @@
 
 <Div data-warehouse-content>
 	<ContentLayout
+		chapters={[
+			['warehouse-volume-heading', 'Production runs'],
+			['warehouse-shelf-heading', 'Stock releases'],
+			['warehouse-timing-heading', 'Delivery timing']
+		]}
+		image={warehouse}
 		callToActionAttributes={{ 'data-warehouse-section': 'contact' }}
 		{callToAction}
 		{introduction}

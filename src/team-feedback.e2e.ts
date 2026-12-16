@@ -1,14 +1,37 @@
 import { expect, test } from '@playwright/test';
 
-test('site themes switch through a floating dialog and persist across routes', async ({ page }) => {
+for (const colorScheme of ['light', 'dark'] as const) {
+	test('neutral homepage surfaces in both palettes in ' + colorScheme, async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 900 });
+		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+		const neutrals =
+			colorScheme === 'light'
+				? ['rgb(247, 247, 247)', 'rgb(255, 255, 255)']
+				: ['rgb(25, 25, 25)', 'rgb(36, 36, 36)'];
+		for (const palette of ['current', 'monochrome']) {
+			await page.goto('/?siteTheme=' + palette);
+			await expect(page.locator('html')).toHaveAttribute('data-site-theme', palette);
+			const surfaces = await page
+				.locator('html,main > section:not(:last-of-type),footer')
+				.evaluateAll((nodes) =>
+					Array.from(new Set(nodes.map((node) => getComputedStyle(node).backgroundColor))).sort()
+				);
+			expect(surfaces).toEqual(neutrals);
+			const action = page.getByRole('banner').getByRole('link', { name: 'Get a quote' });
+			await expect(action).toHaveCSS('white-space', 'nowrap');
+		}
+	});
+}
+
+test('site themes switch through a footer dialog and persist across routes', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/?siteTheme=monochrome');
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'monochrome');
 	await expect(page.getByText('Compare homepage presentations')).toHaveCount(0);
-	const trigger = page.getByRole('button', { name: 'Compare themes', exact: true });
+	const trigger = page.getByRole('button', { name: 'Appearance', exact: true });
 	await trigger.click();
-	const dialog = page.getByRole('dialog', { name: 'Compare site themes' });
-	await expect(dialog.getByRole('radio', { name: 'B - Monochrome' })).toBeChecked();
+	const dialog = page.getByRole('dialog', { name: 'Appearance' });
+	await expect(dialog.getByRole('radio', { name: 'Monochrome' })).toBeChecked();
 	await page.keyboard.press('Escape');
 	await expect(dialog).not.toBeVisible();
 	await expect(trigger).toBeFocused();
@@ -16,8 +39,8 @@ test('site themes switch through a floating dialog and persist across routes', a
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'monochrome');
 	const photo = page.locator('main img').first();
 	await expect(photo).toHaveCSS('filter', 'none');
-	await page.getByRole('button', { name: 'Compare themes', exact: true }).click();
-	await page.getByRole('radio', { name: 'A - Current ABTL theme' }).check();
+	await page.getByRole('button', { name: 'Appearance', exact: true }).click();
+	await page.getByRole('radio', { name: 'Standard' }).check();
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	await page.getByRole('button', { name: 'Done', exact: true }).click();
 	await page.goto('/?siteTheme=monochrome');
@@ -25,7 +48,7 @@ test('site themes switch through a floating dialog and persist across routes', a
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	await page.screenshot({ path: 'test-results/theme-b-desktop.png' });
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.getByRole('button', { name: 'Compare themes', exact: true }).click();
+	await page.getByRole('button', { name: 'Appearance', exact: true }).click();
 	await expect(page.getByRole('dialog')).toBeInViewport();
 	await page.screenshot({ path: 'test-results/theme-b-mobile-dialog.png' });
 });
@@ -52,8 +75,8 @@ test('monochrome works in dark mode when preference storage is blocked', async (
 			);
 		})
 	).toBe(true);
-	await page.getByRole('button', { name: 'Compare themes', exact: true }).click();
-	await page.getByRole('radio', { name: 'A - Current ABTL theme' }).check();
+	await page.getByRole('button', { name: 'Appearance', exact: true }).click();
+	await page.getByRole('radio', { name: 'Standard' }).check();
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	await page.screenshot({ path: 'test-results/theme-a-dark-dialog.png' });
 });
@@ -61,7 +84,7 @@ test('monochrome works in dark mode when preference storage is blocked', async (
 test('Dark, Light, and OS persist and OS reacts to device changes', async ({ page }) => {
 	await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
 	await page.goto('/');
-	await page.getByRole('button', { name: 'Compare themes', exact: true }).click();
+	await page.getByRole('button', { name: 'Appearance', exact: true }).click();
 	const appearance = page.getByRole('radiogroup', { name: 'Appearance', exact: true });
 	await expect(appearance.getByRole('radio', { name: 'OS', exact: true })).toBeChecked();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -69,7 +92,7 @@ test('Dark, Light, and OS persist and OS reacts to device changes', async ({ pag
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 	await page.reload();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-	await page.getByRole('button', { name: 'Compare themes', exact: true }).click();
+	await page.getByRole('button', { name: 'Appearance', exact: true }).click();
 	await appearance.getByRole('radio', { name: 'Dark', exact: true }).check();
 	await page.emulateMedia({ colorScheme: 'light' });
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -91,7 +114,7 @@ for (const path of [
 	test(`B preserves brand and product colors at ${path}`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
 		await page.goto(path);
-		const trigger = page.getByRole('button', { name: 'Compare themes', exact: true });
+		const trigger = page.getByRole('button', { name: 'Appearance', exact: true });
 		await expect(trigger).toBeVisible();
 		const capture = () =>
 			page.evaluate(() => {
@@ -109,7 +132,7 @@ for (const path of [
 						}
 					),
 					logo: Array.from(
-						document.querySelectorAll('header svg[aria-label="Allen-Bailey Tag & Label"] path'),
+						document.querySelectorAll('footer svg[aria-label="Allen-Bailey Tag & Label"] path'),
 						(node) => getComputedStyle(node).fill
 					),
 					swatches: Array.from(
@@ -132,7 +155,7 @@ for (const path of [
 			expect(before.materials.length).toBeGreaterThan(5);
 		}
 		await trigger.click();
-		await page.getByRole('radio', { name: 'B - Monochrome' }).check();
+		await page.getByRole('radio', { name: 'Monochrome' }).check();
 		await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'monochrome');
 		expect(await capture()).toEqual(before);
 		expect(
@@ -144,7 +167,7 @@ for (const path of [
 }
 
 for (const appearance of ['light', 'dark'] as const) {
-	test(`B separates illustration panels and only filters footer artwork in ${appearance}`, async ({
+	test(`B separates illustration panels and keeps the contact footer accessible in ${appearance}`, async ({
 		page
 	}) => {
 		await page.emulateMedia({ colorScheme: appearance, reducedMotion: 'reduce' });
@@ -159,29 +182,20 @@ for (const appearance of ['light', 'dark'] as const) {
 			)
 		).toBe(true);
 		await expect(example).not.toHaveCSS('box-shadow', 'none');
-		await expect(page.locator('[data-footer-artwork]')).toHaveCSS('filter', 'grayscale(1)');
-		const tint = page.locator('[data-footer-tint]');
-		await expect(tint).toHaveCSS('display', 'block');
-		await expect(tint).toHaveCSS('mix-blend-mode', 'color');
-		expect(
-			await tint.evaluate(
-				(node) =>
-					getComputedStyle(node).backgroundColor ===
-					getComputedStyle(document.querySelector('button[aria-haspopup="dialog"]')!)
-						.backgroundColor
-			)
-		).toBe(true);
-		await page.locator('[data-footer-artwork]').scrollIntoViewIfNeeded();
-		await page
-			.locator('[data-footer-artwork]')
-			.evaluate((node) => (node as HTMLImageElement).decode());
-		await page.screenshot({ path: `test-results/footer-primary-${appearance}.png` });
+		const footer = page.getByRole('contentinfo');
+		await expect(footer.getByRole('link', { name: 'sales@abtl.com' })).toHaveAttribute(
+			'href',
+			'mailto:sales@abtl.com'
+		);
+		await expect(footer.getByRole('link', { name: '800.541.8868' })).toHaveAttribute(
+			'href',
+			'tel:+18005418868'
+		);
 		await example.scrollIntoViewIfNeeded();
 		await page.screenshot({ path: `test-results/tree-panel-b-${appearance}.png` });
-		await page.getByRole('button', { name: 'Compare themes', exact: true }).click();
-		await page.getByRole('radio', { name: 'A - Current ABTL theme' }).check();
-		await expect(page.locator('[data-footer-artwork]')).toHaveCSS('filter', 'none');
-		await expect(page.locator('[data-footer-tint]')).toHaveCSS('display', 'none');
+		await page.getByRole('button', { name: 'Appearance', exact: true }).click();
+		await page.getByRole('radio', { name: 'Standard' }).check();
+		await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	});
 }
 
@@ -192,6 +206,12 @@ test('stock resources retain legacy links and expose current navigation', async 
 });
 
 for (const path of [
+	'/products/tags',
+	'/products/labels',
+	'/products/attachments',
+	'/resources/artwork',
+	'/resources/material-guide',
+	'/resources/ordering',
 	'/markets/industrial-manufacturing',
 	'/markets/healthcare',
 	'/products/manifold-tags',
@@ -202,6 +222,11 @@ for (const path of [
 		const response = await page.goto(path);
 		expect(response?.status()).toBe(200);
 		await expect(page.locator('main h1')).toBeVisible();
-		await expect(page.locator('main a[href="/contact"]').first()).toBeVisible();
+		await expect(page.locator('main a[href="/contact#contact-inquiry"]')).toBeVisible();
+		await expect(page.locator('#details h3').nth(2)).toBeVisible();
+		await expect(page.locator('main input[type=checkbox],main a[download]')).toHaveCount(0);
+		await expect(
+			page.locator('#details img:visible, main section:first-child img:visible').first()
+		).toBeVisible();
 	});
 }

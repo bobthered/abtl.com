@@ -23,7 +23,12 @@ for (const { savedMode, systemMode, expectedMode } of preferences) {
 		);
 		await page.goto('/news', { waitUntil: 'domcontentloaded' });
 		await expect(page.locator('html')).toHaveAttribute('data-theme', expectedMode);
-		expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(expectedMode);
+		await expect(page.locator('html')).toHaveAttribute(
+			'data-appearance',
+			savedMode === 'dark' || savedMode === 'light' ? savedMode : 'os'
+		);
+		// Choosing a system default for first paint must leave the saved preference untouched.
+		expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(savedMode);
 	});
 }
 

@@ -1,262 +1,57 @@
 <script lang="ts">
 	// Imports
-	import {
-		A,
-		ActionLabel,
-		Br,
-		Container,
-		Div,
-		H1,
-		H2,
-		H3,
-		Main,
-		P,
-		Section,
-		Span
-	} from '#lib/components';
-	import { applications, processSteps } from './_data/about.js';
-	import CaledoniaLandscape from './_components/CaledoniaLandscape.svelte';
+	import { A, Container, Div, H1, H2, Main, P, Section } from '#lib/components';
+	import { ArrowUpRight } from '#lib/icons';
 	import CompanyTimeline from './_components/CompanyTimeline.svelte';
-	import { MapPin } from '#lib/icons';
 	import StoryPhoto from './_components/StoryPhoto.svelte';
 </script>
 
 <svelte:head>
 	<meta
 		name="description"
-		content="Small-town roots. Far-reaching possibilities. Meet Allen-Bailey Tag & Label: manufacturing since 1911, at home in Caledonia, New York, and serving customers across all 50 states and internationally."
+		content="The history of Allen-Bailey Tag & Label, from wooden nursery stakes in Dansville to printed tags and labels in Caledonia, New York."
 	/>
 </svelte:head>
 <Main id="main-content" tabindex={-1}>
 	<Section variants={['surface']}>
-		<Container variants={['section']}>
-			<Div class="grid items-end gap-4 lg:grid-cols-3">
-				<Div class="py-8 lg:col-span-2 lg:pr-12">
-					<P variants={['eyebrow']} class="text-primary-600 dark:text-primary-300">
-						Caledonia, New York / Since 1911
-					</P>
-					<H1 class="max-w-4xl text-5xl sm:text-6xl lg:text-7xl">
-						Small-town roots.
-						<Br />
-						Far-reaching possibilities.
-					</H1>
-				</Div>
-				<Div class="pb-8">
-					<P class="text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-						Allen-Bailey Tag &amp; Label has manufactured tags and labels since 1911. Based in the
-						village of Caledonia in western New York, we serve customers across the country and
-						around the world.
-					</P>
-					<Div class="mt-8 flex flex-wrap gap-4">
-						<A href="/contact" variants={['button.base']}>
-							<ActionLabel>Tell us your story</ActionLabel>
-						</A>
-						<A href="#our-story" variants={['button.base', 'button.variant.neutral-outline']}>
-							Discover ours
-						</A>
-					</Div>
-				</Div>
-			</Div>
+		<Container class="grid items-end gap-4 py-14 md:grid-cols-2 lg:py-20">
+			<H1 class="text-5xl tracking-[-0.065em] md:text-7xl">Our first tag was wood.</H1>
+			<P class="mt-4 max-w-lg text-lg text-gray-600 md:pl-8 dark:text-gray-300">
+				In 1911, growers in western New York needed a way to identify their plants. Samuel Allen and
+				James Bailey began making wooden nursery stakes in Dansville, marking each one with a wax
+				crayon.
+			</P>
+		</Container>
+		<Container class="pb-16">
 			<StoryPhoto
-				src="/images/about/golden-hour-industrial-complex-aerial.webp"
-				alt="Golden-hour aerial view of industrial buildings surrounded by fields and trees"
+				src="/images/about/archive-wooden-nursery-tag-wide.webp"
+				alt="A wooden nursery tag from the Allen-Bailey archives"
 				caption={null}
 				isPriority
-				class="mt-8 h-80 sm:h-112 lg:h-136"
+				class="h-80 md:h-[55svh]"
 			/>
-			<Div
-				class="mt-12 grid gap-4 border-t border-gray-200 pt-8 sm:grid-cols-3 dark:border-gray-800"
-				aria-label="Allen-Bailey at a glance"
-			>
-				<Div>
-					<P class="text-4xl font-light tracking-tight">1911</P><P
-						class="mt-2 text-sm text-gray-600 dark:text-gray-300"
-					>
-						The year our story began
-					</P>
-				</Div>
-				<Div>
-					<P
-						class="text-4xl font-light tracking-tight"
-						aria-label="Over 90 million tags produced last year"
-					>
-						<Span data-count-up={90}>90</Span>M+
-					</P><P class="mt-2 text-sm text-gray-600 dark:text-gray-300">Tags produced last year</P>
-				</Div>
-				<Div>
-					<P class="text-4xl font-light tracking-tight"><Span data-count-up={50}>50</Span></P><P
-						class="mt-2 text-sm text-gray-600 dark:text-gray-300"
-					>
-						States served, plus international destinations
-					</P>
-				</Div>
-			</Div>
 		</Container>
 	</Section>
-
-	<Section variants={['surfaceAlternate']}>
-		<Container variants={['section']}>
-			<Div class="grid items-center gap-4 lg:grid-cols-3">
-				<Div class="py-6 lg:pr-10">
-					<P variants={['eyebrow']} class="text-primary-600 dark:text-primary-300">
-						A sense of place
-					</P>
-					<H2 variants={['section']}>This is where we make our mark.</H2>
-					<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-						Caledonia is more than an address on a shipping label. It is the place we call home, and
-						the place your next tag or label begins.
-					</P>
-					<P class="mt-4 leading-relaxed text-gray-600 dark:text-gray-300">
-						We came here in 1913 for access to four major railroad lines. Today, our rural setting
-						is still part of our story. Our customers give that story its reach.
-					</P>
-					<Div class="mt-8 flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
-						<MapPin class="size-5 shrink-0" aria-hidden="true" /><P>
-							3177 Lehigh Street
-							<Br />
-							Caledonia, NY 14423
-						</P>
-					</Div>
-				</Div>
-				<Div class="min-w-0 lg:col-span-2"><CaledoniaLandscape /></Div>
-			</Div>
-		</Container>
-	</Section>
-
 	<CompanyTimeline />
-
-	<Section variants={['surfaceAlternate']}>
-		<Container variants={['section']}>
-			<Div class="grid items-center gap-4 lg:grid-cols-5">
-				<StoryPhoto
-					src="/images/about/rural-landscape-placeholder.webp"
-					alt="An imagined western New York rural landscape with fields, tree lines and a country road"
-					caption={null}
-					class="h-96 lg:col-span-3 lg:h-136"
-				/>
-				<Div class="py-8 lg:col-span-2 lg:pl-12">
-					<P variants={['eyebrow']} class="text-primary-600 dark:text-primary-300">
-						Room to think bigger
+	<Section variants={['surface']}>
+		<Container class="py-20">
+			<StoryPhoto
+				src="/images/about/golden-hour-industrial-complex-aerial.webp"
+				alt="Aerial view of industrial buildings surrounded by fields and trees"
+				caption={null}
+				class="h-72 md:h-112"
+			/>
+			<Div class="mt-10 grid gap-4 lg:grid-cols-2">
+				<H2 variants={['section']}>At home in Caledonia.</H2>
+				<Div>
+					<P class="max-w-lg text-lg text-gray-600 dark:text-gray-300">
+						Today we manufacture tags and labels in Caledonia, New York, for customers across all 50
+						states and overseas.
 					</P>
-					<H2 variants={['section']}>A small-town address. An expansive outlook.</H2>
-					<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-						You do not have to be in a big city to be part of something big. From Caledonia, our
-						tags and labels reach all 50 states and international destinations.
-					</P>
-					<P class="mt-4 leading-relaxed text-gray-600 dark:text-gray-300">
-						Whether your business is close to home or far beyond it, the starting point is the same:
-						what do you need your tag or label to do?
-					</P>
-					<A href="/capabilities/shipping" variants={['button.base']} class="mt-8">
-						<ActionLabel>See how far we go</ActionLabel>
+					<A href="/careers" variants={['accent']} class="mt-6 inline-flex items-center gap-2">
+						Careers at Allen-Bailey <ArrowUpRight class="size-4" aria-hidden="true" />
 					</A>
 				</Div>
-			</Div>
-		</Container>
-	</Section>
-
-	<!-- <Section variants={['surface']}>
-		<Container variants={['section']}>
-			<Div class="grid items-center gap-4 lg:grid-cols-2">
-				<Div class="py-8 lg:pr-16">
-					<P variants={['eyebrow']} class="text-primary-600 dark:text-primary-300">
-						Experience that keeps moving
-					</P>
-					<H2 variants={['section']}>Rooted here. Ready for what is next.</H2>
-					<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-						A long history matters most when it helps with the work ahead. Full-color printing.
-						Variable data. Synthetic materials. Inventory held for later release. More ways to make
-						a tag or label work for your business.
-					</P>
-					<P class="mt-4 leading-relaxed text-gray-600 dark:text-gray-300">
-						An established customer with a new challenge, or a new customer with a first idea: there
-						is room for your next chapter in our story.
-					</P>
-					<A href="/capabilities" variants={['button.base']} class="mt-8">
-						<ActionLabel>Explore what is possible</ActionLabel>
-					</A>
-				</Div>
-				<StoryPhoto
-					src="/images/about/press-today-placeholder.webp"
-					alt="Generated placeholder: a modern printing press and paper web, not actual Allen-Bailey machinery"
-					class="h-96 lg:h-136"
-				/>
-			</Div>
-			<Div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-				{#each processSteps as step, index (step.title)}
-					<Div class="border-t border-gray-200 pt-6 dark:border-gray-800">
-						<Span class="mb-6 block text-sm font-semibold text-primary-600 dark:text-primary-300">
-							0{index + 1}
-						</Span>
-						<H3 class="text-2xl">{step.title}</H3><P
-							class="mt-4 mb-6 leading-relaxed text-gray-600 dark:text-gray-300"
-						>
-							{step.description}
-						</P>
-						<A
-							href={step.href}
-							variants={['ghost', 'accent']}
-							class="inline-flex items-center gap-2 px-0"
-						>
-							<ActionLabel>{step.label}</ActionLabel>
-						</A>
-					</Div>
-				{/each}
-			</Div>
-		</Container>
-	</Section> -->
-
-	<!-- <Section variants={['surfaceAlternate']}>
-		<Container variants={['section']}>
-			<Div class="max-w-3xl">
-				<P variants={['eyebrow']} class="text-primary-600 dark:text-primary-300">
-					The work behind the work
-				</P><H2 variants={['section']}>Made here. At work everywhere.</H2><P
-					class="mt-6 text-lg text-gray-600 dark:text-gray-300"
-				>
-					A service record on equipment. An identity on a product. Information that stays with
-					materials in the field. Different businesses, connected by a need to make every detail
-					count.
-				</P>
-			</Div>
-			<Div class="mt-12 grid gap-4 lg:grid-cols-3">
-				{#each applications as application (application.title)}
-					<Div class="flex flex-col rounded-sm bg-gray-50 p-6 sm:p-8 dark:bg-gray-950">
-						<H3 class="text-2xl">{application.title}</H3><P
-							class="mt-4 mb-8 leading-relaxed text-gray-600 dark:text-gray-300"
-						>
-							{application.description}
-						</P>
-						<A
-							href={application.href}
-							variants={['ghost', 'accent']}
-							class="mt-auto inline-flex items-center gap-2 self-start px-0"
-						>
-							<ActionLabel>Explore the application</ActionLabel>
-						</A>
-					</Div>
-				{/each}
-			</Div>
-		</Container>
-	</Section> -->
-
-	<Section variants={['sampleInvitation']}>
-		<Container class="flex flex-col items-center gap-4 text-center">
-			<P variants={['eyebrow']} class="text-gray-50 dark:text-gray-950">
-				More than a century behind us. Your next idea ahead.
-			</P>
-			<H2 class="max-w-3xl text-4xl sm:text-5xl">Let us make your next chapter.</H2>
-			<P class="max-w-2xl text-lg text-gray-300 dark:text-gray-700">
-				Bring us the application, the challenge, or the idea you have been turning over. We will
-				help you find the next step.
-			</P>
-			<Div class="mt-6 flex flex-wrap justify-center gap-4">
-				<A
-					href="/contact"
-					variants={['button.base', 'button.variant.large', 'button.variant.neutral']}
-				>
-					<ActionLabel>Start a conversation</ActionLabel>
-				</A>
 			</Div>
 		</Container>
 	</Section>

@@ -1,382 +1,439 @@
+import packing from '#lib/assets/tags/photos/backgrounds/packing.webp';
+import workshop from '#lib/assets/tags/photos/yellow-workshop.webp';
 import type { LandingPageContent } from './landingPages.js';
 
 export const navigationPages: Record<string, LandingPageContent> = {
 	'products/tags': {
+		examples: [
+			'/images/products/colors.webp',
+			'/images/studies/synthetic.webp',
+			'/images/products/alder.webp'
+		],
 		eyebrow: 'Tags',
-		title: 'Tags that stay with the story.',
+		image: '/images/products/tags.webp',
+		title: 'Stock & custom tags',
 		description:
-			'Choose a stock color, build a printed design, or explore waterproof synthetics. Add the information and attachment your application needs.',
-		heading: 'Choose the foundation.',
+			'Write a price by hand, track a batch by number or tell the story behind a garment. Start with where the tag will hang.',
+		heading: 'Where will it hang?',
 		cards: [
 			[
-				'Stock colors',
-				'White, manila, colored, and fluorescent stocks offer different ways to make identification visible.',
+				'Inside the shop',
+				'Start with paper for a handwritten job record. Hold a color sample under the lights where the team reads it. Pair each color with a word or symbol for people who cannot distinguish the colors.',
 				'/resources/stock-colors',
-				'Explore stock colors'
+				'Compare paper colors'
 			],
 			[
-				'Waterproof synthetics',
-				'Discuss Tyvek, Valeron, Polyart, Tundra, or V-Max for outdoor use and demanding handling.',
+				'Out in the field',
+				'Describe the rain, sunlight and handling the tag will encounter. Try writing on a sample with the same pen used on site and check the result after it gets wet.',
 				'/capabilities/synthetic-materials',
-				'Explore synthetic stocks'
+				'Explore synthetic stock'
 			],
 			[
-				'Attachments',
-				'Consider wire, string, or elastic for the item you need to identify.',
+				'On a finished product',
+				'Measure the opening the tie passes through. Check that a tag hangs with the brand facing forward and that the tie clears the display hook.',
 				'/products/attachments',
-				'Explore attachments'
+				'Compare fasteners'
 			]
 		],
-		detailTitle: 'Plan the whole tag.',
+		detailTitle: 'A simple fit test',
 		detail:
-			'Share dimensions, face and back artwork, changing data, and how the tag will attach. Those decisions work together.',
-		detailHref: '/capabilities/full-color-printing',
-		detailLabel: 'Explore printing',
-		cta: "Let's work through the details.",
-		ctaText:
-			'Share your application and the details you know. Our team can help you consider the next steps.'
+			'Cut a piece of paper to the proposed size and punch the hole. Tie it in place and read it from the usual working distance. Mark any area that folds, twists or disappears behind the product.',
+		detailHref: '/resources/artwork',
+		detailLabel: 'Prepare your design',
+		cta: 'Request a tag sample',
+		ctaText: 'Tell us what the tag hangs from and how long it stays in place.'
 	},
 	'products/labels': {
+		examples: [
+			'/images/products/terra.webp',
+			'/images/studies/health.webp',
+			'/images/studies/ribbons.webp'
+		],
 		eyebrow: 'Labels',
-		title: 'Your message. Right on the product.',
+		image: '/images/products/labels.webp',
+		title: 'Custom printed labels',
 		description:
-			'Explore general labels and compatible ribbons for your printer. Build a label around the information it needs to carry, from full-color artwork to a different barcode on every piece.',
-		heading: 'Make every piece useful.',
+			'Label a bottle before it goes into the cooler or a carton before it leaves the line. Surface, temperature and application all shape the choice of stock.',
+		heading: 'From container to copy',
 		cards: [
 			[
-				'Full-color artwork',
-				'Explore four-color process for brand imagery and printed information.',
-				'/capabilities/full-color-printing',
-				'Explore printing'
+				'Check the surface',
+				'Record the container material, texture and curvature. Measure the flat area between seams and shoulders. Tell us if the container is cold or damp when the label goes on.',
+				'/resources/material-guide',
+				'Compare materials'
 			],
 			[
-				'Changing information',
-				'Add barcodes, QR codes, sequential numbering, or personalized information.',
+				'Separate print from data',
+				'Mark the artwork that stays the same. Identify which fields change by product, batch or individual piece and who will print each one.',
 				'/capabilities/variable-data',
-				'Explore variable data'
+				'See changing data'
 			],
 			[
-				'Planned supply',
-				'Discuss producing in volume and warehousing finished labels for later releases.',
-				'/capabilities/warehousing',
-				'Explore warehousing'
+				'Plan the feed direction',
+				'Look at how the roll enters your printer or applicator. Photograph a loaded roll and note which edge of the design comes out first.',
+				'/products/ribbons',
+				'Match your printer'
 			]
 		],
-		detailTitle: 'Start with the surface.',
+		detailTitle: 'Test on a filled container',
 		detail:
-			'Tell us what the label will be applied to, the conditions it will encounter, the dimensions, and the information it needs to carry. Ask our team to confirm the material and adhesive for your application.',
-		detailHref: '/contact',
-		detailLabel: 'Discuss a label project',
-		cta: "Let's work through the details.",
-		ctaText:
-			'Share your application and the details you know. Our team can help you consider the next steps.'
+			'A label that lies flat on an empty bottle may meet different conditions once the bottle is filled and chilled. Apply a sample and check the edges, type and scan area after normal handling.',
+		detailHref: '/markets/beverage',
+		detailLabel: 'View beverage applications',
+		cta: 'Discuss your label',
+		ctaText: 'Include the container type, application method and storage conditions.'
 	},
 	'products/attachments': {
+		examples: [
+			'/images/studies/wire.webp',
+			'/images/studies/string.webp',
+			'/images/studies/elastic.webp'
+		],
 		eyebrow: 'Tag attachments',
-		title: 'A tag is only useful if it stays with the item.',
+		image: '/images/studies/eyelets.webp',
+		title: 'Wire, string & elastic',
 		description:
-			'Wire, string, and elastic connect the printed tag to the object it identifies. Start with the way the product will be handled.',
-		heading: 'Three ways to make the connection.',
+			'A loop slips over a bottle. A knot holds a price tag to a sleeve. Compare three ways to keep a tag where it belongs.',
+		heading: 'How will it close?',
 		cards: [
 			[
-				'Wire',
-				'Discuss wire when the attachment point and handling call for this option. Include the environment where the tag will be used.',
-				'/contact',
-				'Discuss wire'
+				'Twist the wire',
+				'Trace the route around the item and allow room to bring the ends together and twist them. Check the opening for sharp edges and note any surfaces prone to scratching.',
+				'/capabilities/attachments#wire',
+				'Try wire options'
 			],
 			[
-				'String',
-				'Consider string for a tied attachment. Share how the tag will be fastened, handled, and removed.',
-				'/contact',
-				'Discuss string'
+				'Tie the string',
+				'A loose pair of ends lets the person attaching the tag tie a knot on site. A pre-tied loop can pass through a handle and back over the tag.',
+				'/capabilities/attachments#string',
+				'Try string finishes'
 			],
 			[
-				'Elastic',
-				'Consider elastic for a looped attachment. Tell us about the item and the fit you need.',
-				'/contact',
-				'Discuss elastic'
+				'Stretch a loop',
+				'For a neck tag, measure both the widest point the loop passes over and the narrower point where it rests. Check whether the tag slips when the item tilts.',
+				'/capabilities/attachments#elastic',
+				'Compare elastic'
 			]
 		],
-		detailTitle: 'Material and attachment work together.',
+		detailTitle: 'Protect the hole',
 		detail:
-			'Outdoor exposure and repeated handling affect the whole tag, including the attachment. Discuss the complete application with our team.',
-		detailHref: '/capabilities/attachments',
-		detailLabel: 'Explore reinforcement and attachments',
-		cta: "Let's work through the details.",
-		ctaText:
-			'Share your application and the details you know. Our team can help you consider the next steps.'
+			'Try pulling a paper mockup in the direction it will be handled. A patch or eyelet can reinforce the opening. Leave space around it so the reinforcement clears printed text.',
+		detailHref: '/capabilities/attachments#patch',
+		detailLabel: 'Preview a patch color',
+		cta: 'Find a fit',
+		ctaText: 'Send the measurements of the opening and a description of the item.'
 	},
 	'resources/artwork': {
-		eyebrow: 'Artwork planning',
-		title: 'Give your artwork a useful brief.',
+		eyebrow: 'Artwork guide',
+		image: '/images/studies/artwork.webp',
+		title: 'Preparing artwork for print',
 		description:
-			'You do not need every detail resolved before getting in touch. A clear starting point helps us discuss what your tag or label needs.',
-		heading: 'Bring the essentials.',
+			'Where will the hole go? Which way will the back read? Set up your file so the design still works after the tag is cut, punched and tied.',
+		heading: 'Prepare the print file',
 		cards: [
 			[
-				'Dimensions & stock',
-				'Share the intended size, stock preference, and attachment needs. Include a sample or photo if you are matching an existing product.',
-				'/resources/material-guide',
-				'Consider the material'
+				'Start at finished size',
+				'Set the page to the trimmed width and height. Mark holes, corner cuts, perforations and folds on a separate, clearly named layer. Ask for the dieline and confirm the bleed and safe margins for your job before extending background art past the cut.',
+				'/capabilities/finishing',
+				'Plan cuts and holes'
 			],
 			[
-				'Face & back',
-				'Identify what belongs on each side and share the artwork files you have available. Ask our team to confirm production-file requirements.',
+				'Package the graphics',
+				'Keep an editable master. Supply original vector logos where available, include linked images at their intended print size and check for missing fonts. Prepare a copy with outlined type if fonts cannot be shared. Include a PDF showing the intended appearance.',
 				'/capabilities/full-color-printing',
-				'Explore both sides'
+				'See how color prints'
 			],
 			[
-				'Changing fields',
-				'Identify which text, numbers, or codes change and which remain part of the shared design.',
+				'Explain color and stock',
+				'List brand color names and references. Point out which areas should show the paper through the design. Colored stock changes how ink looks, so identify any colors that need a physical comparison.',
+				'/resources/stock-colors',
+				'Review stock colors'
+			],
+			[
+				'Mark changing fields',
+				'Put sample values on a reference copy. Include a small table with a column for each field, preserving leading zeros. Test the longest name, the shortest code and a blank optional field. Keep barcodes away from holes and trim lines.',
 				'/capabilities/variable-data',
-				'Explore variable fields'
+				'Explore variable printing'
 			]
 		],
-		detailTitle: 'Review before production.',
+		detailTitle: 'Proof both sides',
 		detail:
-			'Discuss the proofing process, color expectations, and data review with our team. Screen artwork and physical stock can look different, so request samples when material appearance matters.',
-		detailHref: '/resources/stock-colors',
-		detailLabel: 'Explore stock samples',
-		cta: "Let's work through the details.",
+			'Print the proof at actual size and cut it out. Punch the hole and turn the sample over as someone would use it. Compare front and back orientation, check spelling and phone numbers, and scan a printed code. Mark changes on one copy with the revision date.',
+		detailHref: '/resources/ordering',
+		detailLabel: 'Prepare your order',
+		cta: 'Have a file question?',
 		ctaText:
-			'Share your application and the details you know. Our team can help you consider the next steps.'
+			'Share the product type, design software and final dimensions. Ask us to confirm file formats, bleed and the best way to send artwork.'
 	},
 	'resources/material-guide': {
 		eyebrow: 'Material guide',
-		title: 'Choose for the conditions.',
+		image: '/images/products/colors.webp',
+		title: 'Tag & label materials',
 		description:
-			'A material decision starts with the application. Consider where the printed piece will live, what it will encounter, and how it will attach.',
-		heading: 'Ask three useful questions.',
+			'Choose a starting point by looking at what holds the piece in place, what touches it and how the information is added.',
+		heading: 'Match the conditions',
 		cards: [
 			[
-				'Where will it be used?',
-				'Describe indoor or outdoor use, wet conditions, and the expected duration. Waterproof synthetic options are available for outdoor applications.',
+				'Paper for indoor handling',
+				'For inventory and retail tags, compare the contrast of dark text on white, manila and colored paper. Try handwriting on each side and check that the ink dries before pieces are stacked.',
+				'/resources/stock-colors',
+				'Compare paper stock'
+			],
+			[
+				'Synthetic stock for exposure',
+				'For a tag that sees rain or repeated handling, compare samples under actual conditions. Check the print after rubbing, flexing and wetting the surface, then inspect the hole where the tie pulls.',
 				'/capabilities/synthetic-materials',
-				'Explore synthetic stocks'
+				'Compare synthetic options'
 			],
 			[
-				'How will it be handled?',
-				'Describe bending, repeated handling, and abrasion. Different materials offer different durability characteristics.',
-				'/contact',
-				'Discuss durability'
-			],
-			[
-				'How will it attach?',
-				'For tags, consider wire, string, or elastic. For labels, discuss the application surface and adhesive requirements.',
-				'/products/attachments',
-				'Explore tag attachments'
+				'Adhesive labels for flat or curved surfaces',
+				'Identify bare metal, paint, plastic, glass or corrugated board. Record texture, curvature and any condensation. Ask which combinations of face material and adhesive to test.',
+				'/products/labels',
+				'Plan an adhesive label'
 			]
 		],
-		detailTitle: 'Get a feel for the real material.',
+		detailTitle: 'Run a side-by-side trial',
 		detail:
-			'Compare paper stock weights and ask about FlexDura and Durable alongside other materials. Request current specifications and samples for your intended use. Physical samples let you assess the stock color and feel. Explore stock colors and ask our team about material samples for your application.',
-		detailHref: '/resources/stock-colors',
-		detailLabel: 'Explore colors & samples',
-		cta: "Let's work through the details.",
-		ctaText:
-			'Share your application and the details you know. Our team can help you consider the next steps.'
+			'Mark each sample with its material name. Apply or attach them at the same time and keep one unused control. Compare legibility, adhesion and tearing at the end of a normal handling cycle.',
+		detailHref: '/capabilities/attachments',
+		detailLabel: 'Check attachment options',
+		cta: 'Compare physical samples',
+		ctaText: 'Describe the job and the conditions that caused any earlier pieces to fail.'
 	},
 	'resources/ordering': {
-		eyebrow: 'Ordering guide',
-		title: 'Plan the run. Plan what comes next.',
+		eyebrow: 'Order planning',
+		image: packing,
+		title: 'Planning your order',
 		description:
-			'Bring your quantity, product details, artwork, data, and delivery needs together in one project brief.',
-		heading: 'Build a useful order brief.',
+			'Turn a sample, a drawing or a reorder number into a brief your team can review before requesting a quote.',
+		heading: 'What belongs in a quote?',
 		cards: [
 			[
-				'Product & quantity',
-				'Share the product type, dimensions, material, attachment, and approximate volume. Include an existing reference when available.',
-				'/products',
-				'Explore products'
+				'Describe the piece',
+				'For a repeat job, find the last order number and mark every change. For a new job, note the finished size, material, holes or adhesive and the way the piece will be applied.',
+				'/resources/material-guide',
+				'Select a material'
 			],
 			[
-				'Artwork & records',
-				'Include face and back artwork and explain any changing fields, codes, or numbering sequences.',
+				'Break out versions',
+				'List quantities by design, language, size and color. Specify any starting number, sequence breaks and duplicate copies. Identify the person who will approve the proof.',
 				'/resources/artwork',
-				'Plan your artwork'
+				'Check the files'
 			],
 			[
-				'Timing & delivery',
-				'Tell us when and where the product is needed. Discuss warehousing if you want to release finished stock over time.',
+				'Plan delivery',
+				'Name each destination, requested arrival date and any packing constraints. If space is limited, ask about holding part of the run for release later.',
 				'/capabilities/warehousing',
-				'Plan fulfillment'
+				'Explore staged releases'
 			]
 		],
-		detailTitle: 'An existing order?',
+		detailTitle: 'Example order note',
 		detail:
-			'Include your order reference and the question you need help with. For a warehouse release, share the product and quantity you want to discuss.',
-		detailHref: '/contact',
-		detailLabel: 'Contact our team',
-		cta: "Let's work through the details.",
-		ctaText:
-			'Share your application and the details you know. Our team can help you consider the next steps.'
+			'?Please repeat our blue service tag with the same stock and wire. The back now has a new phone number. Send a revised proof to purchasing and quote separate deliveries to both branches.? Include the order reference, quantities and delivery dates alongside the note.',
+		detailHref: '/capabilities/shipping',
+		detailLabel: 'Review shipping',
+		cta: 'Request a quote',
+		ctaText: 'Send the details you have, even if the material or finish is still open.'
 	},
 	'markets/industrial-manufacturing': {
-		eyebrow: 'Industrial & manufacturing',
-		title: 'Identification through every handoff.',
+		examples: [
+			'/images/studies/wire.webp',
+			'/images/studies/storage.webp',
+			'/images/products/colors.webp'
+		],
+		eyebrow: 'Manufacturing',
+		image: workshop,
+		title: 'Industrial identification',
 		description:
-			'Plan tags and labels around supply chains, shipping, inventory, and process identification.',
-		heading: 'Plan the details.',
+			'Follow a part from the receiving bench to the finished assembly. Decide which details should travel with it and which belong on the bin.',
+		heading: 'Follow the part',
 		cards: [
 			[
-				'Materials in motion',
-				'Discuss concrete, brick, rebar, wire, and cable identification. Include handling, exposure, and attachment needs.',
-				'/contact',
-				'Discuss your application'
+				'Identify incoming lots',
+				'Separate supplier information from the internal part number. Keep space for the lot, receiving date and a handwritten check. If the container is reused, plan how the previous tag comes off.',
+				'/products/tags',
+				'Choose a tag'
 			],
 			[
-				'Production & automotive',
-				'Bring your part identifiers, work-in-process records, and color-coded labeling requirements.',
-				'/contact',
-				'Discuss your application'
+				'Track work in progress',
+				'Walk a sample through each workstation. Mark which fields are scanned and which are filled in by hand. Test the longest part code on the smallest available label area.',
+				'/capabilities/variable-data',
+				'Test changing fields'
 			],
 			[
-				'Inventory & shipping',
-				'Connect consecutive numbering, barcodes, and readable product information across your workflow.',
-				'/contact',
-				'Discuss your application'
+				'Make status visible',
+				'Use a large status word alongside a stock color. Choose an attachment that lets the next operator turn the tag over without removing it from the part.',
+				'/capabilities/attachments',
+				'Try attachments'
 			]
 		],
-		detailTitle: 'Confirm the complete application.',
+		detailTitle: 'Check the handoff',
 		detail:
-			'Share a sample or your requirements so our team can confirm materials, formats, and availability.',
-		detailHref: '/contact',
-		detailLabel: 'Contact our team',
-		cta: 'Tell us what you need.',
-		ctaText: 'Start with a short inquiry. We can work through the details together.'
+			'Have someone unfamiliar with the layout pick a sample from a full bin. Ask them to read the part number, revision and next operation. Move anything they have to search for.',
+		detailHref: '/resources/stock-colors',
+		detailLabel: 'Compare color cues',
+		cta: 'Describe the workstation',
+		ctaText: 'Tell us about oil, moisture, handling and available space.'
 	},
 	'markets/healthcare': {
+		examples: [
+			'/images/studies/health.webp',
+			'/images/studies/string.webp',
+			'/images/studies/storage.webp'
+		],
 		eyebrow: 'Healthcare',
-		title: 'Clear information for the care workflow.',
-		description: 'Discuss medical and hospital identification tags and labels for your process.',
-		heading: 'Plan the details.',
+		image: '/images/products/labels.webp',
+		title: 'Healthcare tags & labels',
+		description:
+			'Plan non-clinical supply identification for storage bins, equipment rooms and internal stock movements. Use fictional records when sharing examples.',
+		heading: 'Inside the supply room',
 		cards: [
 			[
-				'Equipment identification',
-				'Plan equipment and service records around the information your staff needs.',
-				'/contact',
-				'Discuss your application'
+				'Shelf and bin labels',
+				'Read the product name from the aisle and the stock code from the picking position. Keep the reorder level visible when a bin is full.',
+				'/products/labels',
+				'Explore printed labels'
 			],
 			[
-				'Hospital workflows',
-				'Discuss supply, inventory, and process identification with matching references where needed.',
-				'/contact',
-				'Discuss your application'
+				'Equipment tags',
+				'Check where a tag can hang without covering the manufacturer information. Mark room, asset ID and space for a date. Review the layout with the team that handles the equipment.',
+				'/products/tags',
+				'Explore hanging tags'
 			],
 			[
-				'Sterilization-related applications',
-				'Share the actual process, temperatures, exposure, and required performance. Suitability must be confirmed; no sterilization performance is implied.',
-				'/contact',
-				'Discuss your application'
+				'Inventory codes',
+				'Use a fictitious asset list to test long identifiers, leading zeros and different room codes. Scan from the angle and distance used during inventory.',
+				'/capabilities/variable-data',
+				'Review barcode options'
 			]
 		],
-		detailTitle: 'Confirm the complete application.',
+		detailTitle: 'Test a shelf change',
 		detail:
-			'Share a sample or your requirements so our team can confirm materials, formats, and availability.',
-		detailHref: '/contact',
-		detailLabel: 'Contact our team',
-		cta: 'Tell us what you need.',
-		ctaText: 'Start with a short inquiry. We can work through the details together.'
+			'Move a sample bin between locations. Decide which information stays with the supply and which changes with the shelf. Put the location on a separate label if staff frequently reorganize the room.',
+		detailHref: '/resources/material-guide',
+		detailLabel: 'Compare surfaces',
+		cta: 'Plan a supply label',
+		ctaText:
+			'Describe the storage environment and share sample field names without patient or personal information.'
 	},
 	'products/manifold-tags': {
+		examples: [
+			'/images/studies/guest.webp',
+			'/images/products/claim.webp',
+			'/images/studies/pinfed.webp'
+		],
 		eyebrow: 'Manifold tags',
-		title: 'Matching references. One connected set.',
+		image: workshop,
+		title: 'Multi-part manifold tags',
 		description:
-			'Keep related information together with manifold tags for luggage, claim checks, and operational handoffs.',
-		heading: 'Plan the details.',
+			'One item can pass through several hands. Plan a set of matching records so each person keeps the details they need.',
+		heading: 'Map the copies',
 		cards: [
 			[
-				'Luggage & guest services',
-				'Explore luggage tags and matching guest claim references.',
-				'/contact',
-				'Discuss your application'
+				'Assign each part',
+				'List the people who keep a record, in order. Mark the part that stays on the item and the part that travels to a counter or file. Decide what information each person needs.',
+				'/markets/hospitality',
+				'See claim tickets'
 			],
 			[
-				'Claim checks',
-				'Discuss small umbrella tags, claim checks, and the number of parts your workflow needs.',
-				'/contact',
-				'Discuss your application'
+				'Match the numbers',
+				'Put the same identifier on every related part. Specify the starting value, leading zeros and where the numbering sequence should restart.',
+				'/capabilities/variable-data',
+				'Plan numbering'
 			],
 			[
-				'Numbered sets',
-				'Specify matching consecutive numbers, printed fields, and which part stays with each person or item.',
-				'/contact',
-				'Discuss your application'
+				'Separate the records',
+				'Fold a paper mockup and mark the tear line. Check whether a hole, wire or staple blocks the tear. Keep each number readable after separation.',
+				'/capabilities/finishing',
+				'Explore finishing'
 			]
 		],
-		detailTitle: 'Confirm the complete application.',
+		detailTitle: 'Walk through a repair',
 		detail:
-			'Share a sample or your requirements so our team can confirm materials, formats, and availability.',
-		detailHref: '/contact',
-		detailLabel: 'Contact our team',
-		cta: 'Tell us what you need.',
-		ctaText: 'Start with a short inquiry. We can work through the details together.'
+			'Imagine a customer leaves an item for service. The customer keeps a receipt, the shop keeps a work record and the item carries its own tag. Try matching all three by number when the customer returns.',
+		detailHref: '/resources/artwork',
+		detailLabel: 'Prepare the layout',
+		cta: 'Plan a multi-part set',
+		ctaText: 'Describe who writes on each part and how copies are separated.'
 	},
 	'products/ribbons': {
-		eyebrow: 'Labels & ribbons',
-		title: 'Plan the label and the printing together.',
-		description: 'Discuss general labels and ribbons around your printer and application.',
-		heading: 'Plan the details.',
+		examples: [
+			'/images/products/labels.webp',
+			'/images/studies/ribbons.webp',
+			'/images/studies/health.webp'
+		],
+		eyebrow: 'Printer supplies',
+		image: '/images/studies/ribbons.webp',
+		title: 'Labels & printer ribbons',
+		description:
+			'Match the printer, label surface and ribbon before ordering supplies. A photo of the current roll and printer model plate is a useful starting point.',
+		heading: 'Check your setup',
 		cards: [
 			[
-				'General labels',
-				'Share the surface, adhesive needs, dimensions, exposure, and printed information.',
-				'/contact',
-				'Discuss your application'
+				'Identify the print method',
+				'Check the printer settings or manual. Direct thermal printing uses heat-sensitive stock. Thermal transfer uses a separate ink ribbon. Record the exact model and the mode you use.',
+				'/products/labels',
+				'Plan the label'
 			],
 			[
-				'Ribbons',
-				'Provide your printer model and label stock so our team can confirm compatible ribbon options.',
-				'/contact',
-				'Discuss your application'
+				'Measure the rolls',
+				'Keep a used core. Measure its inside diameter and the width of the ribbon. Note which way the ribbon unwinds and which side carries the ink. Copy any part number from the original packaging.',
+				'/resources/ordering',
+				'Prepare a reorder'
 			],
 			[
-				'Rug & garment identification',
-				'Discuss rug tags, garment tags and labels, attachment, and the handling conditions they need to withstand.',
-				'/contact',
-				'Discuss your application'
+				'Test the combination',
+				'Print the smallest type and a representative barcode on the intended stock. Let the sample go through normal handling, then look for rubbing or gaps and scan again.',
+				'/capabilities/variable-data',
+				'Explore printed codes'
 			]
 		],
-		detailTitle: 'Confirm the complete application.',
+		detailTitle: 'Keep a reference print',
 		detail:
-			'Share a sample or your requirements so our team can confirm materials, formats, and availability.',
-		detailHref: '/contact',
-		detailLabel: 'Contact our team',
-		cta: 'Tell us what you need.',
-		ctaText: 'Start with a short inquiry. We can work through the details together.'
+			'Save a good print alongside the original packaging labels. Record the printer model, media, ribbon, speed and darkness settings so a future run has a clear point of comparison.',
+		detailHref: '/resources/material-guide',
+		detailLabel: 'Review label materials',
+		cta: 'Check compatibility',
+		ctaText: 'Share your model, current supplies and what happens to the label after printing.'
 	},
 	'capabilities/finishing': {
+		examples: [
+			'/images/studies/diecut.webp',
+			'/images/studies/patch.webp',
+			'/images/studies/guest.webp'
+		],
 		eyebrow: 'Finishing',
-		title: 'Ready for the way you work.',
+		image: '/images/studies/eyelets.webp',
+		title: 'Tag & label finishing',
 		description:
-			'Plan reinforcement, attachment, shape, delivery format, and packaging as part of the finished piece.',
-		heading: 'Plan the details.',
+			'The last operations determine how a piece hangs, tears or feeds. Test those movements while the design is still on paper.',
+		heading: 'Shape the finished piece',
 		cards: [
 			[
-				'Patching & attachments',
-				'Discuss barrel and round reinforcement, eyelets, wire, string, and elastic. ABTL selects the patch used; confirm compatibility with your stock.',
-				'/contact',
-				'Discuss your application'
+				'Outline and cut',
+				'Trace the space around the product. Mark clipped corners, curved edges or cutouts and check how much room remains for the largest piece of type.',
+				'/markets/tree-tags',
+				'See shaped tags'
 			],
 			[
-				'Die cutting & formats',
-				'Bring your shape and handling needs. Discuss die cutting, rolls, sheets, and fan-fold formats.',
-				'/contact',
-				'Discuss your application'
+				'Punch and reinforce',
+				'Locate the center of the hole from two trimmed edges. Mark the outer edge of the patch or eyelet as well, then check that it clears the logo.',
+				'/capabilities/attachments#eyelets',
+				'Compare eyelets'
 			],
 			[
-				'Packaging',
-				'Discuss shrink-wrap and how finished pieces should be grouped for storage and use.',
-				'/contact',
-				'Discuss your application'
+				'Perforate and separate',
+				'Draw the tear line and label both portions. Tear a full-size copy and check that the number or claim instructions stay with the correct person.',
+				'/products/manifold-tags',
+				'Plan multi-part tags'
 			]
 		],
-		detailTitle: 'Confirm the complete application.',
+		detailTitle: 'Check the direction',
 		detail:
-			'Share a sample or your requirements so our team can confirm materials, formats, and availability.',
-		detailHref: '/contact',
-		detailLabel: 'Contact our team',
-		cta: 'Tell us what you need.',
-		ctaText: 'Start with a short inquiry. We can work through the details together.'
+			'Draw an arrow on your mockup showing the top edge during use. For a two-sided tag, turn it on its tie to verify which way the reverse should read.',
+		detailHref: '/resources/artwork',
+		detailLabel: 'Check artwork placement',
+		cta: 'Discuss finishing',
+		ctaText: 'Explain how the piece is attached, handled and removed.'
 	}
 };

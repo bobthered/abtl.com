@@ -21,6 +21,10 @@ export const initializeTheme = () => {
 			component.variants![name] = normalizeCornerRadius(component.variants![name]);
 	}
 	theme.set.theme(siteTheme);
+	theme.update.base(
+		'a',
+		'hover:text-primary-700 focus:text-primary-700 dark:hover:text-primary-300 dark:focus:text-primary-300'
+	);
 	for (const component of ['a', 'button'])
 		theme.set.variant(component, 'navigationItem', navigationItemClass);
 	theme.set.variant(
@@ -32,7 +36,7 @@ export const initializeTheme = () => {
 	theme.set.variant(
 		'div',
 		'illustration',
-		'group relative overflow-hidden rounded-sm bg-gradient-to-br from-primary-100 via-gray-100 to-secondary-100 dark:from-primary-950 dark:via-gray-800 dark:to-secondary-950'
+		'group relative overflow-hidden rounded-sm bg-gray-100 dark:bg-gray-800'
 	);
 	theme.set.variant(
 		'section',
@@ -40,8 +44,23 @@ export const initializeTheme = () => {
 		'border-t border-gray-200 py-12 sm:py-16 dark:border-gray-800'
 	);
 	theme.set.variant('p', 'dialogBody', 'max-w-2xl text-gray-600 dark:text-gray-300');
-	theme.set.variant('card', 'neutral', 'bg-gray-100 dark:bg-gray-950');
-	theme.set.variant('button', 'large', 'min-h-16 px-8 py-5 text-lg');
+	theme.set.variant(
+		'card',
+		'neutral',
+		'bg-gray-50 inset-ring-1 inset-ring-gray-200 dark:bg-gray-950 dark:inset-ring-gray-800'
+	);
+	// Set both foreground and background on every interactive state, including links using button styles.
+	theme.set.variant(
+		'button',
+		'aqua',
+		'bg-cyan-100 text-cyan-950 hover:bg-cyan-950 hover:text-white focus:bg-cyan-950 focus:text-white dark:bg-cyan-200 dark:text-cyan-950 dark:hover:bg-white dark:hover:text-cyan-950 dark:focus:bg-white dark:focus:text-cyan-950'
+	);
+	theme.set.variant(
+		'button',
+		'ocean',
+		'bg-cyan-950 text-white hover:bg-cyan-800 hover:text-white focus:bg-cyan-800 focus:text-white dark:bg-cyan-200 dark:text-cyan-950 dark:hover:bg-white dark:hover:text-cyan-950 dark:focus:bg-white dark:focus:text-cyan-950'
+	);
+	theme.set.variant('button', 'large', 'min-h-13 gap-4 px-6 py-4 text-base');
 	theme.set.variant(
 		'button',
 		'neutral',
@@ -76,11 +95,11 @@ export const initializeTheme = () => {
 	// Validation colors belong to the input's ring, not unused border colors.
 	theme.set.variant('input', 'error', 'inset-ring-red-500 focus-visible:inset-ring-red-500');
 	theme.set.variant('input', 'success', 'inset-ring-green-500 focus-visible:inset-ring-green-500');
-	// Stripe-inspired geometry and type hierarchy; ABTL's palette stays unchanged.
+	// Compact display type and a consistent hierarchy across pages and topic dialogs.
 	for (const heading of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) {
-		theme.update.base(heading, 'font-light leading-tight tracking-tight text-balance');
+		theme.update.base(heading, 'font-medium leading-[1.08] tracking-[-0.05em] text-balance');
 	}
-	theme.update.base('card', 'rounded-sm bg-white p-8 shadow-sm dark:bg-gray-900');
+	theme.update.base('card', 'rounded-sm bg-white p-8 shadow-none dark:bg-gray-900');
 	theme.set.base(
 		'tagRain',
 		'absolute inset-0 z-0 hidden h-full w-full lg:block motion-reduce:hidden'
@@ -89,11 +108,7 @@ export const initializeTheme = () => {
 	theme.update.base('input', 'rounded-sm px-4 py-3 text-base leading-5');
 	theme.update.base('popover', 'rounded-sm p-6');
 	theme.set.variant('button', 'icon', 'flex size-11 items-center justify-center rounded-sm p-0');
-	theme.set.base('container', 'relative z-10 mx-auto max-w-7xl px-6 sm:px-8 lg:px-16 xl:max-w-384');
-	theme.set.base(
-		'heroBrand',
-		'relative flex items-center gap-6 border-t border-gray-200/80 py-8 dark:border-gray-800'
-	);
+	theme.set.base('container', 'relative z-10 mx-auto max-w-368 px-5 sm:px-8 lg:px-14 xl:px-20');
 	theme.set.variant(
 		'button',
 		'neutral-outline',
@@ -112,16 +127,16 @@ export const initializeTheme = () => {
 	theme.set.base('tag', 'block aspect-1/2 h-auto w-full');
 	theme.set.base('logo', 'inline-block h-auto w-32');
 	theme.set.variant('logo', 'onSurface', 'dark:[&_path]:fill-white');
-	theme.set.variant('logo', 'site', 'w-20 sm:w-24');
+	theme.set.variant('logo', 'site', 'w-16 sm:w-20');
 	theme.update.base(
 		'button',
-		'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm leading-5 font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600 motion-reduce:transition-none text-white dark:text-white dark:focus-visible:outline-primary-300'
+		'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-primary-600 hover:bg-primary-700 focus:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:bg-primary-700 px-6 py-3 text-sm leading-5 font-medium transition-[transform,background-color,color,box-shadow] duration-200 motion-safe:active:scale-[.98] motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-500 motion-reduce:transition-none text-white hover:text-white focus:text-white dark:text-white dark:hover:text-white dark:focus:text-white dark:focus-visible:outline-primary-300'
 	);
-	theme.update.base('p', 'text-base leading-relaxed dark:text-gray-50');
+	theme.update.base('p', 'text-base leading-relaxed tracking-tight dark:text-gray-50');
 	theme.set.variant(
 		'a',
 		'accent',
-		'font-medium text-primary-600 hover:text-primary-700 dark:text-primary-300 dark:hover:text-primary-200'
+		'font-semibold text-primary-600 underline-offset-4 hover:text-primary-800 hover:underline dark:text-primary-300 dark:hover:text-primary-200'
 	);
 	theme.set.variant(
 		'a',
@@ -133,21 +148,25 @@ export const initializeTheme = () => {
 		'navigation',
 		'py-3 text-sm font-medium hover:text-primary-600 dark:hover:text-primary-300'
 	);
-	theme.set.variant('container', 'section', 'space-y-4 py-20 lg:py-28');
+	theme.set.variant('container', 'section', 'space-y-4 py-14 lg:py-22');
 	theme.set.variant(
 		'h2',
 		'section',
-		'text-3xl font-light leading-tight tracking-tight text-gray-950 sm:text-4xl lg:text-5xl dark:text-gray-50'
+		'text-3xl font-medium leading-[1.08] tracking-[-0.055em] text-gray-950 sm:text-4xl lg:text-5xl dark:text-gray-50'
 	);
 	theme.set.variant('p', 'description', 'my-6 max-w-xl text-lg leading-relaxed');
-	theme.set.variant('p', 'eyebrow', 'mb-4 text-base font-semibold tracking-normal');
+	theme.set.variant(
+		'p',
+		'eyebrow',
+		'mb-5 text-sm font-medium tracking-normal text-primary-600 dark:text-primary-300'
+	);
 	theme.set.variant('section', 'surface', 'bg-gray-50 dark:bg-gray-950');
 	theme.set.variant('section', 'surfaceAlternate', 'bg-white dark:bg-gray-900');
 
 	theme.set.variant(
 		'section',
 		'sampleInvitation',
-		'bg-gray-950 py-12 text-center text-gray-50 sm:py-16 dark:bg-gray-50 dark:text-gray-950'
+		'bg-gray-100 py-16 text-center text-gray-950 sm:py-24 dark:bg-gray-800 dark:text-white'
 	);
 };
 

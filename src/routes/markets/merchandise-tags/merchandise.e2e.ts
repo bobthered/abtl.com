@@ -50,11 +50,15 @@ for (const colorScheme of ['light', 'dark'] as const) {
 					const bounds = node.getBoundingClientRect();
 					return bounds.width / bounds.height;
 				});
-				expect(ratio).toBeCloseTo(size.width / size.length, 2);
+				expect(ratio).toBeCloseTo(0.5, 2);
+				await expect(panel.locator('[data-merchandise-patch]')).toHaveCount(1);
 				expect((await panel.boundingBox())!.height).toBe(height);
 			}
 			await expect(page.locator('[data-attachment-fastening="knotted"]')).toHaveCount(2);
-			await expect(page.locator('[data-content-cta] a')).toHaveAttribute('href', '/contact');
+			await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
+				'href',
+				'/contact#contact-inquiry'
+			);
 			expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
 				true
 			);
@@ -79,6 +83,9 @@ test('merchandise previews and contact remain available without JavaScript', asy
 	await expect(page.getByRole('radio', { name: 'Preview Manila', exact: true })).toBeChecked();
 	await expect(page.getByRole('radio', { name: '#4', exact: true })).toBeChecked();
 	await expect(page.locator('[data-merchandise-color="manila"]')).toHaveCount(2);
-	await expect(page.locator('[data-content-cta] a')).toHaveAttribute('href', '/contact');
+	await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
+		'href',
+		'/contact#contact-inquiry'
+	);
 	await context.close();
 });

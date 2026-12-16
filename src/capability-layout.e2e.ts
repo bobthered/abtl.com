@@ -32,7 +32,9 @@ for (const width of [390, 1440]) {
 				const heading = el.querySelector('h1')!;
 				return {
 					size: getComputedStyle(heading).fontSize,
-					left: heading.getBoundingClientRect().left,
+					left: Math.round(
+						heading.getBoundingClientRect().left + heading.getBoundingClientRect().width / 2
+					),
 					top: getComputedStyle(el.firstElementChild!).paddingTop
 				};
 			});
@@ -55,19 +57,16 @@ for (const width of [390, 1440]) {
 	});
 }
 
-test('stock sample requests and the homepage topic dialog retain their controls', async ({
-	page
-}) => {
+test('stock sample requests and the collection link reach the same studio', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/resources/stock-colors', { waitUntil: 'domcontentloaded' });
 	await expect(page.locator('[data-topic-ready]')).toHaveAttribute('data-topic-ready', 'true');
 	await page.getByRole('button', { name: 'Request Samples', exact: true }).click();
 	await expect(page.getByRole('dialog')).toBeVisible();
-	await page.goto('/', { waitUntil: 'domcontentloaded' });
-	await expect(page.locator('[data-bento-ready]')).toHaveAttribute('data-bento-ready', 'true');
-	await page.locator('[data-bento-topic="colors"]').click();
-	const dialog = page.getByRole('dialog');
-	await expect(dialog.locator('[data-content-layout]')).toHaveCount(1);
-	await expect(dialog.locator('#bento-dialog-heading')).toBeVisible();
-	await expect(dialog.locator('[data-content-cta]')).toHaveCount(1);
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await page.goto('/work');
+	await page.locator('#collection a[href="/resources/stock-colors"]').click();
+	await expect(page.locator('[data-content-layout]')).toBeVisible();
+	await expect(page.locator('[data-content-cta] button')).toBeVisible();
 });

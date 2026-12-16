@@ -1,19 +1,20 @@
 <script lang="ts">
 	// Imports
+
 	import {
 		A,
 		ActionLabel,
-		Br,
 		Container,
 		Div,
 		H2,
 		H3,
 		P,
+		ProductStudy,
 		RadioChoice,
 		Section,
 		Span
 	} from '#lib/components';
-	import { Mail } from '#lib/icons';
+	import barcodePhoto from './artwork/applications/scannable.webp';
 	import { ContentLayout } from '#lib/layouts';
 	import DataApplications from './DataApplications.svelte';
 	import DataFormats from './DataFormats.svelte';
@@ -56,12 +57,15 @@
 		data-variable-section="studio"
 		aria-labelledby="variable-studio-heading"
 	>
-		<Div class="grid items-center gap-4 lg:grid-cols-2">
-			<Div>
-				<P variants={['eyebrow']}>Variable data printing</P>
-				<H3 id="variable-studio-heading" class="text-4xl sm:text-5xl">
-					The design stays.<Br />The information moves.
-				</H3>
+		<H3
+			id="variable-studio-heading"
+			variants={['h2.variant.section']}
+			class="mb-10 scroll-mt-20 text-center"
+		>
+			Variable data studio
+		</H3>
+		<Div class="grid items-center gap-4 lg:grid-cols-[1.15fr_1fr]">
+			<Div class="order-last lg:pl-8">
 				<P variants={['dialogBody']} class="mt-6">
 					One tag. A set of matching references. Print a name and number, then carry that reference
 					across each detachable section in text and Data Matrix form.
@@ -86,28 +90,34 @@
 					{/each}
 				</Div>
 			</Div>
-			<Div
-				class={twMerge(
-					dataArtworkClass,
-					'flex min-h-128 flex-col items-center justify-center gap-8 p-6 sm:p-10'
-				)}
+			<ProductStudy
+				src="/images/products/claim.webp"
+				alt="Matching numbered sections on a claim ticket"
+				selection={selectedTicketIndex}
 			>
 				<Div
-					class="flex min-h-112 w-full items-center justify-center"
-					aria-live="polite"
-					aria-atomic="true"
+					class={twMerge(
+						dataArtworkClass,
+						'flex min-h-128 flex-col items-center justify-center gap-8 p-6 sm:p-10'
+					)}
 				>
-					{#key selectedTicket.reference}
-						<Div
-							inTransition={[fade, { duration: motionPreference.current ? 0 : 180 }]}
-							class="w-44 sm:w-48"
-							data-variable-output
-						>
-							<VariableDataTag record={selectedTicket} />
-						</Div>
-					{/key}
+					<Div
+						class="flex min-h-112 w-full items-center justify-center"
+						aria-live="polite"
+						aria-atomic="true"
+					>
+						{#key selectedTicket.reference}
+							<Div
+								inTransition={[fade, { duration: motionPreference.current ? 0 : 180 }]}
+								class="w-44 sm:w-48"
+								data-variable-output
+							>
+								<VariableDataTag record={selectedTicket} />
+							</Div>
+						{/key}
+					</Div>
 				</Div>
-			</Div>
+			</ProductStudy>
 		</Div>
 	</Section>
 {/snippet}
@@ -117,19 +127,15 @@
 {#snippet planning()}<DataPlanning />{/snippet}
 
 {#snippet callToAction()}
-	<Div><Mail class="size-8" aria-hidden="true" /></Div>
-	<P variants={['eyebrow']} class="text-gray-300 dark:text-gray-600">
-		Your data. Your next project.
-	</P>
-	<H2 class="max-w-3xl text-4xl font-light tracking-tight sm:text-5xl">
-		What changes on your next run?
+	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+		What changes on each piece?
 	</H2>
-	<P class="max-w-xl text-lg text-gray-300 dark:text-gray-600">
+	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		Tell us what stays the same, what changes, and how your tags or labels will be used. We'll work
 		through the printing details with you.
 	</P>
 	<A
-		variants={['button.base', 'button.variant.large', 'button.variant.neutral']}
+		variants={['button.base', 'button.variant.large']}
 		href="mailto:sales@abtl.com?subject=Variable%20data%20printing&body=Tags%20or%20labels%3A%0AFields%20that%20change%3A%0ACodes%20or%20numbering%3A%0AQuantity%3A%0AHow%20they%20will%20be%20used%3A"
 	>
 		<ActionLabel>Plan your variable data project</ActionLabel>
@@ -138,6 +144,8 @@
 
 <Div data-variable-content>
 	<ContentLayout
+		chapters={[['variable-studio-heading', 'Variable data studio']]}
+		image={barcodePhoto}
 		callToActionAttributes={{ 'data-variable-section': 'contact' }}
 		{callToAction}
 		{introduction}

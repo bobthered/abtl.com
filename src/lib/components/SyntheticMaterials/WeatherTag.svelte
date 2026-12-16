@@ -50,7 +50,7 @@
 			isPreview ? '@min-xl/bento:w-3/5' : ''
 		)}
 	>
-		<StockTag isPatchVisible={false} class="w-28 text-white" />
+		<StockTag class="w-28 text-white" />
 	</Div>
 	<Canvas
 		class="absolute inset-0 h-full w-full text-primary-700 drop-shadow-sm dark:text-primary-300 dark:drop-shadow-none"

@@ -6,8 +6,7 @@ for (const [route, count] of [
 	['/capabilities/synthetic-materials', 1],
 	['/capabilities/variable-data', 2],
 	['/capabilities/shipping', 1],
-	['/capabilities/warehousing', 2],
-	['/', 1]
+	['/capabilities/warehousing', 2]
 ] as const) {
 	test(`exclusive state choices use independent native radio groups on ${route}`, async ({
 		page
@@ -17,11 +16,9 @@ for (const [route, count] of [
 		await expect(
 			page
 				.locator(
-					route === '/'
-						? '[data-bento-ready="true"]'
-						: route.endsWith('attachments')
-							? '[data-attachment-ready="true"]'
-							: '[data-topic-ready="true"]'
+					route.endsWith('attachments')
+						? '[data-attachment-ready="true"]'
+						: '[data-topic-ready="true"]'
 				)
 				.first()
 		).toBeVisible();
@@ -36,16 +33,12 @@ for (const [route, count] of [
 			expect(names.has(name!)).toBe(false);
 			names.add(name!);
 			await radios.first().check();
-			if (route !== '/') {
-				await expect(radios.first().locator('..').locator('[data-radio-check]')).toHaveCount(1);
-			}
+			await expect(radios.first().locator('..').locator('[data-radio-check]')).toHaveCount(1);
 			await radios.first().press('ArrowRight');
 			await expect(radios.nth(1)).toBeChecked();
 			await expect(radios.first()).not.toBeChecked();
-			if (route !== '/') {
-				await expect(radios.first().locator('..').locator('[data-radio-check]')).toHaveCount(0);
-				await expect(radios.nth(1).locator('..').locator('[data-radio-check]')).toHaveCount(1);
-			}
+			await expect(radios.first().locator('..').locator('[data-radio-check]')).toHaveCount(0);
+			await expect(radios.nth(1).locator('..').locator('[data-radio-check]')).toHaveCount(1);
 			await expect(group.locator('input:checked')).toHaveCount(1);
 			await radios.nth(1).press('ArrowLeft');
 			await expect(radios.first()).toBeChecked();

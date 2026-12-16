@@ -13,10 +13,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			);
 			await expect(page).toHaveTitle('Fire Suppression | Allen-Bailey Tag & Label');
 			await expect(page.locator('[data-content-title] h1')).toHaveCount(1);
-			await expect(page.locator('[data-content-body] > section')).toHaveCount(4);
+			await expect(page.locator('[data-content-body] > section')).toHaveCount(3);
 			await expect(page.locator('[data-content-cta]').getByRole('link')).toHaveAttribute(
 				'href',
-				'/contact'
+				'/contact#contact-inquiry'
 			);
 			const tagGroup = page.getByRole('radiogroup', { name: 'Fire-service tag type' });
 			for (const product of tags) {
@@ -123,6 +123,6 @@ test('market navigation starts fresh and the root redirects without JavaScript',
 	for (const product of [...tags, ...labels]) {
 		await expect(page.getByText(product.name, { exact: true }).first()).toBeAttached();
 	}
-	await expect(page.getByRole('heading', { name: /A different shape/ })).toBeAttached();
+	await expect(page.getByRole('heading', { name: 'Neck collars' })).toBeAttached();
 	await context.close();
 });

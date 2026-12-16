@@ -3,7 +3,6 @@
 	import {
 		A,
 		ActionLabel,
-		Br,
 		Container,
 		Div,
 		FlipPreview,
@@ -11,6 +10,7 @@
 		H2,
 		H3,
 		P,
+		ProductStudy,
 		RadioChoice,
 		Section,
 		Span
@@ -48,10 +48,10 @@
 
 {#snippet introduction()}
 	<P variants={['eyebrow']}>Markets / Fire Suppression</P>
-	<H1 variants={['h2.variant.section']}>The work matters.<Br />So does the record.</H1>
+	<H1 variants={['h2.variant.section']}>Fire inspection tags &amp; service labels</H1>
 	<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-		Inspection tags. Service labels. Collars. Bring the printed details of your fire-service program
-		together, from the first equipment identifier to the record left after a visit.
+		Keep the next inspection date in view. Compare a wired tag, an adhesive service record and a
+		die-cut collar on the equipment they identify.
 	</P>
 	<P class="mt-6 text-sm font-medium text-primary-600 dark:text-primary-300">
 		For distributors and direct customers. Ask about sprinkler tags and labels, steel wiring, and
@@ -60,67 +60,33 @@
 {/snippet}
 
 {#snippet callToAction()}
-	<P variants={['eyebrow']} class="text-gray-300 dark:text-gray-600">
-		Build your fire-service range
-	</P>
-	<H2 class="max-w-3xl text-4xl font-light tracking-tight sm:text-5xl">
-		Your service.<Br />Your name on every detail.
+	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+		Custom service records.
 	</H2>
-	<P class="max-w-xl text-lg text-gray-300 dark:text-gray-600">
+	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		Send us a sample, your artwork, or a list of the tags, labels, and collars you need. We'll work
 		through the sizes, information, materials, and finishing together.
 	</P>
-	<A href="/contact" variants={['button.base', 'button.variant.large', 'button.variant.neutral']}>
+	<A href="/contact#contact-inquiry" variants={['button.base', 'button.variant.large']}>
 		<ActionLabel>Plan your fire-service products</ActionLabel>
 	</A>
 {/snippet}
 
 <Div data-fire-suppression-ready={isReady}>
-	<ContentLayout {callToAction} {introduction}>
-		<Section variants={['surfaceAlternate']}>
-			<Container class="py-12 sm:py-16">
-				<Div class="grid items-end gap-4 lg:grid-cols-2">
-					<Div>
-						<P variants={['eyebrow']}>One coordinated range</P><H2
-							class="max-w-xl text-4xl font-light sm:text-5xl"
-						>
-							From a hanging tag<Br />to the smallest label.
-						</H2>
-					</Div>
-					<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
-						Different pieces. A familiar identity. Explore {tags.length + labels.length + 1} product types
-						for the equipment, service visits, and records that make up your day.
-					</P>
-				</Div>
-				<Div class="mt-10 grid gap-4 md:grid-cols-3">
-					{#each [{ format: 'tag', title: 'Tags', text: 'A record that stays with the equipment.', product: tags[0], href: '#tags' }, { format: 'label', title: 'Labels', text: 'Information right where it is needed.', product: labels[1], href: '#labels' }, { format: 'collar', title: 'Collars', text: 'A service record around the neck.', product: undefined, href: '#collars' }] as item (item.format)}
-						<Div class="rounded-sm bg-gray-50 p-6 dark:bg-gray-950">
-							<Div class="h-64">
-								<ProductArtwork
-									format={item.format as 'tag' | 'label' | 'collar'}
-									product={item.product}
-								/>
-							</Div>
-							<H3 class="mt-6 text-2xl">{item.title}</H3><P
-								class="mt-2 text-gray-600 dark:text-gray-300"
-							>
-								{item.text}
-							</P>
-							<A href={item.href} class="mt-4 inline-flex">
-								<ActionLabel>Explore {item.title.toLowerCase()}</ActionLabel>
-							</A>
-						</Div>
-					{/each}
-				</Div>
-			</Container>
-		</Section>
-		<Section id="tags" variants={['surface']} class="scroll-mt-28">
-			<Container class="py-12 sm:py-16">
-				<P variants={['eyebrow']}>01 / Tags</P><H2
-					class="max-w-3xl text-4xl font-light sm:text-5xl"
-				>
-					The right record.<Br />Attached to the right equipment.
-				</H2>
+	<ContentLayout
+		chapters={[
+			['tags', 'Inspection tags'],
+			['labels', 'Service labels'],
+			['collars', 'Neck collars']
+		]}
+		image="/images/studies/fire.webp"
+		{callToAction}
+		{introduction}
+	>
+		<Section id="tags" variants={['surfaceAlternate']} class="scroll-mt-28">
+			<Container class="py-16 lg:py-24">
+				<H2 variants={['section']} class="mb-10 text-left">Inspection tags</H2>
+
 				<Div class="mt-8 flex flex-wrap gap-4" role="radiogroup" aria-label="Fire-service tag type">
 					{#each tags as product (product.id)}<RadioChoice
 							bind:group={selectedTagId}
@@ -130,35 +96,42 @@
 							{product.name}
 						</RadioChoice>{/each}
 				</Div>
-				<Div class="mt-8 grid items-center gap-4 lg:grid-cols-2">
-					<Div
-						variants={['illustration']}
-						class="h-112 p-6 sm:h-128"
-						data-fire-tag-preview={selectedTagId}
-						data-fire-tag-side={isBackVisible ? 'reverse' : 'front'}
+				<Div class="mt-8 grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
+					<ProductStudy
+						src="/images/studies/fire.webp"
+						alt="Inspection tag wired to a fire extinguisher"
+						selection={JSON.stringify([selectedTagId])}
+						class="lg:sticky lg:top-24"
 					>
-						<FlipPreview
-							bind:isBack={isBackVisible}
-							buttonAttributes={{ 'data-fire-tag-flip': '' }}
+						<Div
+							variants={['illustration']}
+							class="h-112 p-6 sm:h-128"
+							data-fire-tag-preview={selectedTagId}
+							data-fire-tag-side={isBackVisible ? 'reverse' : 'front'}
 						>
-							{#snippet artwork(isReverseVisible: boolean)}
-								<ProductArtwork
-									format="tag"
-									product={selectedTag}
-									isBack={isReverseVisible}
-									isBackdropVisible={false}
-								/>
-							{/snippet}
-						</FlipPreview>
-					</Div>
-					<Div class="py-6 lg:pl-12">
+							<FlipPreview
+								bind:isBack={isBackVisible}
+								buttonAttributes={{ 'data-fire-tag-flip': '' }}
+							>
+								{#snippet artwork(isReverseVisible: boolean)}
+									<ProductArtwork
+										format="tag"
+										product={selectedTag}
+										isBack={isReverseVisible}
+										isBackdropVisible={false}
+									/>
+								{/snippet}
+							</FlipPreview>
+						</Div>
+					</ProductStudy>
+					<Div class="py-2 lg:pl-10">
 						<P
 							class="text-sm font-medium text-primary-600 dark:text-primary-300"
 							aria-live="polite"
 						>
 							{selectedTag.name} / {isBackVisible ? 'Reverse' : 'Front'}
 						</P>
-						<H3 class="mt-4 text-3xl font-light sm:text-4xl">{selectedTag.headline}</H3><P
+						<H3 class="mt-4 text-3xl font-semibold sm:text-4xl">{selectedTag.headline}</H3><P
 							class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300"
 						>
 							{selectedTag.description}
@@ -170,13 +143,12 @@
 				</Div>
 			</Container>
 		</Section>
-		<Section id="labels" variants={['surfaceAlternate']} class="scroll-mt-28">
-			<Container class="py-12 sm:py-16">
-				<Div class="grid items-center gap-4 lg:grid-cols-2">
-					<Div class="lg:pr-12">
-						<P variants={['eyebrow']}>02 / Labels</P><H2 class="text-4xl font-light sm:text-5xl">
-							Small footprint.<Br />Useful information.
-						</H2><P class="mt-6 text-lg text-gray-600 dark:text-gray-300">
+		<Section id="labels" variants={['surface']} class="scroll-mt-28">
+			<Container class="py-16 lg:py-24">
+				<H2 variants={['section']} class="mb-10 text-left">Service labels</H2>
+				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
+					<Div class="order-last lg:pl-10">
+						<P class="mt-6 text-lg text-gray-600 dark:text-gray-300">
 							From a call-for-service reminder to a maintenance record, build a label around what
 							your team needs to communicate.
 						</P>
@@ -203,15 +175,22 @@
 							</P>
 						</Div>
 					</Div>
-					<Div
-						variants={['illustration']}
-						class="h-88 p-4 sm:h-112 sm:p-6"
-						data-fire-label-preview={selectedLabelId}
+					<ProductStudy
+						src="/images/studies/service.webp"
+						alt="Service record label on a red cabinet"
+						selection={JSON.stringify([selectedLabelId])}
+						class="lg:sticky lg:top-24"
 					>
-						<Div {@attach floatIllustration} class="size-full">
-							<ProductArtwork format="label" product={selectedLabel} />
+						<Div
+							variants={['illustration']}
+							class="h-88 p-4 sm:h-112 sm:p-6"
+							data-fire-label-preview={selectedLabelId}
+						>
+							<Div {@attach floatIllustration} class="size-full">
+								<ProductArtwork format="label" product={selectedLabel} />
+							</Div>
 						</Div>
-					</Div>
+					</ProductStudy>
 				</Div>
 				<P class="mt-8 max-w-3xl text-sm text-gray-500 dark:text-gray-400">
 					Previews illustrate layout possibilities. Make the wording, information, and artwork your
@@ -219,22 +198,28 @@
 				</P>
 			</Container>
 		</Section>
-		<Section id="collars" variants={['surface']} class="scroll-mt-28">
-			<Container class="py-12 sm:py-16">
-				<Div class="grid items-center gap-4 lg:grid-cols-2">
-					<Div
-						variants={['illustration']}
-						class="h-112 p-6 sm:h-128"
-						data-fire-collar-preview={selectedCollarId}
+		<Section id="collars" variants={['surfaceAlternate']} class="scroll-mt-28">
+			<Container class="py-16 lg:py-24">
+				<H2 variants={['section']} class="mb-10 text-left">Neck collars</H2>
+				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
+					<ProductStudy
+						src="/images/studies/collar.webp"
+						alt="Die-cut verification collars on a workbench"
+						selection={JSON.stringify([selectedCollarId])}
+						class="lg:sticky lg:top-24"
 					>
-						<Div {@attach floatIllustration} class="size-full">
-							<ProductArtwork format="collar" collar={selectedCollar} />
+						<Div
+							variants={['illustration']}
+							class="h-112 p-6 sm:h-128"
+							data-fire-collar-preview={selectedCollarId}
+						>
+							<Div {@attach floatIllustration} class="size-full">
+								<ProductArtwork format="collar" collar={selectedCollar} />
+							</Div>
 						</Div>
-					</Div>
-					<Div class="py-6 lg:pl-12">
-						<P variants={['eyebrow']}>03 / Collars</P><H2 class="text-4xl font-light sm:text-5xl">
-							A different shape.<Br />The same attention to detail.
-						</H2><P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+					</ProductStudy>
+					<Div class="py-2 lg:pl-10">
+						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 							Extinguisher neck collars put your printed information around the neck of the
 							equipment. Start with the fit, then plan the service details and company identity
 							around it.

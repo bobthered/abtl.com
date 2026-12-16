@@ -1,11 +1,13 @@
 <script lang="ts">
 	// Imports
 	import { AttachmentFastening, G, Path, Svg } from '#lib/components';
-	import { merchandiseSizes, type MerchandiseSize } from './sizes';
-	import shapeSvg from './merchandise-tag.svg?raw';
+	import { type MerchandiseSize, merchandiseSizes } from './sizes';
+	import patchSvg from '#lib/assets/tag-patch.svg?raw';
+	import shapeSvg from '#lib/assets/tag-shape.svg?raw';
 	import { twMerge } from 'tailwind-merge';
 
 	// consts
+	const patch = patchSvg.match(/\sd="([^"]+)"/)![1];
 	const silhouette = shapeSvg.match(/\sd="([^"]+)"/)![1];
 
 	// $props()
@@ -23,11 +25,11 @@
 
 	// $derived
 	const artworkHeight = $derived(isSizeComparison ? size.length * 104 : 300);
-	const artworkWidth = $derived((artworkHeight * size.width) / size.length);
-	// Source coordinates come directly from the supplied 80 x 128 SVG and its hole center.
+	const artworkWidth = $derived(artworkHeight / 2);
+	// Match the hole center in the shared stock drawing.
 	const holePosition = $derived({
-		x: 240 - artworkWidth / 2 + (39.8788 * artworkWidth) / 80,
-		y: 496 - artworkHeight + (17.6982 * artworkHeight) / 128
+		x: 240 - artworkWidth / 2 + (117.745 * artworkWidth) / 237,
+		y: 496 - artworkHeight + (35.5908 * artworkHeight) / 474
 	});
 </script>
 
@@ -40,7 +42,7 @@
 	data-merchandise-size={size.number}
 >
 	<G
-		transform={`translate(${240 - artworkWidth / 2} ${496 - artworkHeight}) scale(${artworkWidth / 80} ${artworkHeight / 128})`}
+		transform={`translate(${240 - artworkWidth / 2} ${496 - artworkHeight}) scale(${artworkWidth / 237} ${artworkHeight / 474})`}
 	>
 		<Path
 			d={silhouette}
@@ -51,6 +53,13 @@
 				colorClass
 			)}
 			data-merchandise-outline
+		/>
+		<Path
+			d={patch}
+			transform="translate(94.1475 0.057)"
+			fill-rule="evenodd"
+			class="fill-tag-brown"
+			data-merchandise-patch
 		/>
 	</G>
 	<!-- Align the shared string's attachment point (90.5, 124.5) with the actual hole. -->

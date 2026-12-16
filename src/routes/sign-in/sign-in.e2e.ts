@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 for (const width of [390, 1440]) {
-	test(`sign-in offers beta requests and highlighted access at ${width}px`, async ({ page }) => {
+	test(`sign-in offers beta requests and quote access at ${width}px`, async ({ page }) => {
 		await page.setViewportSize({ width, height: 1000 });
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.goto('/sign-in');
@@ -23,12 +23,10 @@ for (const width of [390, 1440]) {
 			const nav = page.getByRole('navigation', { name: 'Main navigation', exact: true });
 			await expect(nav.getByRole('link', { name: 'Contact', exact: true })).toBeVisible();
 			const entry = page.locator('header').getByRole('link', { name: 'Sign in', exact: true });
-			const background = await entry.evaluate((node) => getComputedStyle(node).backgroundColor);
-			expect(background).toBe(
-				await page
-					.getByRole('form', { name: 'Shop sign in' })
-					.getByRole('button', { name: 'Sign in', exact: true })
-					.evaluate((node) => getComputedStyle(node).backgroundColor)
+			await expect(entry).toHaveAttribute('href', '/sign-in');
+			await expect(nav.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute(
+				'href',
+				'/contact'
 			);
 		} else {
 			await page.getByRole('button', { name: 'Open navigation menu' }).click();

@@ -9,7 +9,9 @@ declare global {
 		// interface PageData {}
 		interface PageState {
 			bentoTopic?: string;
+			inquiryDraft?: string;
 			newsPost?: string;
+			tagConcept?: import('./lib/tag-concept').TagDetails;
 		}
 		// interface Platform {}
 	}

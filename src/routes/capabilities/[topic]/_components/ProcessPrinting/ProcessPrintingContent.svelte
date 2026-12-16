@@ -3,7 +3,6 @@
 	import {
 		A,
 		ActionLabel,
-		Br,
 		Button,
 		Container,
 		Div,
@@ -12,6 +11,7 @@
 		H3,
 		P,
 		ProcessArtwork,
+		ProductStudy,
 		Section,
 		Span
 	} from '#lib/components';
@@ -78,12 +78,15 @@
 		data-process-section="process"
 		aria-labelledby="process-heading"
 	>
+		<H3
+			id="process-heading"
+			variants={['h2.variant.section']}
+			class="mb-10 scroll-mt-20 text-center"
+		>
+			Four-color process
+		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-5">
-			<Div class="lg:col-span-2">
-				<P variants={['eyebrow']}>Design study / A premium product hangtag</P>
-				<H3 id="process-heading" class="text-4xl sm:text-5xl">
-					A first impression<Br />worth keeping.
-				</H3>
+			<Div class="order-last lg:col-span-2 lg:pl-10">
 				<P variants={['dialogBody']} class="mt-6">
 					Imagine a home-fragrance collection on a boutique shelf. Before the customer opens the
 					box, the hangtag sets the mood: warm citrus, deep botanical greens, and quiet, considered
@@ -132,24 +135,31 @@
 					</Button>
 				</Div>
 			</Div>
-			<Div variants={['illustration']} data-illustration-surface class="p-6 sm:p-8 lg:col-span-3">
-				<Div {@attach floatIllustration}>
-					<ProcessArtwork
-						class="min-h-112 sm:min-h-128"
-						isBackdropVisible={false}
-						{channels}
-						{isSeparated}
-					/>
+			<ProductStudy
+				src="/images/studies/print.webp"
+				alt="Botanical illustration printed on a fragrance tag"
+				selection={JSON.stringify([channels, isSeparated])}
+				class="lg:col-span-3"
+			>
+				<Div variants={['illustration']} data-illustration-surface class="p-6 sm:p-8">
+					<Div {@attach floatIllustration}>
+						<ProcessArtwork
+							class="min-h-112 sm:min-h-128"
+							isBackdropVisible={false}
+							{channels}
+							{isSeparated}
+						/>
+					</Div>
+					<Div
+						class="flex items-center justify-between gap-4 px-2 pb-2 text-xs text-gray-500 dark:text-gray-400"
+					>
+						<Span aria-live="polite" data-process-count>{enabledCount} of 4 inks active</Span>
+						<Span>
+							{isSeparated ? 'Layers separated' : 'Layers aligned'}
+						</Span>
+					</Div>
 				</Div>
-				<Div
-					class="flex items-center justify-between gap-4 px-2 pb-2 text-xs text-gray-500 dark:text-gray-400"
-				>
-					<Span aria-live="polite" data-process-count>{enabledCount} of 4 inks active</Span>
-					<Span>
-						{isSeparated ? 'Layers separated' : 'Layers aligned'}
-					</Span>
-				</Div>
-			</Div>
+			</ProductStudy>
 		</Div>
 	</Section>
 {/snippet}
@@ -160,12 +170,15 @@
 		data-process-section="sides"
 		aria-labelledby="process-sides-heading"
 	>
+		<H3
+			id="process-sides-heading"
+			variants={['h2.variant.section']}
+			class="mb-10 scroll-mt-20 text-center"
+		>
+			Two-sided printing
+		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-5">
-			<Div class="lg:col-span-2">
-				<P variants={['eyebrow']}>Up to eight total colors</P>
-				<H3 id="process-sides-heading" class="text-4xl sm:text-5xl">
-					A beautiful front.<Br />A useful back.
-				</H3>
+			<Div class="order-last lg:col-span-2 lg:pl-10">
 				<P variants={['dialogBody']} class="mt-6">
 					Let the face draw someone in. Let the back tell them more: the fragrance story, a
 					collection detail, or a thoughtful message. Both sides can feel like one considered
@@ -173,7 +186,7 @@
 				</P>
 				<Div class="mt-8 grid grid-cols-2 gap-4">
 					<Div class="rounded-sm bg-gray-100 p-5 dark:bg-gray-900">
-						<P class="text-5xl font-light">4</P>
+						<P class="text-5xl font-semibold">4</P>
 						<P class="mt-3 text-sm font-medium">Face / CMYK</P>
 						<Div class="mt-4 flex gap-1" aria-hidden="true">
 							{#each inks as ink (ink.code)}
@@ -182,7 +195,7 @@
 						</Div>
 					</Div>
 					<Div class="rounded-sm bg-gray-100 p-5 dark:bg-gray-900">
-						<P class="text-5xl font-light">4</P>
+						<P class="text-5xl font-semibold">4</P>
 						<P class="mt-3 text-sm font-medium">Back / CMYK</P>
 						<Div class="mt-4 flex gap-1" aria-hidden="true">
 							{#each inks as ink (ink.code)}
@@ -192,37 +205,37 @@
 					</Div>
 				</Div>
 			</Div>
-			<Div variants={['illustration']} data-illustration-surface class="p-6 sm:p-8 lg:col-span-3">
-				<Div class="flex items-center justify-between gap-4">
-					<Span class="text-sm font-medium" aria-live="polite" data-process-side>
-						{isBack ? 'Back / The fragrance story' : 'Face / The botanical collection'}
-					</Span>
-					<Span class="font-mono text-xs text-gray-500 dark:text-gray-400">4 + 4 = 8</Span>
+			<ProductStudy
+				src="/images/studies/artwork.webp"
+				alt="Color references on a print proof"
+				class="lg:col-span-3"
+			>
+				<Div variants={['illustration']} data-illustration-surface class="p-6 sm:p-8">
+					<Div class="flex items-center justify-between gap-4">
+						<Span class="text-sm font-medium" aria-live="polite" data-process-side>
+							{isBack ? 'Back / The fragrance story' : 'Face / The botanical collection'}
+						</Span>
+						<Span class="font-mono text-xs text-gray-500 dark:text-gray-400">4 + 4 = 8</Span>
+					</Div>
+					<FlipPreview
+						bind:isBack
+						viewportClass="h-112 flex-none sm:h-128"
+						buttonAttributes={{ 'data-process-flip': '' }}
+						class="mt-4"
+					>
+						{#snippet artwork(isReverseVisible: boolean)}
+							<ProcessArtwork isBackdropVisible={false} isBack={isReverseVisible} isDuplex />
+						{/snippet}
+					</FlipPreview>
 				</Div>
-				<FlipPreview
-					bind:isBack
-					viewportClass="h-112 flex-none sm:h-128"
-					buttonAttributes={{ 'data-process-flip': '' }}
-					class="mt-4"
-				>
-					{#snippet artwork(isReverseVisible: boolean)}
-						<ProcessArtwork isBackdropVisible={false} isBack={isReverseVisible} isDuplex />
-					{/snippet}
-				</FlipPreview>
-			</Div>
+			</ProductStudy>
 		</Div>
 	</Section>
 {/snippet}
 
 {#snippet callToAction()}
-	<Div><Layers class="size-8" aria-hidden="true" /></Div>
-	<P variants={['eyebrow']} class="text-gray-300 dark:text-gray-600">
-		Four-color process. Eight-color capability.
-	</P>
-	<H2 class="max-w-3xl text-4xl font-light tracking-tight sm:text-5xl">
-		Your product has a story.<Br />Give it a tag to match.
-	</H2>
-	<P class="max-w-xl text-lg text-gray-300 dark:text-gray-600">
+	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">Bring your artwork.</H2>
+	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		Start with your artwork, the stock you have in mind, and the quantity you need. Tell us what
 		belongs on each side. We'll help plan the full-color printing for your tags or labels.
 	</P>
@@ -230,14 +243,14 @@
 		{#each [{ title: 'The artwork', text: 'Illustration, photography, or a mix. Share the look you want to achieve.' }, { title: 'The printed piece', text: 'Tags or labels, stock, size, and quantity. Let the application guide the choices.' }, { title: 'Both sides', text: 'Plan the image and information together, with up to eight total printing colors.' }] as detail (detail.title)}
 			<Div>
 				<H3 class="text-lg">{detail.title}</H3>
-				<P class="mt-3 text-sm text-gray-300 dark:text-gray-600">
+				<P class="mt-3 text-sm text-gray-600 dark:text-gray-300">
 					{detail.text}
 				</P>
 			</Div>
 		{/each}
 	</Div>
 	<A
-		variants={['button.base', 'button.variant.large', 'button.variant.neutral']}
+		variants={['button.base', 'button.variant.large']}
 		href="mailto:sales@abtl.com?subject=Full-color%20printing%20project&body=Tags%20or%20labels%3A%0AQuantity%3A%0AFace%20artwork%3A%0ABack%20artwork%3A%0AStock%20or%20application%3A"
 	>
 		<ActionLabel>Plan your full-color project</ActionLabel>
@@ -246,6 +259,11 @@
 
 <Div data-process-content>
 	<ContentLayout
+		chapters={[
+			['process-heading', 'Four-color process'],
+			['process-sides-heading', 'Two-sided printing']
+		]}
+		image="/images/products/press.webp"
 		callToActionAttributes={{ 'data-process-section': 'contact' }}
 		{callToAction}
 		{introduction}

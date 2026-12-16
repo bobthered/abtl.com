@@ -19,12 +19,13 @@
 		Text
 	} from '#lib/components';
 	import { ContentLayout } from '#lib/layouts';
-	import { Globe2, MapPin, PackageCheck } from '#lib/icons';
 	import {
 		internationalLocations,
 		shippedStateCount,
 		stateRows
 	} from '../../../../../lib/components/ShippingGlobe/shippingLocations';
+	import { MapPin } from '#lib/icons';
+	import packing from '#lib/assets/tags/photos/backgrounds/packing.webp';
 	import type { Snippet } from 'svelte';
 	import { twMerge } from 'tailwind-merge';
 
@@ -55,12 +56,15 @@
 		data-shipping-section="domestic"
 		aria-labelledby="shipping-domestic-heading"
 	>
-		<Div class="grid items-center gap-4 lg:grid-cols-2">
-			<Div>
-				<P variants={['eyebrow']}>Across the country</P>
-				<H3 id="shipping-domestic-heading" class="text-4xl font-light tracking-tight sm:text-5xl">
-					Every state.<Br />Every possibility.
-				</H3>
+		<H3
+			id="shipping-domestic-heading"
+			variants={['h2.variant.section']}
+			class="mb-10 scroll-mt-20 text-center"
+		>
+			Domestic shipping
+		</H3>
+		<Div class="grid items-center gap-4 lg:grid-cols-[1.15fr_1fr]">
+			<Div class="order-last lg:pl-8">
 				<P variants={['dialogBody']} class="mt-6">
 					From a neighborhood workshop to an operation with locations coast to coast. We ship tags
 					and labels to all 50 states, including Alaska and Hawaii.
@@ -130,6 +134,13 @@
 		data-shipping-section="international"
 		aria-labelledby="shipping-international-heading"
 	>
+		<H3
+			id="shipping-international-heading"
+			variants={['h2.variant.section']}
+			class="mb-10 scroll-mt-20 text-center"
+		>
+			International shipping
+		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-2">
 			<Div class="order-2 lg:order-1">
 				<Div class={twMerge(shippingArtworkClass, 'relative')}>
@@ -137,13 +148,6 @@
 				</Div>
 			</Div>
 			<Div class="order-1 lg:order-2">
-				<P variants={['eyebrow']}>Beyond borders</P>
-				<H3
-					id="shipping-international-heading"
-					class="text-4xl font-light tracking-tight sm:text-5xl"
-				>
-					Your work goes places.<Br />Your tags can, too.
-				</H3>
 				<P variants={['dialogBody']} class="mt-6">
 					Need your product shipped internationally? Tell us where your order needs to go and we'll
 					handle the rest.
@@ -170,31 +174,22 @@
 {/snippet}
 
 {#snippet invitation()}
-	<Div class="flex gap-3" aria-hidden="true">
-		<PackageCheck class="size-7" /><Globe2 class="size-7" />
-	</Div>
-	<P variants={['eyebrow']} class="text-gray-300 dark:text-gray-600">
-		Let's put your project on the map
-	</P>
 	<H2
 		id="shipping-contact-heading"
-		class="max-w-3xl text-4xl font-light tracking-tight sm:text-5xl"
+		class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl"
 	>
-		Where do your tags need to go?
+		Where do you need delivery?
 	</H2>
-	<P class="max-w-xl text-lg text-gray-300 dark:text-gray-600">
+	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		Share your destination, the tags you need, and your timing. We'll help you work through the next
 		steps.
 	</P>
 	<A
 		href="mailto:sales@abtl.com?subject=Shipping%20inquiry&body=Destination%3A%0ATags%20or%20labels%20needed%3A%0AQuantity%3A%0ATiming%3A"
-		variants={['button.base', 'button.variant.large', 'button.variant.neutral']}
+		variants={['button.base', 'button.variant.large']}
 	>
 		<ActionLabel>Talk about shipping</ActionLabel>
 	</A>
-	<P class="text-sm text-gray-300 dark:text-gray-600">
-		Your destination. Your project. Let's make a plan.
-	</P>
 {/snippet}
 
 {#snippet callToAction()}
@@ -203,6 +198,11 @@
 
 <Div data-shipping-content>
 	<ContentLayout
+		chapters={[
+			['shipping-domestic-heading', 'Domestic shipping'],
+			['shipping-international-heading', 'International shipping']
+		]}
+		image={packing}
 		callToActionAttributes={{
 			'data-shipping-section': 'contact',
 			'aria-labelledby': 'shipping-contact-heading'

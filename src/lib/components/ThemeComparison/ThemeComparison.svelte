@@ -71,12 +71,13 @@
 
 {#if isReady}
 	<Button
-		class="fixed right-4 bottom-4 z-40 shadow-lg sm:right-6 sm:bottom-6"
+		variants={['ghost']}
+		class="px-0 text-sm text-gray-600 hover:text-black dark:text-gray-300 dark:hover:text-white"
 		onclick={() => (isDialogVisible = true)}
 		aria-haspopup="dialog"
 		data-scroll-reveal="off"
 	>
-		<Palette class="size-4" aria-hidden="true" /> Compare themes
+		<Palette class="size-4" aria-hidden="true" /> Appearance
 	</Button>
 {/if}
 <Dialog
@@ -87,7 +88,7 @@
 	data-scroll-reveal="off"
 >
 	<Div class="mb-4 flex items-center justify-between gap-4">
-		<H2 id={`${controlId}-title`} class="text-2xl">Compare site themes</H2>
+		<H2 id={`${controlId}-title`} class="text-2xl">Appearance</H2>
 		<Button
 			variants={['ghost', 'icon']}
 			aria-label="Close theme comparison"
@@ -102,10 +103,10 @@
 	</P>
 	<Div role="radiogroup" aria-label="Site theme" class="mt-6 grid gap-4">
 		<RadioChoice bind:group={selection} name={`${controlId}-theme`} value="current">
-			A - Current ABTL theme
+			Standard
 		</RadioChoice>
 		<RadioChoice bind:group={selection} name={`${controlId}-theme`} value="monochrome">
-			B - Monochrome
+			Monochrome
 		</RadioChoice>
 	</Div>
 	<Div role="radiogroup" aria-label="Appearance" class="mt-6 flex flex-wrap gap-2">

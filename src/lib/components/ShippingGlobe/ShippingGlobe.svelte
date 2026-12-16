@@ -70,12 +70,12 @@
 >
 	<Span
 		bind:element={northElement}
-		class="hidden text-primary-600 dark:text-primary-400"
+		class="hidden text-abtl-blue-600 dark:text-abtl-blue-400"
 		aria-hidden="true"
 	/>
 	<Span
 		bind:element={southElement}
-		class="hidden text-secondary-600 dark:text-secondary-400"
+		class="hidden text-abtl-blue-500 dark:text-abtl-blue-400"
 		aria-hidden="true"
 	/>
 
@@ -87,11 +87,15 @@
 	>
 		<Defs>
 			<LinearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-				<Stop offset="0" stop-color="currentColor" class="text-primary-600 dark:text-primary-400" />
+				<Stop
+					offset="0"
+					stop-color="currentColor"
+					class="text-abtl-blue-600 dark:text-abtl-blue-400"
+				/>
 				<Stop
 					offset="1"
 					stop-color="currentColor"
-					class="text-secondary-600 dark:text-secondary-400"
+					class="text-abtl-blue-500 dark:text-abtl-blue-400"
 				/>
 			</LinearGradient>
 		</Defs>

@@ -86,7 +86,17 @@
 	};
 
 	// $props()
-	let { form, isDeliveryConfigured }: { form: FormState; isDeliveryConfigured: boolean } = $props();
+	let {
+		form,
+		isDeliveryConfigured,
+		onEdit,
+		tagInquiry = ''
+	}: {
+		form: FormState;
+		isDeliveryConfigured: boolean;
+		onEdit?: (message: string) => void;
+		tagInquiry?: string;
+	} = $props();
 
 	// $state
 	let clientMessage = $state('');
@@ -101,7 +111,6 @@
 	method="POST"
 	action="/contact"
 	{@attach fromAction(enhance, () => enhanceInquiry)}
-	class="rounded-sm bg-gray-50 p-6 inset-ring-1 inset-ring-gray-200 sm:p-8 dark:bg-gray-950 dark:inset-ring-gray-800"
 	aria-label="Contact inquiry"
 	aria-busy={isSubmitting}
 >
@@ -172,7 +181,8 @@
 				required
 				maxlength={5000}
 				rows={6}
-				value={form?.values?.message ?? ''}
+				value={form?.values?.message ?? tagInquiry}
+				oninput={(event) => onEdit?.(event.currentTarget.value)}
 				aria-invalid={form?.errors?.message ? 'true' : undefined}
 				aria-describedby={`${controlId}-message-hint${form?.errors?.message ? ` ${controlId}-message-error` : ''}`}
 				class={twMerge(

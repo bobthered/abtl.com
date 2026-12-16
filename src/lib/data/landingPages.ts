@@ -1,5 +1,7 @@
 export type LandingPageContent = {
+	examples?: [string, string, string];
 	eyebrow: string;
+	image: string;
 	title: string;
 	description: string;
 	heading: string;
@@ -15,9 +17,10 @@ export type LandingPageContent = {
 export const landingPages: Record<string, LandingPageContent> = {
 	careers: {
 		eyebrow: 'Careers',
-		title: 'Help make the details matter.',
+		image: '/images/products/press.webp',
+		title: 'Careers at Allen-Bailey',
 		description:
-			'Interested in the people and processes behind tags and labels? Get to know our work and ask about current opportunities at Allen-Bailey Tag & Label.',
+			'See what goes into a finished tag, from choosing stock to running a press in Caledonia, New York.',
 		heading: 'Get to know the work.',
 		cards: [
 			[
@@ -28,7 +31,7 @@ export const landingPages: Record<string, LandingPageContent> = {
 			],
 			[
 				'Customer applications',
-				'Every project starts with a practical need: identifying, organizing, or communicating. See the applications that shape our products.',
+				'See where a finished piece ends up, from a hotel luggage counter to a tree farm.',
 				'/markets',
 				'Explore applications'
 			],
@@ -39,12 +42,12 @@ export const landingPages: Record<string, LandingPageContent> = {
 				'Get to know Allen-Bailey'
 			]
 		],
-		detailTitle: 'Ask about current opportunities.',
+		detailTitle: 'Before you apply',
 		detail:
-			"We haven't published a list of open roles here yet. Contact us to ask about current openings and the appropriate person to speak with before sending application materials.",
-		detailHref: "mailto:sales@abtl.com'subject=Careers%20inquiry",
+			'Tell us about your experience and the kind of role you want. Ask which positions are open and where to send your resume. Please leave personal documents out of the initial inquiry.',
+		detailHref: 'mailto:sales@abtl.com?subject=Careers%20inquiry',
 		detailLabel: 'Ask about careers',
-		cta: 'Interested in joining us?',
-		ctaText: "Introduce yourself and let us know the kind of work you're interested in."
+		cta: 'Visit or call',
+		ctaText: 'Find our address and phone number, or send a question to the team.'
 	}
 };

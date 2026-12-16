@@ -115,6 +115,13 @@ Apply these conventions when creating or editing any `.svelte` file, including c
 - Base summaries on commit messages and diffs. Include relevant untracked files when reviewing pending work. Distinguish historical experiments, removals, and replacements from current functionality; do not invent releases, version numbers, test results, or company claims.
 - Include the changelog and instruction changes themselves in the pending summary when relevant. Changelog maintenance does not authorize staging files, creating commits, or pushing; the user commits the changelog together with the associated changes.
 
+## Tag imagery
+
+- Every tag depicted in an image must have a 2:1 long-to-short side ratio. Make the tag face exactly twice as tall as it is wide in portrait or twice as wide as it is tall in landscape. Measure the tag itself before perspective or rotation, excluding its cord, shadow and surrounding scene.
+- Clip both top corners with straight diagonal cuts. Keep both bottom corners square at 90 degrees. Never round any corner.
+- Always show a reinforcement patch around the hole at the top of each tag, including when an eyelet or tie is present. An eyelet alone does not replace the patch.
+- Apply these rules to generated photos, illustrations, interactive previews and exports. Check every tag in a group individually.
+
 ## Project scope
 
 - This repository contains the customer-facing Allen-Bailey Tag & Label website and storefront.

@@ -8,9 +8,8 @@
 	const clipId = $props.id();
 	const patchPath = patchSvg.match(/\sd="([^"]+)"/)![1];
 	const standardPath = shapeSvg.match(/\sd="([^"]+)"/)![1];
-	// Original concept silhouette with an extended stem and open fastening slot.
-	const treePath =
-		'M112 10Q112 2 120 5L143 34Q148 42 140 45L128 38L146 66Q151 75 141 78L128 68L146 96Q151 105 142 109L128 99L128 130Q129 149 140 163L171 211L157 214L190 271L176 275L211 338L196 342L229 425Q233 438 220 440H18Q5 438 9 425L43 342L28 338L64 275L50 271L83 214L69 211L102 161Q111 148 112 130ZM106 178H131A3 3 0 0 1 131 184H106A3 3 0 0 1 106 178Z';
+	// Preserve the reinforced hole and vary only the straight shoulder cuts.
+	const treePath = standardPath.replace('L28.1844 0H208.566', 'L48 0H189');
 
 	// $props()
 	let {
@@ -161,12 +160,12 @@
 					Your information. At the tree.
 				</Text>{/if}
 		</G>
-		{#if !isTree}<Path
-				d={patchPath}
-				transform="translate(94.1475 0.057)"
-				fill-rule="evenodd"
-				class="fill-tag-brown"
-				data-tree-patch
-			/>{/if}
+		<Path
+			d={patchPath}
+			transform="translate(94.1475 0.057)"
+			fill-rule="evenodd"
+			class="fill-tag-brown"
+			data-tree-patch
+		/>
 	</G>
 </Svg>

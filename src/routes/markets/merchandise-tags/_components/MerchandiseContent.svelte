@@ -10,15 +10,17 @@
 		H1,
 		H2,
 		P,
+		ProductStudy,
 		RadioChoice,
 		Section,
 		Span
 	} from '#lib/components';
 	import { ContentLayout } from '#lib/layouts';
-	import MerchandiseTag from './MerchandiseTag.svelte';
 	import { merchandiseSizes } from './sizes';
+	import MerchandiseTag from './MerchandiseTag.svelte';
 	import { onMount } from 'svelte';
 	import { stockColors } from '#lib/data/stockColors.js';
+	import textile from '#lib/assets/tags/photos/ivory.webp';
 
 	// consts
 	const controlId = $props.id();
@@ -44,47 +46,50 @@
 
 {#snippet introduction()}
 	<P variants={['eyebrow']}>Markets / Merchandise Tags</P>
-	<H1 variants={['h2.variant.section']}>A small tag.<Br />Part of the presentation.</H1>
+	<H1 variants={['h2.variant.section']}>Merchandise &amp; jewelry tags</H1>
 	<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-		Merchandise tags. Marking tags. Jewelry tags. Whatever you call them, our scalloped tags pair a
-		distinctive shape with knotted string, in all 21 stock colors and sizes #1 through #9.
+		From a bracelet clasp to a denim seam, find a tag that leaves room for the price. Compare nine
+		sizes, knotted string and all 21 stock colors.
 	</P>
 {/snippet}
 
 {#snippet callToAction()}
-	<P variants={['eyebrow']} class="text-gray-300 dark:text-gray-600">
-		Put the finishing detail in place
-	</P>
-	<H2 class="max-w-3xl text-4xl font-light tracking-tight sm:text-5xl">
-		Your merchandise.<Br />A tag that belongs with it.
+	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+		Choose a tag for your range.
 	</H2>
-	<P class="max-w-xl text-lg text-gray-300 dark:text-gray-600">
+	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		Tell us your preferred stock color and numbered size, or send a sample of the tag you use. We'll
 		help work through the details for your merchandise.
 	</P>
-	<A href="/contact" variants={['button.base', 'button.variant.large', 'button.variant.neutral']}>
+	<A href="/contact#contact-inquiry" variants={['button.base', 'button.variant.large']}>
 		<ActionLabel>Plan your merchandise tags</ActionLabel>
 	</A>
 {/snippet}
 
 <Div data-merchandise-ready={isReady}>
-	<ContentLayout {callToAction} {introduction}>
+	<ContentLayout
+		chapters={[
+			['merchandise-colors', 'Tag colors'],
+			['merchandise-sizes', 'Sizes #1 through #9']
+		]}
+		image={textile}
+		{callToAction}
+		{introduction}
+	>
 		<Section
 			id="merchandise-colors"
 			variants={['surfaceAlternate']}
 			aria-labelledby="merchandise-colors-heading"
 		>
-			<Container class="py-12 sm:py-16">
-				<Div class="grid items-center gap-4 lg:grid-cols-2">
-					<Div class="py-6 lg:pr-12">
-						<P variants={['eyebrow']}>01 / Scalloped. Strung. Yours.</P>
-						<H2 id="merchandise-colors-heading" class="text-4xl font-light sm:text-5xl">
-							A familiar shape.<Br />A color of your own.
-						</H2>
+			<Container class="py-16 lg:py-24">
+				<H2 id="merchandise-colors-heading" variants={['section']} class="mb-10 text-left">
+					Tag colors
+				</H2>
+				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
+					<Div class="order-last py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-							A scalloped shoulder gives these tags their character. The string passes through the
-							hole and is knotted near its ends, ready to become part of your product's
-							presentation.
+							Two clipped corners frame the reinforcement patch. The string passes through the hole
+							and is knotted near its ends, ready to become part of your product's presentation.
 						</P>
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 							Choose a quiet neutral or make the tag stand out. Try the same 21 stock colors
@@ -115,18 +120,25 @@
 							<ActionLabel>Explore the stock-color collection</ActionLabel>
 						</A>
 					</Div>
-					<Div
-						variants={['illustration']}
-						class="flex h-128 flex-col items-center p-6 sm:h-144"
-						data-merchandise-color-preview
+					<ProductStudy
+						src="/images/studies/retail.webp"
+						alt="Mint price tag tied to denim"
+						selection={JSON.stringify([selectedColorId])}
+						class="lg:sticky lg:top-24"
 					>
-						<Div class="min-h-0 w-full flex-1">
-							<MerchandiseTag colorClass={selectedColor.className} colorId={selectedColor.id} />
+						<Div
+							variants={['illustration']}
+							class="flex h-128 flex-col items-center p-6 sm:h-144"
+							data-merchandise-color-preview
+						>
+							<Div class="min-h-0 w-full flex-1">
+								<MerchandiseTag colorClass={selectedColor.className} colorId={selectedColor.id} />
+							</Div>
+							<P class="mt-4 shrink-0 text-center text-sm text-gray-600 dark:text-gray-300">
+								Merchandise tag / {selectedColor.name}<Br />Knotted string
+							</P>
 						</Div>
-						<P class="mt-4 shrink-0 text-center text-sm text-gray-600 dark:text-gray-300">
-							Scalloped merchandise tag / {selectedColor.name}<Br />Knotted string
-						</P>
-					</Div>
+					</ProductStudy>
 				</Div>
 			</Container>
 		</Section>
@@ -136,34 +148,43 @@
 			variants={['surface']}
 			aria-labelledby="merchandise-sizes-heading"
 		>
-			<Container class="py-12 sm:py-16">
-				<Div class="grid items-center gap-4 lg:grid-cols-2">
-					<Div
-						variants={['illustration']}
-						class="flex h-128 flex-col items-center p-6 sm:h-144"
-						data-merchandise-size-preview
+			<Container class="py-16 lg:py-24">
+				<H2 id="merchandise-sizes-heading" variants={['section']} class="mb-10 text-left">
+					Sizes #1 through #9
+				</H2>
+				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
+					<ProductStudy
+						src="/images/studies/string.webp"
+						alt="Cord through a merchandise tag"
+						selection={JSON.stringify([selectedColorId, selectedSizeNumber])}
+						class="lg:sticky lg:top-24"
 					>
-						<Div class="min-h-0 w-full flex-1">
-							<MerchandiseTag
-								colorClass={selectedColor.className}
-								colorId={selectedColor.id}
-								size={selectedSize}
-								isSizeComparison
-							/>
+						<Div
+							variants={['illustration']}
+							class="flex h-128 flex-col items-center p-6 sm:h-144"
+							data-merchandise-size-preview
+						>
+							<Div class="min-h-0 w-full flex-1">
+								<MerchandiseTag
+									colorClass={selectedColor.className}
+									colorId={selectedColor.id}
+									size={selectedSize}
+									isSizeComparison
+								/>
+							</Div>
+							<P
+								class="mt-4 min-h-16 shrink-0 text-center text-sm text-gray-600 dark:text-gray-300"
+							>
+								Size #{selectedSize.number} / {selectedColor.name}<Br />{selectedSize.dimensions} (length
+								x width)
+							</P>
 						</Div>
-						<P class="mt-4 min-h-16 shrink-0 text-center text-sm text-gray-600 dark:text-gray-300">
-							Size #{selectedSize.number} / {selectedColor.name}<Br />{selectedSize.dimensions} (length
-							x width)
-						</P>
-					</Div>
-					<Div class="py-6 lg:pl-12">
-						<P variants={['eyebrow']}>02 / Sizes #1 through #9</P>
-						<H2 id="merchandise-sizes-heading" class="text-4xl font-light sm:text-5xl">
-							Find the right presence.<Br />Keep the same character.
-						</H2>
+					</ProductStudy>
+					<Div class="py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 							From a discreet marking tag to a more prominent merchandise detail, choose from nine
-							numbered sizes. The scalloped shape and knotted string carry through the range.
+							numbered sizes. The preview compares lengths using a common shape. See the listed
+							dimensions for the actual width of each size.
 						</P>
 						<Div
 							role="radiogroup"

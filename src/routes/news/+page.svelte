@@ -1,18 +1,6 @@
 <script lang="ts">
 	// Imports
-	import {
-		BentoItem,
-		BentoMedia,
-		Container,
-		Div,
-		H1,
-		H2,
-		Img,
-		Main,
-		P,
-		Section,
-		Span
-	} from '#lib/components';
+	import { A, Container, Div, H1, H2, Img, Main, P, Section, Span } from '#lib/components';
 	import type { PageProps } from './$types';
 
 	// $props()
@@ -25,41 +13,40 @@
 		content="News, stories and perspectives from Allen-Bailey Tag & Label."
 	/>
 </svelte:head>
+
 <Main id="main-content" tabindex={-1}>
 	<Section variants={['surface']}>
-		<Container variants={['section']}>
-			<Div class="mb-12 max-w-2xl">
-				<P class="mb-4 text-sm font-semibold text-primary-600 dark:text-primary-300">
-					From the newsroom
-				</P>
-				<H1 class="text-4xl tracking-tight sm:text-5xl">News & perspectives.</H1>
-				<P class="mt-6 text-lg text-gray-600 dark:text-gray-300">
-					Stories, ideas and updates from the world of tags and labels.
-				</P>
-			</Div>
-			<Div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-news-grid>
-				{#each data.posts as post (post.id)}
-					<BentoItem href={`/news/${post.id}`} isExpandVisible={false} class="block">
-						<BentoMedia class="h-64">
-							<Img
-								src={post.image}
-								alt={post.alt}
-								class="h-full w-full object-cover"
-								loading="lazy"
-							/>
-						</BentoMedia>
-						<Div class="p-6">
-							<P class="text-sm text-primary-600 dark:text-primary-300">
-								{post.category}{#if !post.isPublished}
-									<Span>/ Preview</Span>
-								{/if}
-							</P>
-							<H2 class="mt-3 text-2xl font-semibold tracking-tight">{post.title}</H2>
-							<P class="mt-4 text-gray-600 dark:text-gray-300">{post.description}</P>
-						</Div>
-					</BentoItem>
-				{/each}
-			</Div>
+		<Container class="py-16 lg:py-24">
+			<H1 class="mb-12 text-6xl md:text-8xl">Newsroom</H1>
+			{#each data.posts as post, index (post.id)}
+				<A
+					variants={['ghost']}
+					href={`/news/${post.id}`}
+					class="group grid items-center gap-4 border-t border-gray-200 py-8 text-left md:grid-cols-12 dark:border-gray-700"
+				>
+					<Img
+						src={post.image}
+						alt={post.alt}
+						class="aspect-video w-full rounded-sm object-cover md:col-span-4"
+						loading={index === 0 ? 'eager' : 'lazy'}
+					/>
+					<Div class="md:col-span-8 md:pl-8 lg:pl-16">
+						<P variants={['eyebrow']}>
+							{post.category}{#if !post.isPublished}<Span>&nbsp;/ Preview</Span>{/if}
+						</P>
+						<H2
+							class="text-3xl group-hover:text-primary-600 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 lg:text-4xl dark:group-hover:text-primary-300"
+						>
+							{post.title}
+						</H2>
+						<P class="mt-4 max-w-2xl font-normal text-gray-600 dark:text-gray-300">
+							{post.description}
+						</P>
+					</Div>
+				</A>
+			{:else}
+				<P>There are no published stories yet.</P>
+			{/each}
 		</Container>
 	</Section>
 </Main>

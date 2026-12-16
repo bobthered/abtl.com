@@ -2,9 +2,7 @@ import { expect, test } from '@playwright/test';
 
 for (const [route, selector] of [
 	['/about', 'main button[aria-haspopup="dialog"]'],
-	['/resources/stock-colors', '[data-stock-photo-color]'],
-	['/news', '[data-news-grid] a'],
-	['/', '[data-bento-topic]']
+	['/resources/stock-colors', '[data-stock-photo-color]']
 ]) {
 	test(`shared cards reveal fixed-size media without zoom on ${route}`, async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 1000 });
@@ -54,44 +52,3 @@ for (const [route, selector] of [
 		);
 	});
 }
-
-test('homepage hover keeps every artwork viewport and canvas resolution stable', async ({
-	page
-}) => {
-	await page.setViewportSize({ width: 1440, height: 1000 });
-	await page.goto('/');
-	await expect(page.locator('[data-bento-ready]')).toHaveAttribute('data-bento-ready', 'true', {
-		timeout: 60000
-	});
-	for (const card of await page.locator('[data-bento-topic]').all()) {
-		await card.scrollIntoViewIfNeeded();
-		await expect(card).toHaveCSS('opacity', '1');
-		await page.mouse.move(0, 0);
-		const media = card.locator('[data-bento-media]');
-		await media.evaluate(async () => {
-			for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
-		});
-		const [samples] = await Promise.all([
-			media.evaluate(async (node) => {
-				const samples: string[] = [];
-				for (let frame = 0; frame < 30; frame++) {
-					await new Promise(requestAnimationFrame);
-					const bounds = node.getBoundingClientRect();
-					samples.push(
-						JSON.stringify({
-							width: bounds.width,
-							height: bounds.height,
-							canvases: [...node.querySelectorAll('canvas')].map((canvas) => [
-								canvas.width,
-								canvas.height
-							])
-						})
-					);
-				}
-				return samples;
-			}),
-			card.hover()
-		]);
-		expect(new Set(samples).size).toBe(1);
-	}
-});
