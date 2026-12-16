@@ -1,105 +1,51 @@
 <script lang="ts">
 	// Imports
-	import { Button, Div, EditorialPhoto, P, PrintLoupe } from '#lib/components';
-	import { Camera, SlidersHorizontal } from '#lib/icons';
-	import { onMount, type Snippet, untrack } from 'svelte';
+	import { Div, EditorialPhoto, PrintLoupe } from '#lib/components';
+	import type { Snippet } from 'svelte';
+	import type { StockColorId } from '#lib/data/stockColors.js';
 	import { twMerge } from 'tailwind-merge';
-
-	// consts
-	const id = $props.id();
 
 	// $props()
 	let {
 		alt,
 		children,
 		class: className = '',
-		isFullColor = false,
-		photo,
-		selection,
+		color,
 		src
 	}: {
 		alt: string;
-		children: Snippet;
+		children?: Snippet;
 		class?: string;
-		isFullColor?: boolean;
-		photo?: Snippet;
-		selection?: string | number;
+		color?: StockColorId;
 		src: string;
 	} = $props();
 
 	// $state
 	let image = $state<HTMLImageElement | null>(null);
-	let isEditing = $state(false);
-	let isReady = $state(false);
-	let previousSelection = $state(untrack(() => selection));
-
-	// $effects
-	onMount(() => {
-		isReady = true;
-	});
-	$effect(() => {
-		// A change in a sibling control should immediately show its live result.
-		if (previousSelection !== selection) {
-			previousSelection = selection;
-			isEditing = true;
-		}
-	});
 </script>
 
 <Div class={twMerge('min-w-0 self-start', className)} data-product-study data-scroll-reveal>
-	<Div class="relative isolate overflow-hidden rounded-sm">
+	<Div class="group/photo relative isolate aspect-square overflow-hidden rounded-sm">
+		<EditorialPhoto
+			{color}
+			isInteractive
+			bind:element={image}
+			{src}
+			{alt}
+			loading="lazy"
+			decoding="async"
+			class="size-full"
+			imageClass="object-[50%_15%]"
+			overlayClass="w-1/5"
+		/>
+		{#if image}<PrintLoupe {image} />{/if}
+	</Div>
+	{#if children}
 		<Div
-			{id}
-			inert={!isEditing}
-			aria-hidden={!isEditing}
-			class={isEditing ? 'visible' : 'invisible'}
+			class="mt-4 text-sm leading-relaxed wrap-anywhere text-gray-700 dark:text-gray-200"
+			aria-live="polite"
 		>
 			{@render children()}
 		</Div>
-		{#if !isEditing}
-			<Div class="group/photo absolute inset-0">
-				{#if photo}
-					{@render photo()}
-				{:else}
-					<EditorialPhoto
-						{isFullColor}
-						isInteractive
-						bind:element={image}
-						{src}
-						{alt}
-						loading="lazy"
-						decoding="async"
-						class="size-full"
-						imageClass="object-[50%_15%]"
-						overlayClass="w-1/5"
-					/>
-					{#if isReady && image}<PrintLoupe {image} />{/if}
-				{/if}
-			</Div>
-		{/if}
-	</Div>
-	<Div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-		<P class="text-sm text-gray-600 dark:text-gray-300" aria-live="polite">
-			{isEditing ? 'Interactive preview' : 'Photo concept'}
-		</P>
-		{#if isReady}
-			<Button
-				data-study-toggle
-				type="button"
-				aria-controls={id}
-				aria-expanded={isEditing}
-				onclick={() => (isEditing = !isEditing)}
-				class="group px-4"
-			>
-				{#if isEditing}
-					<Camera aria-hidden="true" class="size-4" />View photo
-				{:else}
-					<SlidersHorizontal
-						aria-hidden="true"
-						class="size-4 motion-safe:transition-transform motion-safe:group-hover:-rotate-12"
-					/>Customize
-				{/if}
-			</Button>
-		{/if}
-	</Div>
+	{/if}
 </Div>

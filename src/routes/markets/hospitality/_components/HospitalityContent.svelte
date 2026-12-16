@@ -19,9 +19,6 @@
 	} from '#lib/components';
 	import { applications } from './applications';
 	import { ContentLayout } from '#lib/layouts';
-	import { floatIllustration } from '#lib/attachments';
-	import HospitalityArtwork from './HospitalityArtwork.svelte';
-	import HospitalityClaimTag from './HospitalityClaimTag.svelte';
 	import { Layers, Scissors } from '#lib/icons';
 	import { onMount } from 'svelte';
 
@@ -91,19 +88,15 @@
 					<ProductStudy
 						src="/images/products/claim.webp"
 						alt="A numbered claim ticket"
-						selection={JSON.stringify([property, number])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div
-							variants={['illustration']}
-							class="flex h-160 flex-col gap-4 p-6 sm:h-192"
-							data-hospitality-claim
-							data-claim-separated={isSeparated}
-						>
-							<Div {@attach floatIllustration} class="min-h-0 flex-1">
-								<HospitalityClaimTag {isLabelSeparated} {isSeparated} {number} {property} />
-							</Div>
-							<Div class="flex shrink-0 flex-wrap justify-center gap-4">
+						<Div data-hospitality-claim data-claim-separated={isSeparated} class="space-y-2">
+							<P class="text-base font-medium">{property} &middot; #{number}</P>
+							<P>
+								{isLabelSeparated ? '5 labels left and 1 on a bag' : '6 labels ready'} &middot; Claim
+								check {isSeparated ? 'with guest' : 'attached'}
+							</P>
+							<Div class="mt-4 flex flex-wrap gap-4">
 								<Button
 									variants={['neutral-outline']}
 									onclick={() => (isLabelSeparated = !isLabelSeparated)}
@@ -212,23 +205,12 @@
 					</Div><ProductStudy
 						src="/images/studies/guest.webp"
 						alt="Valet ticket and key"
-						selection={JSON.stringify([selectedApplicationId])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div
-							variants={['illustration']}
-							class="h-112 p-6 sm:h-128"
-							data-hospitality-application={selectedApplicationId}
-						>
-							<Div {@attach floatIllustration} class="size-full">
-								<HospitalityArtwork
-									format="tag"
-									fields={selectedApplication.fields}
-									heading={selectedApplication.printTitle}
-									{number}
-									{property}
-								/>
-							</Div>
+						<Div class="min-h-28 sm:min-h-20" data-hospitality-application={selectedApplicationId}>
+							<P class="font-medium">
+								{property} &middot; {selectedApplication.printTitle} #{number}
+							</P><P>{selectedApplication.fields.join(' / ')}</P>
 						</Div>
 					</ProductStudy>
 				</Div>
@@ -241,18 +223,12 @@
 					<ProductStudy
 						src="/images/studies/door.webp"
 						alt="Door hanger on a brass handle"
-						selection={JSON.stringify([property])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div variants={['illustration']} class="h-112 p-6 sm:h-128" data-hospitality-door>
-							<FlipPreview bind:isBack={isDoorBack}>
-								{#snippet artwork(isReverseVisible: boolean)}<HospitalityArtwork
-										format="door"
-										isBack={isReverseVisible}
-										{property}
-									/>{/snippet}
-							</FlipPreview>
-						</Div>
+						<FlipPreview bind:isBack={isDoorBack}>
+							{#snippet details(isReverseVisible: boolean)}{#if isReverseVisible}{property} &middot; Please
+									service my room{:else}{property} &middot; Please do not disturb{/if}{/snippet}
+						</FlipPreview>
 					</ProductStudy>
 					<Div class="py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
@@ -267,8 +243,7 @@
 							Door-hanger projects can also start with a breakfast request, a pet-in-room notice, or
 							a maintenance message. Bring the wording and handle fit your property needs.
 						</P><P class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-							Illustrative shape and artwork. Share your required opening, dimensions, and supplied
-							messaging.
+							Share your required opening, dimensions, and supplied messaging.
 						</P>
 					</Div>
 				</Div>

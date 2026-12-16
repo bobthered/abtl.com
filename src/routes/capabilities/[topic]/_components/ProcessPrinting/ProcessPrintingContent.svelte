@@ -4,20 +4,21 @@
 		A,
 		ActionLabel,
 		Button,
+		Canvas,
 		Container,
 		Div,
+		EditorialPhoto,
 		FlipPreview,
 		H2,
 		H3,
 		P,
-		ProcessArtwork,
 		ProductStudy,
 		Section,
 		Span
 	} from '#lib/components';
 	import { Check, Layers, RotateCcw } from '#lib/icons';
 	import { ContentLayout } from '#lib/layouts';
-	import { floatIllustration } from '#lib/attachments';
+	import { separateInks } from '#lib/separateInks.js';
 	import type { Snippet } from 'svelte';
 	import { twMerge } from 'tailwind-merge';
 
@@ -48,20 +49,45 @@
 		$props();
 
 	// $state
+	let canvas = $state<HTMLCanvasElement | null>(null);
 	let isBack = $state(false);
 	let isBlack = $state(true);
 	let isCyan = $state(true);
 	let isMagenta = $state(true);
-	let isSeparated = $state(true);
+	let isSeparated = $state(false);
 	let isYellow = $state(true);
+	let layers = $state.raw<OffscreenCanvas[]>([]);
+	let photo = $state<HTMLImageElement | null>(null);
 
 	// $derived
-	const channels = $derived(
-		[isCyan, isMagenta, isYellow, isBlack].map((isEnabled) => (isEnabled ? '1' : '0')).join('')
-	);
-	const enabledCount = $derived(
-		[isCyan, isMagenta, isYellow, isBlack].filter((isEnabled) => isEnabled).length
-	);
+	const channels = $derived([isCyan, isMagenta, isYellow, isBlack]);
+	const enabledCount = $derived(channels.filter((isEnabled) => isEnabled).length);
+
+	// $effects
+	$effect(() => {
+		if (!canvas || !photo || typeof OffscreenCanvas === 'undefined' || layers.length) return;
+		const image = photo;
+		const load = () => {
+			if (image.naturalWidth) layers = separateInks(image, 640, 640);
+		};
+		if (image.complete) load();
+		else image.addEventListener('load', load);
+		return () => image.removeEventListener('load', load);
+	});
+	$effect(() => {
+		const context = canvas?.getContext('2d');
+		if (!context || !layers.length) return;
+		context.globalCompositeOperation = 'source-over';
+		context.fillStyle = 'white';
+		context.fillRect(0, 0, 640, 640);
+		context.globalCompositeOperation = 'multiply';
+		layers.forEach((layer, index) => {
+			if (!channels[index]) return;
+			if (isSeparated)
+				context.drawImage(layer, (index % 2) * 320, Math.floor(index / 2) * 320, 320, 320);
+			else context.drawImage(layer, 0, 0);
+		});
+	});
 </script>
 
 {#snippet constrained(children: Snippet, index: number)}
@@ -94,14 +120,14 @@
 				</P>
 				<P class="mt-6 text-sm text-gray-500 dark:text-gray-400">
 					Four-color process brings that illustration to print using cyan, magenta, yellow, and
-					black. Explore each ink, then align the layers to reveal the finished design.
+					black. Separate the photo into four plates, then switch individual inks on and off.
 				</P>
 				<Div class="mt-8 grid grid-cols-2 gap-4" role="group" aria-label="Process ink channels">
 					{#each inks as ink, index (ink.code)}
 						<Button
-							variants={['neutral', ...(channels[index] === '1' ? ['selected'] : [])]}
+							variants={['neutral', ...(channels[index] ? ['selected'] : [])]}
 							class="justify-start gap-3"
-							aria-pressed={channels[index] === '1'}
+							aria-pressed={channels[index]}
 							onclick={() => toggleInk(index)}
 							data-process-ink={ink.code}
 						>
@@ -114,7 +140,7 @@
 							/>
 							<Span class="flex-1 text-left">{ink.name}</Span>
 							<Check
-								class={twMerge('size-4', channels[index] === '1' ? 'opacity-100' : 'opacity-0')}
+								class={twMerge('size-4', channels[index] ? 'opacity-100' : 'opacity-0')}
 								aria-hidden="true"
 							/>
 						</Button>
@@ -135,32 +161,32 @@
 					</Button>
 				</Div>
 			</Div>
-			<ProductStudy
-				isFullColor
-				src="/images/studies/print.webp"
-				alt="Botanical illustration printed on a fragrance tag"
-				selection={JSON.stringify([channels, isSeparated])}
-				class="lg:col-span-3"
-			>
-				<Div variants={['illustration']} data-illustration-surface class="p-6 sm:p-8">
-					<Div {@attach floatIllustration}>
-						<ProcessArtwork
-							class="min-h-112 sm:min-h-128"
-							isBackdropVisible={false}
-							{channels}
-							{isSeparated}
-						/>
-					</Div>
-					<Div
-						class="flex items-center justify-between gap-4 px-2 pb-2 text-xs text-gray-500 dark:text-gray-400"
-					>
-						<Span aria-live="polite" data-process-count>{enabledCount} of 4 inks active</Span>
-						<Span>
+			<Div class="lg:col-span-3" data-print-study>
+				<Div class="group/photo relative isolate aspect-square overflow-hidden rounded-sm bg-white">
+					<EditorialPhoto
+						src="/images/studies/print.webp"
+						alt="Botanical print on a fragrance tag"
+						isInteractive
+						bind:element={photo}
+						class="size-full"
+						loading="lazy"
+					/>
+					{#if isSeparated || enabledCount !== 4}<Canvas
+							bind:element={canvas}
+							width={640}
+							height={640}
+							aria-hidden="true"
+							class="absolute inset-0 size-full"
+						/>{/if}
+				</Div>
+				<Div class="mt-4 text-sm" aria-live="polite">
+					<Div class="flex justify-between gap-4">
+						<Span data-process-count>{enabledCount} of 4 inks active</Span><Span>
 							{isSeparated ? 'Layers separated' : 'Layers aligned'}
 						</Span>
 					</Div>
 				</Div>
-			</ProductStudy>
+			</Div>
 		</Div>
 	</Section>
 {/snippet}
@@ -207,29 +233,14 @@
 				</Div>
 			</Div>
 			<ProductStudy
-				isFullColor
 				src="/images/studies/artwork.webp"
 				alt="Color references on a print proof"
 				class="lg:col-span-3"
 			>
-				<Div variants={['illustration']} data-illustration-surface class="p-6 sm:p-8">
-					<Div class="flex items-center justify-between gap-4">
-						<Span class="text-sm font-medium" aria-live="polite" data-process-side>
-							{isBack ? 'Back / The fragrance story' : 'Face / The botanical collection'}
-						</Span>
-						<Span class="font-mono text-xs text-gray-500 dark:text-gray-400">4 + 4 = 8</Span>
-					</Div>
-					<FlipPreview
-						bind:isBack
-						viewportClass="h-112 flex-none sm:h-128"
-						buttonAttributes={{ 'data-process-flip': '' }}
-						class="mt-4"
-					>
-						{#snippet artwork(isReverseVisible: boolean)}
-							<ProcessArtwork isBackdropVisible={false} isBack={isReverseVisible} isDuplex />
-						{/snippet}
-					</FlipPreview>
-				</Div>
+				<FlipPreview bind:isBack buttonAttributes={{ 'data-process-flip': '' }}>
+					{#snippet details(isReverseVisible: boolean)}{#if isReverseVisible}Fragrance story
+							&middot; Four process inks{:else}Botanical collection &middot; Four process inks{/if}{/snippet}
+				</FlipPreview>
 			</ProductStudy>
 		</Div>
 	</Section>

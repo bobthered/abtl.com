@@ -116,12 +116,8 @@
 			class="mt-10 grid gap-4 overflow-hidden rounded-sm bg-gray-100 lg:grid-cols-3 dark:bg-gray-900"
 		>
 			<Div class="relative min-w-0 lg:col-span-2">
-				<ProductStudy
-					src={warehouse}
-					alt="Inventory tag in a warehouse"
-					selection={JSON.stringify([stock, quantity])}
-				>
-					<WarehouseScene class="min-h-80 sm:min-h-112" release={releases} {stock} />
+				<ProductStudy src={warehouse} alt="Inventory tag in a warehouse">
+					<WarehouseScene class="h-48" release={releases} {stock} />
 				</ProductStudy>
 			</Div>
 			<Div class="flex flex-col justify-center gap-6 p-6 sm:p-8">

@@ -17,9 +17,7 @@
 	} from '#lib/components';
 	import { collars, labels, tags } from './products';
 	import { ContentLayout } from '#lib/layouts';
-	import { floatIllustration } from '#lib/attachments';
 	import { onMount } from 'svelte';
-	import ProductArtwork from './ProductArtwork.svelte';
 
 	// consts
 	const controlId = $props.id();
@@ -100,29 +98,22 @@
 					<ProductStudy
 						src="/images/studies/fire.webp"
 						alt="Inspection tag wired to a fire extinguisher"
-						selection={JSON.stringify([selectedTagId])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div
-							variants={['illustration']}
-							class="h-112 p-6 sm:h-128"
-							data-fire-tag-preview={selectedTagId}
-							data-fire-tag-side={isBackVisible ? 'reverse' : 'front'}
+						<FlipPreview
+							bind:isBack={isBackVisible}
+							buttonAttributes={{ 'data-fire-tag-flip': '' }}
 						>
-							<FlipPreview
-								bind:isBack={isBackVisible}
-								buttonAttributes={{ 'data-fire-tag-flip': '' }}
-							>
-								{#snippet artwork(isReverseVisible: boolean)}
-									<ProductArtwork
-										format="tag"
-										product={selectedTag}
-										isBack={isReverseVisible}
-										isBackdropVisible={false}
-									/>
-								{/snippet}
-							</FlipPreview>
-						</Div>
+							{#snippet details(isReverseVisible: boolean)}
+								{#if selectedTag.id === 'empty-in-use'}
+									{isReverseVisible ? 'In use' : 'Empty'} &middot; {selectedTag.fields.join(' / ')}
+								{:else if isReverseVisible}
+									Service history &middot; Date / Work completed / Initials
+								{:else}
+									{selectedTag.name} &middot; {selectedTag.fields.join(' / ')}
+								{/if}
+							{/snippet}
+						</FlipPreview>
 					</ProductStudy>
 					<Div class="py-2 lg:pl-10">
 						<P
@@ -137,7 +128,7 @@
 							{selectedTag.description}
 						</P>
 						<P class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-							Illustrative layouts. Make the fields, wording, and artwork your own.
+							Choose the fields and wording your technicians use.
 						</P>
 					</Div>
 				</Div>
@@ -178,23 +169,13 @@
 					<ProductStudy
 						src="/images/studies/service.webp"
 						alt="Service record label on a red cabinet"
-						selection={JSON.stringify([selectedLabelId])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div
-							variants={['illustration']}
-							class="h-88 p-4 sm:h-112 sm:p-6"
-							data-fire-label-preview={selectedLabelId}
-						>
-							<Div {@attach floatIllustration} class="size-full">
-								<ProductArtwork format="label" product={selectedLabel} />
-							</Div>
-						</Div>
+						<P data-fire-label-preview={selectedLabelId}>{selectedLabel.fields.join(' / ')}</P>
 					</ProductStudy>
 				</Div>
 				<P class="mt-8 max-w-3xl text-sm text-gray-500 dark:text-gray-400">
-					Previews illustrate layout possibilities. Make the wording, information, and artwork your
-					own.
+					Adapt the sample fields to your service records.
 				</P>
 			</Container>
 		</Section>
@@ -205,18 +186,11 @@
 					<ProductStudy
 						src="/images/studies/collar.webp"
 						alt="Die-cut verification collars on a workbench"
-						selection={JSON.stringify([selectedCollarId])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div
-							variants={['illustration']}
-							class="h-112 p-6 sm:h-128"
-							data-fire-collar-preview={selectedCollarId}
-						>
-							<Div {@attach floatIllustration} class="size-full">
-								<ProductArtwork format="collar" collar={selectedCollar} />
-							</Div>
-						</Div>
+						<P data-fire-collar-preview={selectedCollarId}>
+							{selectedCollar.name} &middot; {selectedCollar.color} type on white stock
+						</P>
 					</ProductStudy>
 					<Div class="py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
@@ -225,9 +199,9 @@
 							around it.
 						</P>
 						<P class="mt-6 leading-relaxed text-gray-600 dark:text-gray-300">
-							Four sizes, each with its own type color. Every collar is white; your company name,
-							license number, phone number, and other personalized information are digitally printed
-							in black using variable data.
+							Each size has its own type color. Every collar is white; your company name, license
+							number, phone number, and other personalized information are digitally printed in
+							black using variable data.
 						</P>
 						<Div class="mt-8 grid grid-cols-2 gap-4" role="radiogroup" aria-label="Collar size">
 							{#each collars as collar (collar.id)}
@@ -246,7 +220,7 @@
 							{selectedCollar.name} / {selectedCollar.color} type / Black personalization
 						</P>
 						<P class="mt-4 text-sm text-gray-500 dark:text-gray-400">
-							Illustrative layout. Personalize with your company details.
+							Personalize the collar with your company details.
 						</P>
 					</Div>
 				</Div>

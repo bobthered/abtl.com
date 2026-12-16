@@ -5,23 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 3df9520be2018019b2e96cdc18092bda73786f24 -->
+<!-- pending-base: 0d4c79797ca8a1d312ebb534fa3c59c7e1c9f569 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: reveal full-color photos on hover and keyboard focus
+refactor: replace product illustrations with grayscale photography
 
-Pair grayscale editorial photography and video with rectangular overlays drawn from all 21 stock colors. Use bold headings, monochrome logos, neutral surfaces and teal controls in light and dark modes.
+Apply stock-color overlays to market and capability photos, stock samples, Work page tools and shop thumbnails. Reveal original colors on interactive photos and keep the print loupe available.
 
-Fade the bands away as interactive photos return to full color across the homepage, newsroom, galleries and print studies. Remove the extra Work card graphics, keep all nine market captions visible and respect reduced motion.
+Remove SVG mockups and show selected options, front and back details and variable records alongside the photos. Keep the attachment patch photo and its accent fixed when a swatch changes.
 
-Show enlarged images, stock samples, proofs, attachments, design tools and order previews in their original colors.
-
-Update appearance settings, review notes and the changelog. Add browser coverage for overlays, color transitions and product previews, and stabilize animation checks for the mega menu and stock sample gallery.
+Share photographic CMYK separation between print tools, replace the shipping map and globe fallback with photos, and update documentation, the changelog and regression tests.
 ```
 
 ## 2026-12-16
+
+- **feat: reveal full-color photos on hover and keyboard focus** (`0d4c797`)
+  Pair grayscale photos and video with rectangular accents from the 21 stock colors. Restore full color on hover and keyboard focus, simplify the Work cards and keep market captions visible. Update appearance settings and browser coverage for photo transitions, navigation and the sample gallery.
 
 - **feat: align header search with mega menus and animate market details** (`3df9520`)
   Enlarge the desktop header and logo, align hero and anchor offsets and open search below the header. Stagger submenu links and introduce sliding market captions with reduced-motion and keyboard support.

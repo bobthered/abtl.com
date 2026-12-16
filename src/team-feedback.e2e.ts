@@ -152,13 +152,10 @@ for (const path of [
 				);
 				return {
 					tokens: Object.fromEntries(tokens.map((name) => [name, css.getPropertyValue(name)])),
-					materials: Array.from(
-						document.querySelectorAll('main [class*="attachment-"]'),
-						(node) => {
-							const style = getComputedStyle(node);
-							return [style.fill, style.stroke];
-						}
-					),
+					overlays: Array.from(document.querySelectorAll('main [data-stock-overlay]'), (node) => [
+						node.getAttribute('data-stock-overlay'),
+						getComputedStyle(node).backgroundColor
+					]),
 					logo: Array.from(
 						document.querySelectorAll('footer svg[aria-label="Allen-Bailey Tag & Label"] path'),
 						(node) => getComputedStyle(node).fill
@@ -166,10 +163,6 @@ for (const path of [
 					swatches: Array.from(
 						document.querySelectorAll('main .bg-current'),
 						(node) => getComputedStyle(node).backgroundColor
-					),
-					patches: Array.from(
-						document.querySelectorAll('main [data-attachment-patch]'),
-						(node) => getComputedStyle(node).fill
 					)
 				};
 			});
@@ -179,16 +172,20 @@ for (const path of [
 		if (path === '/resources/stock-colors')
 			expect(before.swatches.length).toBeGreaterThanOrEqual(21);
 		if (path === '/capabilities/attachments') {
-			expect(before.patches.length).toBeGreaterThan(0);
-			expect(before.materials.length).toBeGreaterThan(5);
+			expect(before.overlays.length).toBeGreaterThanOrEqual(5);
+			expect(before.swatches.length).toBeGreaterThanOrEqual(21);
 		}
 		const checkPhotos = async () => {
 			await expect(page.locator('[data-content-title] img')).toHaveCSS('filter', 'grayscale(1)');
-			const samples = page.locator('[data-content-body] img, main canvas');
+			const samples = page.locator('[data-content-body] img');
 			await expect(samples.first()).toBeAttached();
 			expect(
 				await samples.evaluateAll((nodes) =>
-					nodes.every((node) => getComputedStyle(node).filter === 'none')
+					nodes.every(
+						(node) =>
+							getComputedStyle(node).filter.includes('grayscale') &&
+							node.parentElement?.querySelector('[data-stock-overlay]')
+					)
 				)
 			).toBe(true);
 		};
@@ -202,21 +199,15 @@ for (const path of [
 }
 
 for (const appearance of ['light', 'dark'] as const) {
-	test(`B separates illustration panels and keeps the contact footer accessible in ${appearance}`, async ({
+	test(`B retains photo overlays and keeps the contact footer accessible in ${appearance}`, async ({
 		page
 	}) => {
 		await page.emulateMedia({ colorScheme: appearance, reducedMotion: 'reduce' });
 		await page.goto('/markets/tree-tags?siteTheme=monochrome');
 		await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'monochrome');
-		const example = page.locator('[data-tree-shape-preview="standard"]');
-		expect(
-			await example.evaluate(
-				(node) =>
-					getComputedStyle(node).backgroundColor !==
-					getComputedStyle(node.closest('section')!).backgroundColor
-			)
-		).toBe(true);
-		await expect(example).not.toHaveCSS('box-shadow', 'none');
+		const example = page.locator('#tree-standard [data-product-study]');
+		await expect(example.locator('img')).toHaveCSS('filter', /grayscale/);
+		await expect(example.locator('[data-stock-overlay]')).toBeVisible();
 		const footer = page.getByRole('contentinfo');
 		await expect(footer.getByRole('link', { name: 'sales@abtl.com' })).toHaveAttribute(
 			'href',

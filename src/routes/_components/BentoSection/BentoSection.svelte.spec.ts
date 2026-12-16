@@ -180,7 +180,7 @@ it('builds one sample request from selected colors and presents divided content 
 	await expect.element(dialog).not.toBeInTheDocument();
 });
 
-it('previews stock colors and both artwork faces with a padded final sample section', async () => {
+it('previews stock colors in photographs with a padded final sample section', async () => {
 	initializeTheme();
 	render(BentoSection);
 	await page.getByRole('link', { name: 'Explore Stock tag colors' }).click();
@@ -188,13 +188,9 @@ it('previews stock colors and both artwork faces with a padded final sample sect
 	await page.getByRole('radio', { name: 'Preview Blue (Dark)', exact: true }).click();
 	const preview = dialog.element().querySelector<HTMLElement>('[data-stock-preview-color]')!;
 	expect(preview.dataset.stockPreviewColor).toBe('blue-dark');
-	expect(preview.dataset.stockPreviewSide).toBe('front');
-	await page.getByRole('button', { name: 'Customize', exact: true }).click();
-	await page.getByRole('button', { name: 'Flip tag', exact: true }).click();
-	await expect.poll(() => preview.dataset.stockPreviewSide).toBe('back');
-	await userEvent.hover(page.getByRole('button', { name: 'Show tag front', exact: true }));
-	await page.getByRole('button', { name: 'Show tag front', exact: true }).click();
-	await expect.poll(() => preview.dataset.stockPreviewSide).toBe('front');
+	const study = preview.closest('[data-product-study]')!;
+	expect(study.querySelector('img')?.getAttribute('src')).toContain('blue-dark');
+	expect(study.querySelector('[data-stock-overlay="blue-dark"]')).toBeTruthy();
 	const samples = dialog.element().querySelector<HTMLElement>('[data-color-section="samples"]')!;
 	expect(parseFloat(getComputedStyle(samples).paddingBottom)).toBeGreaterThanOrEqual(48);
 	const trigger = page.getByRole('button', { name: 'Request Samples', exact: true });

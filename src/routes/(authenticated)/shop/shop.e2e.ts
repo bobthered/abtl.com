@@ -19,6 +19,11 @@ test('demo sign-in, protected access, and sign-out work without JavaScript', asy
 		await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 		await expect(page).toHaveURL(/\/shop$/);
 		await expect(page.getByRole('heading', { name: 'Order history' })).toBeVisible();
+		const products = page.locator('#previous-orders img');
+		await expect(products.first()).toHaveCSS('filter', /grayscale/);
+		await expect(page.locator('#previous-orders [data-stock-overlay]')).toHaveCount(
+			await products.count()
+		);
 		const cookie = (await context.cookies()).find((entry) => entry.name === 'abtl-demo-session');
 		expect(cookie?.httpOnly).toBe(true);
 		expect(cookie?.sameSite).toBe('Lax');

@@ -11,9 +11,11 @@
 		RadioChoice,
 		Range,
 		Section,
-		Span
+		Span,
+		StockColorOverlay
 	} from '#lib/components';
 	import { ArrowRight, Crosshair } from '#lib/icons';
+	import { separateInks } from '#lib/separateInks.js';
 	import { twMerge } from 'tailwind-merge';
 
 	// consts
@@ -25,32 +27,6 @@
 	const group = $props.id();
 	const height = 666;
 	const width = height / 2;
-
-	// helpers
-	const separate = (source: HTMLImageElement) => {
-		// Illustrative process separations. The brightest channel sets the common black plate.
-		const surface = new OffscreenCanvas(width, height);
-		const context = surface.getContext('2d');
-		if (!context) return [];
-		context.drawImage(source, 0, 0, width, height);
-		const { data } = context.getImageData(0, 0, width, height);
-		const planes = Array.from({ length: 4 }, () => new ImageData(width, height));
-		for (let i = 0; i < data.length; i += 4) {
-			const peak = Math.max(data[i], data[i + 1], data[i + 2]);
-			for (let channel = 0; channel < 4; channel++) {
-				const ink = planes[channel].data;
-				if (!data[i + 3]) continue;
-				ink[i] = ink[i + 1] = ink[i + 2] = channel === 3 ? peak : 255;
-				if (channel < 3 && peak) ink[i + channel] = (data[i + channel] * 255) / peak;
-				ink[i + 3] = data[i + 3];
-			}
-		}
-		return planes.map((plane) => {
-			const layer = new OffscreenCanvas(width, height);
-			layer.getContext('2d')?.putImageData(plane, 0, 0);
-			return layer;
-		});
-	};
 
 	// $state
 	let alignment = $state(0);
@@ -67,7 +43,7 @@
 		if (!img || typeof OffscreenCanvas === 'undefined') return;
 		const load = () => {
 			if (img.naturalWidth) {
-				const result = separate(img);
+				const result = separateInks(img, width, height);
 				layers = result;
 				isEnabled = result.length > 0;
 			}
@@ -150,41 +126,51 @@
 			data-scroll-reveal
 			class="rounded-sm bg-gray-100 p-4 text-gray-950 md:p-6 lg:p-8 dark:bg-gray-800 dark:text-white"
 		>
-			<Div class="relative aspect-[1.5] overflow-hidden rounded-sm bg-gray-50">
+			<Div class="group/photo relative isolate aspect-[1.5] overflow-hidden rounded-sm bg-gray-50">
 				<Div
-					aria-hidden="true"
-					class="absolute inset-3 flex flex-col justify-between text-gray-400"
+					class={twMerge(
+						'absolute inset-0',
+						!isManual &&
+							'grayscale group-hover/photo:grayscale-0 motion-safe:transition-[filter] motion-safe:duration-500'
+					)}
 				>
-					{#each ['top', 'bottom'] as edge (edge)}
-						<Div class="flex justify-between">
-							<Crosshair class="size-4" /><Crosshair class="size-4" />
-						</Div>
-					{/each}
-				</Div>
-				{#key design}
-					<Img
-						variants={['fullColor']}
-						bind:element={artwork}
-						loading="lazy"
-						class={twMerge(
-							'absolute inset-0 m-auto h-[83.25%] w-auto',
-							layers.length > 0 && 'opacity-0'
-						)}
-						src={'/images/products/' + design + '.webp'}
-						alt="Printed hang tag with four ink layers"
-					/>
-				{/key}
-				{#if isEnabled}
-					<Canvas
-						bind:element={canvas}
+					<Div
 						aria-hidden="true"
-						width={1200}
-						height={800}
-						class="absolute inset-0 size-full"
-					/>
-				{/if}
-			</Div>
-			{#if isEnabled}
+						class="absolute inset-3 flex flex-col justify-between text-gray-400"
+					>
+						{#each ['top', 'bottom'] as edge (edge)}
+							<Div class="flex justify-between">
+								<Crosshair class="size-4" /><Crosshair class="size-4" />
+							</Div>
+						{/each}
+					</Div>
+					{#key design}
+						<Img
+							variants={['fullColor']}
+							bind:element={artwork}
+							loading="lazy"
+							class={twMerge(
+								'absolute inset-0 m-auto h-[83.25%] w-auto',
+								layers.length > 0 && 'opacity-0'
+							)}
+							src={'/images/products/' + design + '.webp'}
+							alt="Printed hang tag with four ink layers"
+						/>
+					{/key}
+					{#if isEnabled}
+						<Canvas
+							bind:element={canvas}
+							aria-hidden="true"
+							width={1200}
+							height={800}
+							class="absolute inset-0 size-full"
+						/>
+					{/if}
+				</Div>{#if !isManual}<StockColorOverlay
+						color="orange"
+						class="right-0 w-1/5 group-hover/photo:opacity-0 motion-safe:transition-opacity motion-safe:duration-500"
+					/>{/if}
+			</Div>{#if isEnabled}
 				<Div class="mt-4 flex items-center justify-between text-xs font-medium">
 					<Span>Separate inks</Span><Span>Align print</Span>
 				</Div>
@@ -209,6 +195,10 @@
 							name={group}
 							{value}
 							bind:group={design}
+							onchange={() => {
+								isManual = true;
+								alignment = 100;
+							}}
 							isIndicatorVisible={false}
 							class="bg-white px-2"
 							contentClass="justify-center"

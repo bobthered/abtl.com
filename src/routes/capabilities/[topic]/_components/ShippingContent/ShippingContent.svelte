@@ -6,23 +6,19 @@
 		Br,
 		Container,
 		Div,
-		G,
+		EditorialPhoto,
 		H2,
 		H3,
 		P,
 		RadioChoice,
-		Rect,
 		Section,
 		ShippingGlobe,
-		Span,
-		Svg,
-		Text
+		Span
 	} from '#lib/components';
 	import { ContentLayout } from '#lib/layouts';
 	import {
 		internationalLocations,
-		shippedStateCount,
-		stateRows
+		shippedStateCount
 	} from '../../../../../lib/components/ShippingGlobe/shippingLocations';
 	import { MapPin } from '#lib/icons';
 	import packing from '#lib/assets/tags/photos/backgrounds/packing.webp';
@@ -81,48 +77,12 @@
 					<Span class="sr-only">Shipping to all 50 states.</Span>
 				</Div>
 			</Div>
-			<Div class={twMerge(shippingArtworkClass, 'group p-6 sm:p-8')}>
-				<Svg
-					data-scroll-stagger
-					viewBox="0 0 600 410"
-					class="w-full"
-					role="img"
-					aria-label="Tile map of all 50 U.S. states, including Alaska and Hawaii"
-				>
-					{#each stateRows as row, y (y)}
-						{#each row as state, x (x)}
-							{#if state}
-								<G
-									class="motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1"
-									data-shipping-state={state}
-								>
-									<Rect
-										x={x * 48 + 4}
-										y={y * 48 + 4}
-										width="42"
-										height="42"
-										rx="4"
-										class={y < 4
-											? 'fill-primary-300 stroke-primary-400 stroke-1 dark:fill-primary-900 dark:stroke-primary-700'
-											: 'fill-secondary-300 stroke-secondary-400 stroke-1 dark:fill-secondary-950 dark:stroke-secondary-700'}
-									/>
-									<Text
-										x={x * 48 + 25}
-										y={y * 48 + 30}
-										text-anchor="middle"
-										class="fill-gray-950 text-xs font-semibold dark:fill-gray-50"
-									>
-										{state}
-									</Text>
-								</G>
-							{/if}
-						{/each}
-					{/each}
-				</Svg>
-				<P class="mt-5 text-sm text-gray-600 dark:text-gray-300">
-					Coast to coast, and beyond the lower 48.
-				</P>
-			</Div>
+			<EditorialPhoto
+				src="/images/studies/storage.webp"
+				alt="Finished stock in the warehouse"
+				loading="lazy"
+				class="aspect-5/4"
+			/>
 		</Div>
 	</Section>
 {/snippet}

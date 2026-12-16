@@ -1,40 +1,32 @@
 <script lang="ts">
 	// Imports
-	import {
-		Container,
-		Div,
-		Ellipse,
-		G,
-		H2,
-		P,
-		Path,
-		Rect,
-		Section,
-		Span,
-		Svg
-	} from '#lib/components';
+	import { Container, Div, EditorialPhoto, H2, P, Section, Span } from '#lib/components';
 
 	// consts
 	const metrics = [
 		{
+			image: '/images/about/archive-press-operator-wide.webp',
 			value: 100,
 			suffix: '+',
 			label: 'Years in print',
 			copy: 'Our first nursery stakes were made in 1911.'
 		},
 		{
+			image: '/images/studies/storage.webp',
 			value: 50,
 			suffix: '',
 			label: 'U.S. states served',
 			copy: 'We also ship to international destinations.'
 		},
 		{
+			image: '/images/products/colors.webp',
 			value: 21,
 			suffix: '',
 			label: 'Stock colors',
 			copy: 'From natural manila to fluorescent pink.'
 		},
 		{
+			image: '/images/landing/spools.webp',
 			value: 5,
 			suffix: '',
 			label: 'Attachment options',
@@ -48,50 +40,15 @@
 		<P variants={['eyebrow']}>Allen-Bailey in numbers</P>
 		<H2 variants={['section']} class="max-w-2xl">One print shop. National reach.</H2>
 		<Div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-			{#each metrics as metric, i (metric.label)}
+			{#each metrics as metric (metric.label)}
 				<Div class="group pr-3 pb-6 lg:pr-10" data-scroll-reveal>
-					<Svg
-						class="mb-5 h-24 w-32 overflow-visible text-primary-600 dark:text-primary-300"
-						viewBox="0 0 120 100"
-						fill="none"
-						stroke="currentColor"
-						stroke-width=".85"
-						aria-hidden="true"
-					>
-						<G
-							class="origin-center motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:rotate-12"
-						>
-							{#each Array(19).keys() as j (j)}
-								{#if i === 0}
-									<Rect
-										width="64"
-										height="30"
-										x={9 + j * 0.95}
-										y={12 + j * 2.25}
-										transform="rotate(-21 55 50)"
-										rx="2"
-										opacity={0.34 + j * 0.035}
-									/>
-								{:else if i === 1}
-									<Ellipse cx="48" cy="50" rx={j * 2.3} ry="43" transform="rotate(27 48 50)" />
-								{:else if i === 2}
-									<Path
-										d="M27 78V13L36 5H56L65 13V78Z"
-										transform={'rotate(' + (j * 4 - 35) + ' 45 79)'}
-										opacity={0.4 + j * 0.03}
-									/>
-								{:else}
-									<Ellipse
-										cx={28 + j * 3}
-										cy="50"
-										rx="21"
-										ry="42"
-										transform={'rotate(' + (j * 3 - 44) + ' ' + (28 + j * 3) + ' 50)'}
-									/>
-								{/if}
-							{/each}
-						</G>
-					</Svg>
+					<EditorialPhoto
+						src={metric.image}
+						alt=""
+						loading="lazy"
+						class="mb-6 aspect-5/3"
+						overlayClass="w-1/4"
+					/>
 					<Div
 						class="text-5xl font-medium tracking-[-.065em] text-gray-950 sm:text-6xl dark:text-gray-50"
 					>

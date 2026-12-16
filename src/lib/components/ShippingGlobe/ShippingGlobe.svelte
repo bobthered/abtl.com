@@ -1,13 +1,9 @@
 <script lang="ts">
 	// Imports
-	import { Canvas, Defs, Div, LinearGradient, Path, Span, Stop, Svg } from '#lib/components';
+	import { Canvas, Div, EditorialPhoto, Span } from '#lib/components';
 	import type { createShippingGlobe } from './renderer';
-	import { globeFallbackPath, shipmentFallbackPath } from './geometry';
 	import { onMount } from 'svelte';
 	import { twMerge } from 'tailwind-merge';
-
-	// consts
-	const gradientId = $props.id();
 
 	// $props()
 	let { activeLocationId, class: className = '' }: { activeLocationId?: string; class?: string } =
@@ -43,7 +39,7 @@
 						isReady = true;
 					}
 				} catch {
-					// Keep the local SVG visible on browsers without WebGL.
+					// Keep the photo visible on browsers without WebGL.
 				}
 			},
 			{ rootMargin: '120px' }
@@ -64,7 +60,9 @@
 <Div
 	class={twMerge('relative aspect-square w-full overflow-hidden', className)}
 	role="img"
-	aria-label="Shipping destinations around the world"
+	aria-label={isReady
+		? 'Shipping destinations around the world'
+		: 'Warehouse inventory ready for shipping'}
 	data-shipping-globe
 	data-globe-ready={isReady}
 >
@@ -79,35 +77,14 @@
 		aria-hidden="true"
 	/>
 
-	<Svg
-		viewBox="75 0 150 150"
-		class={twMerge('absolute inset-0 h-full w-full', isReady ? 'invisible' : '')}
-		aria-hidden="true"
-		focusable="false"
-	>
-		<Defs>
-			<LinearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-				<Stop
-					offset="0"
-					stop-color="currentColor"
-					class="text-abtl-blue-600 dark:text-abtl-blue-400"
-				/>
-				<Stop
-					offset="1"
-					stop-color="currentColor"
-					class="text-abtl-blue-500 dark:text-abtl-blue-400"
-				/>
-			</LinearGradient>
-		</Defs>
-		<Path d={globeFallbackPath} fill={`url(#${gradientId})`} />
-		<Path
-			d={shipmentFallbackPath}
-			fill="none"
-			stroke={`url(#${gradientId})`}
-			stroke-width="1"
-			opacity="0.45"
+	{#if !isReady}
+		<EditorialPhoto
+			src="/images/studies/storage.webp"
+			alt=""
+			class="absolute inset-0"
+			loading="lazy"
 		/>
-	</Svg>
+	{/if}
 	<Canvas
 		bind:element={canvas}
 		class={twMerge('absolute inset-0 block h-full w-full', isReady ? '' : 'invisible')}

@@ -17,8 +17,8 @@
 >
 	{#snippet renderItem(example, isDuplicate)}
 		<LightboxImage
-			isFullColor
 			surface="neutral"
+			overlayColor={example.id}
 			class="w-80 shrink-0 p-6 sm:w-96"
 			data-stock-photo-color={example.id}
 			aria-label={`Enlarge ${example.color} tag example`}

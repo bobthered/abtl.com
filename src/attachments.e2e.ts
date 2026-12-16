@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import sharp from 'sharp';
 import { stockColors } from './lib/data/stockColors';
 
 const variants = {
@@ -25,14 +24,18 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		await expect(introduction.locator('nav a')).toHaveCount(5);
 		const colors = page.getByRole('radiogroup', { name: 'Patch stock color' });
 		await expect(colors.getByRole('radio')).toHaveCount(stockColors.length);
+		const patch = page.locator('#patch [data-product-study]');
+		await expect(patch.locator('img')).toHaveAttribute('src', '/images/studies/patch.webp');
+		await patch.scrollIntoViewIfNeeded();
+		await patch.locator('img').evaluate((img: HTMLImageElement) => img.decode());
+		const initial = await patch.screenshot();
 		for (const color of stockColors) {
 			await colors.getByRole('radio', { name: color.name, exact: true }).check();
-			await expect(
-				page.locator('[data-attachment-artwork="patch"] [data-attachment-patch]')
-			).toHaveClass(new RegExp(color.className));
 			await expect(page.getByText(`Patch color: ${color.name}`, { exact: true })).toBeVisible();
 		}
-		await expect(page.locator('[data-attachment-artwork] [data-attachment-patch]')).toHaveCount(5);
+		await expect(patch.locator('[data-patch-overlay],svg:not(.lucide)')).toHaveCount(0);
+		expect((await patch.screenshot()).equals(initial)).toBe(true);
+		await expect(page.locator('[data-attachment-section] [data-stock-overlay]')).toHaveCount(5);
 		for (const [id, name] of [
 			['patch', 'Patch'],
 			['eyelets', 'Eyelets'],
@@ -52,36 +55,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				await button.focus();
 				await page.keyboard.press('Space');
 				await expect(button).toBeChecked();
-				await expect(section.locator('[data-attachment-artwork]')).toHaveAttribute(
-					'data-attachment-variant',
-					label
-				);
+				await expect(section).toContainText('Selected option: ' + label);
 			}
 		}
-		// Compare the eyelet center with the actual backdrop after hiding the tag.
-		// A background-colored disk would differ from this backdrop in either theme.
-		const tag = page.locator('[data-attachment-artwork="eyelets"] [data-attachment-tag]');
-		const svg = page.locator('[data-attachment-artwork="eyelets"] svg');
-		await svg.scrollIntoViewIfNeeded();
-		await tag.evaluate((node) => node.classList.remove('drop-shadow-lg'));
-		const box = (await svg.boundingBox())!;
-		const scale = Math.min(box.width / 400, box.height / 440);
-		const left = Math.round((box.width - 400 * scale) / 2 + 199.3568 * scale);
-		const top = Math.round((box.height - 440 * scale) / 2 + 130.778112 * scale);
-		const hole = await sharp(await svg.screenshot())
-			.extract({ left, top, width: 1, height: 1 })
-			.raw()
-			.toBuffer();
-		await tag.evaluate((node) => node.setAttribute('visibility', 'hidden'));
-		const backdrop = await sharp(await svg.screenshot())
-			.extract({ left, top, width: 1, height: 1 })
-			.raw()
-			.toBuffer();
-		expect([...hole]).toEqual([...backdrop]);
-		await tag.evaluate((node) => {
-			node.removeAttribute('visibility');
-			node.classList.add('drop-shadow-lg');
-		});
 		for (const width of [1440, 390]) {
 			await page.setViewportSize({ width, height: 1000 });
 			const attachmentsHeading = await page
@@ -130,28 +106,13 @@ test('attachment sections and specifications are discoverable without JavaScript
 	await context.close();
 });
 
-test('string finishing styles update the tag while material samples stay simple', async ({
-	page
-}) => {
-	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await page.goto('/capabilities/attachments');
-	const section = page.locator('[data-attachment-section="string"]');
+test('string finishes update the instructions and keep the reference photo', async ({ page }) => {
+	await page.goto('/capabilities/attachments#string');
+	const section = page.locator('#string');
 	await expect(section).toHaveAttribute('data-attachment-ready', 'true');
-	await expect(section.locator('[data-attachment-fastening="looped"]')).toHaveCount(1);
-	await expect(
-		section.locator('[data-attachment-choice] [data-attachment-material="string"]')
-	).toHaveCount(3);
-	await section.getByRole('radio', { name: 'Knotted', exact: true }).click();
-	await expect(section.locator('[data-attachment-fastening="knotted"]')).toHaveCount(1);
-	await expect(section.locator('[data-attachment-fastening="looped"]')).toHaveCount(0);
-	await expect(section.getByRole('radio', { name: 'Knotted', exact: true })).toBeChecked();
-	await section.getByRole('radio', { name: 'Looped', exact: true }).focus();
-	await page.keyboard.press('Space');
-	await expect(section.locator('[data-attachment-fastening="looped"]')).toHaveCount(1);
-	await expect(
-		section.locator('[data-attachment-choice] [data-attachment-material="string"]')
-	).toHaveCount(3);
-	await expect(
-		page.locator('[data-attachment-section="wire"] [data-attachment-fastening="wired"]')
-	).toHaveCount(1);
+	await section.getByRole('radio', { name: 'Knotted' }).check();
+	await expect(section).toContainText('knot near the free ends');
+	await section.getByRole('radio', { name: 'Looped' }).check();
+	await expect(section).toContainText('two loose ends');
+	await expect(section.locator('img')).toHaveAttribute('src', '/images/studies/string.webp');
 });

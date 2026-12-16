@@ -20,11 +20,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			for (const color of stockColors) {
 				await colors.getByRole('radio', { name: `Preview ${color.name}`, exact: true }).check();
 				await expect(page.locator('[data-merchandise-color-name]')).toHaveText(color.name);
-				await expect(page.locator(`[data-merchandise-color="${color.id}"]`)).toHaveCount(2);
+				await expect(
+					page.locator(`[data-product-study] [data-stock-overlay="${color.id}"]`)
+				).toHaveCount(2);
 				fills.add(
 					await page
-						.locator('[data-merchandise-color-preview] [data-merchandise-outline]')
-						.evaluate((node) => getComputedStyle(node).fill)
+						.locator('[data-product-study] [data-stock-overlay]')
+						.first()
+						.evaluate((node) => getComputedStyle(node).color)
 				);
 				await expect(colors.locator('[data-radio-check]')).toHaveCount(1);
 			}
@@ -35,26 +38,17 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			const sizes = page.getByRole('radiogroup', { name: 'Merchandise tag size' });
 			await expect(sizes.getByRole('radio')).toHaveCount(9);
 			const panel = page.locator('[data-merchandise-size-preview]');
-			const height = (await panel.boundingBox())!.height;
-			let previousWidth = 0;
+
 			for (let number = 1; number <= 9; number++) {
 				await sizes.getByRole('radio', { name: `#${number}`, exact: true }).check();
 				await expect(page.locator('[data-merchandise-size-name]')).toHaveText(`Size #${number}`);
-				const box = (await panel.locator('[data-merchandise-outline]').boundingBox())!;
-				expect(box.width).toBeGreaterThan(previousWidth);
-				previousWidth = box.width;
 				const size = merchandiseSizes[number - 1];
 				await expect(page.locator('[data-merchandise-dimensions]')).toHaveText(size.dimensions);
-				// Playwright's SVG bounding box includes the decorative stroke; compare paper geometry.
-				const ratio = await panel.locator('[data-merchandise-outline]').evaluate((node) => {
-					const bounds = node.getBoundingClientRect();
-					return bounds.width / bounds.height;
-				});
-				expect(ratio).toBeCloseTo(0.5, 2);
-				await expect(panel.locator('[data-merchandise-patch]')).toHaveCount(1);
-				expect((await panel.boundingBox())!.height).toBe(height);
+				await expect(panel).toContainText(size.dimensions);
 			}
-			await expect(page.locator('[data-attachment-fastening="knotted"]')).toHaveCount(2);
+			await expect(page.locator('[data-merchandise-color-preview]')).toContainText(
+				'Knotted string'
+			);
 			await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
 				'href',
 				'/contact#contact-inquiry'
@@ -82,7 +76,7 @@ test('merchandise previews and contact remain available without JavaScript', asy
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 	await expect(page.getByRole('radio', { name: 'Preview Manila', exact: true })).toBeChecked();
 	await expect(page.getByRole('radio', { name: '#4', exact: true })).toBeChecked();
-	await expect(page.locator('[data-merchandise-color="manila"]')).toHaveCount(2);
+	await expect(page.locator('[data-product-study] [data-stock-overlay="manila"]')).toHaveCount(2);
 	await expect(page.locator('[data-content-cta] a')).toHaveAttribute(
 		'href',
 		'/contact#contact-inquiry'

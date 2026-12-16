@@ -10,10 +10,8 @@
 		ImageLightbox,
 		Marquee,
 		P,
-		Path,
 		Section,
-		Span,
-		Svg
+		Span
 	} from '#lib/components';
 	import {
 		Anchor,
@@ -125,16 +123,7 @@
 				<Span
 					class="relative inline-block font-serif text-[1.13em] leading-none font-normal tracking-tight italic"
 				>
-					in print.<Svg
-						aria-hidden="true"
-						viewBox="0 0 220 22"
-						class="pointer-events-none absolute top-full -left-[4%] w-[108%] overflow-visible text-primary-500 dark:text-primary-400"
-					>
-						<Path
-							fill="currentColor"
-							d="M2 16Q61 -2 165 3Q207 5 218 11Q218 13 214 13C177 6 131 6 103 8Q138 6 170 10C131 9 73 12 40 20Q34 19 37 17Q48 13 73 10Q31 13 5 19Z"
-						/>
-					</Svg>
+					in print.
 				</Span>
 			</H1>
 			<P

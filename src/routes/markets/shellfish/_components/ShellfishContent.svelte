@@ -20,8 +20,6 @@
 	import { ArrowDown, RotateCcw } from '#lib/icons';
 	import { ContentLayout } from '#lib/layouts';
 	import { onMount } from 'svelte';
-	import ShellfishArtwork from './ShellfishArtwork.svelte';
-	import ShellfishSheet from './ShellfishSheet.svelte';
 	import { tagExamples } from './examples';
 
 	// consts
@@ -93,20 +91,12 @@
 					<ProductStudy
 						src="/images/studies/shellfish.webp"
 						alt="Harvest record on an oyster bag"
-						selection={JSON.stringify([area, company, species, selectedExampleId])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div variants={['illustration']} class="h-128 p-6 sm:h-144" data-shellfish-standard>
-							<FlipPreview bind:isBack>
-								{#snippet artwork(isReverseVisible: boolean)}<ShellfishArtwork
-										{area}
-										{company}
-										heading={selectedExample.heading}
-										isBack={isReverseVisible}
-										{species}
-									/>{/snippet}
-							</FlipPreview>
-						</Div>
+						<FlipPreview bind:isBack>
+							{#snippet details(isReverseVisible: boolean)}{#if isReverseVisible}{species} &middot; {area}{:else}{selectedExample.heading}
+									&middot; {company}{/if}{/snippet}
+						</FlipPreview>
 					</ProductStudy>
 					<Div class="py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
@@ -225,25 +215,14 @@
 					<ProductStudy
 						src="/images/studies/pinfed.webp"
 						alt="Continuous harvest forms with tractor feed holes"
-						selection={JSON.stringify([area, company, species, selectedExampleId])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div
-							variants={['illustration']}
-							class="flex h-144 flex-col items-center p-6 sm:h-160"
-							data-shellfish-pinfed
-						>
-							<Div class="min-h-0 w-full flex-1">
-								<ShellfishArtwork
-									{area}
-									{company}
-									heading={selectedExample.heading}
-									{isAdvanced}
-									isPinfed
-									{species}
-								/>
-							</Div>
-							<Div class="mt-4 flex shrink-0 flex-col items-center gap-4">
+						<Div data-shellfish-pinfed>
+							<P class="font-medium">
+								{selectedExample.heading} &middot; Record {isAdvanced ? '002' : '001'}
+							</P><P>{company} &middot; {species} &middot; {area}</P><Div
+								class="mt-4 flex shrink-0 flex-col items-start gap-4"
+							>
 								<Button
 									variants={['neutral-outline']}
 									onclick={() => (isAdvanced = !isAdvanced)}
@@ -254,10 +233,6 @@
 											aria-hidden="true"
 										/>Advance the strip{/if}
 								</Button>
-								<P class="text-center text-xs text-gray-500 dark:text-gray-400">
-									Illustrative feed geometry. Dimensions and equipment fit are confirmed for your
-									project.
-								</P>
 							</Div>
 						</Div>
 					</ProductStudy>
@@ -278,17 +253,12 @@
 					<ProductStudy
 						src="/images/studies/sheets.webp"
 						alt="Harvest tags on a printer sheet"
-						selection={JSON.stringify([sheetFormat, area, company, selectedExampleId, species])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div variants={['illustration']} class="h-128 p-6 sm:h-144" data-shellfish-laser>
-							<ShellfishSheet
-								isFourUp={sheetFormat === 'four'}
-								{area}
-								{company}
-								heading={selectedExample.heading}
-								{species}
-							/>
+						<Div data-shellfish-laser>
+							<P class="font-medium">
+								{sheetFormat === 'four' ? '4' : '6'} copies &middot; {selectedExample.heading}
+							</P><P>{company} &middot; {species} &middot; {area}</P>
 						</Div>
 					</ProductStudy>
 					<Div class="py-2 lg:pl-10">
@@ -330,13 +300,12 @@
 							</Div>
 						</Div>
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-							Four-up gangs of four are another format to discuss with our team. The details you
-							entered above appear on all six laser-sheet examples. Bring your artwork and printer
-							setup so we can work through the print layout for your operation.
+							Four-up gangs of four are another format to discuss with our team. Each copy carries
+							the same harvest details. Bring your artwork and printer setup so we can work through
+							the print layout for your operation.
 						</P>
 						<P class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-							Six-up sheet concept. The sheet proportion is shown to scale; individual tag
-							dimensions, arrangement, and cut lines are illustrative.
+							Confirm dimensions, spacing, and cut lines with our team.
 						</P>
 					</Div>
 				</Div>

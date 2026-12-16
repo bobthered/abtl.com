@@ -235,50 +235,13 @@ test('stock photo marquee reveals its stationary wrapper without revealing repea
 		.toBe(true);
 });
 
-test('shipping page reveals state artwork and staggers its fifty state tiles on entry', async ({
-	page
-}) => {
-	await page.addInitScript(() => {
-		const animate = Element.prototype.animate;
-		const entries: number[] = [];
-		Object.assign(window, { stateEntranceDelays: entries });
-		// A standard function preserves the animated element as dynamic this.
-		Element.prototype.animate = function (...args) {
-			if (this.hasAttribute('data-shipping-state')) {
-				const options = args[1];
-				entries.push(typeof options === 'object' ? Number(options?.delay ?? 0) : 0);
-			}
-			return animate.apply(this, args);
-		};
-	});
-	await page.setViewportSize({ width: 1440, height: 900 });
+test('shipping photo reveals with a stock overlay', async ({ page }) => {
 	await page.goto('/capabilities/shipping');
-	const map = page.getByRole('img', {
-		name: 'Tile map of all 50 U.S. states, including Alaska and Hawaii'
-	});
-	const artwork = map.locator('..');
-	await expect(artwork).not.toHaveAttribute('data-scroll-reveal');
-
-	await map.scrollIntoViewIfNeeded();
-	await expect(map).toHaveAttribute('data-scroll-reveal-state', 'complete');
-	await expect(artwork).not.toHaveAttribute('data-scroll-reveal-state');
-	await expect
-		.poll(() =>
-			page.evaluate(
-				() => (window as unknown as { stateEntranceDelays: number[] }).stateEntranceDelays.length
-			)
-		)
-		.toBe(50);
-	expect(
-		await page.evaluate(
-			() => (window as unknown as { stateEntranceDelays: number[] }).stateEntranceDelays
-		)
-	).toEqual(Array.from({ length: 50 }, (_, index) => index * 20));
-	await expect(artwork).toHaveCSS('opacity', '1');
-	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await expect
-		.poll(() => map.evaluate((element) => element.getAnimations({ subtree: true }).length))
-		.toBe(0);
+	const image = page.locator('[data-shipping-section="domestic"] img');
+	await image.evaluate((node) => node.scrollIntoView({ block: 'center' }));
+	await expect(image).toBeInViewport();
+	await expect(image).toHaveCSS('filter', /grayscale/);
+	await expect(image.locator('..').locator('[data-stock-overlay]')).toBeVisible();
 });
 
 test('stock color preview and sample action reveal on the standalone page', async ({ page }) => {
@@ -301,11 +264,10 @@ test('stock color preview and sample action reveal on the standalone page', asyn
 		'data-stock-preview-color',
 		'white'
 	);
-	await page.getByRole('button', { name: 'Customize', exact: true }).click();
-	await preview.getByRole('button', { name: 'Flip tag' }).click();
-	await expect(preview.locator('[data-stock-preview-side]')).toHaveAttribute(
-		'data-stock-preview-side',
-		'back'
+	await expect(preview.locator('img')).toHaveAttribute('src', /white/);
+	await expect(preview.locator('[data-stock-overlay]')).toHaveAttribute(
+		'data-stock-overlay',
+		'white'
 	);
 	// Bring the CTA past the 20% inset, rather than merely inside the viewport.
 	await samples.evaluate((element) =>

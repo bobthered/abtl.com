@@ -18,10 +18,4 @@ Final required wording, field order, construction, and authority review must be 
 
 ## Artwork and interaction
 
-ShellfishArtwork reuses the owner-supplied standard tag and patch paths at their original proportions, including an open hole. Original cyan/navy print concepts and pinfed strip geometry remain private to this route. Pinfed rectangles illustrate continuous stock rather than the standard die. The strip has two feed positions one illustrated tag pitch apart, with CSS translation inside a fixed clipped viewport. Feed holes, perforations, and DEMO references are conceptual, not specifications. Only the strip moves; the panel stays fixed. Reduced motion disables its transition.
-
-Shared FlipPreview handles the standard tag front/back motion. RadioChoice provides native radios for example headings and shellfish types. Bounded company/harvest-area inputs update both formats locally; entries are not saved or sent. The shared root reveal attachment handles entrances without route observers. Body surfaces alternate after the title. The final CTA uses the shared contrasting treatment.
-
-Route-local browser coverage exercises mobile/desktop light/dark layouts, personalization across formats, all example choices, keyboard selection, shared flip, real feed displacement, fixed preview dimensions, reduced/normal motion, and visible no-JavaScript defaults.
-
-ShellfishSheet preserves the confirmed US Letter sheet proportion (340:440 artwork units) and renders six live examples. Its two-column/three-row arrangement and dashed tag outlines are illustrative, not an approved cutting template or confirmed individual tag dimensions. No printer model compatibility, downloadable print template, adhesive construction, or perforation specification is implied. The third body section uses surfaceAlternate and leads into the shared contrasting CTA. Browser coverage checks all six records and the sheet ratio.
+The three photographs stay in place while the visitor edits the harvest details. The standard example has front and back information. Advancing the pinfed example changes its record number. The sheet controls select four or six copies. These sample records are local to the page.

@@ -22,12 +22,10 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import type { Snippet } from 'svelte';
 	import { ticketExamples } from './ticketExamples';
-	import { twMerge } from 'tailwind-merge';
 	import VariableDataTag from './VariableDataTag.svelte';
 
 	// consts
 	const controlId = $props.id();
-	const dataArtworkClass = 'rounded-sm bg-gray-100 dark:bg-gray-800';
 	const motionPreference = new MediaQuery('(prefers-reduced-motion: reduce)', true);
 
 	// $props()
@@ -91,30 +89,13 @@
 			<ProductStudy
 				src="/images/products/claim.webp"
 				alt="Matching numbered sections on a claim ticket"
-				selection={selectedTicketIndex}
 			>
-				<Div
-					class={twMerge(
-						dataArtworkClass,
-						'flex min-h-128 flex-col items-center justify-center gap-8 p-6 sm:p-10'
-					)}
-				>
-					<Div
-						class="flex min-h-112 w-full items-center justify-center"
-						aria-live="polite"
-						aria-atomic="true"
+				{#key selectedTicket.reference}<Div
+						inTransition={[fade, { duration: motionPreference.current ? 0 : 180 }]}
+						data-variable-output
 					>
-						{#key selectedTicket.reference}
-							<Div
-								inTransition={[fade, { duration: motionPreference.current ? 0 : 180 }]}
-								class="w-44 sm:w-48"
-								data-variable-output
-							>
-								<VariableDataTag record={selectedTicket} />
-							</Div>
-						{/key}
-					</Div>
-				</Div>
+						<VariableDataTag record={selectedTicket} />
+					</Div>{/key}
 			</ProductStudy>
 		</Div>
 	</Section>

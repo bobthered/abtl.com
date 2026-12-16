@@ -5,11 +5,11 @@
 		Button,
 		Container,
 		Div,
+		EditorialPhoto,
 		Form,
 		H1,
 		H2,
 		H3,
-		Img,
 		Input,
 		Label,
 		Main,
@@ -135,19 +135,14 @@
 								class="grid gap-4 border-t border-gray-200 py-8 lg:grid-cols-12 dark:border-gray-700"
 							>
 								<Div class="flex gap-4 lg:col-span-6">
-									<Div
-										class="flex size-24 shrink-0 items-center justify-center rounded-sm bg-gray-100 sm:size-28 dark:bg-gray-800"
-										aria-hidden="true"
-									>
-										<Img
-											variants={['fullColor']}
-											alt=""
-											class="size-full rounded-sm object-cover"
-											src={order.product.format === 'label'
-												? '/images/studies/service.webp'
-												: '/images/studies/fire.webp'}
-										/>
-									</Div>
+									<EditorialPhoto
+										loading="lazy"
+										alt=""
+										class="size-24 shrink-0 sm:size-28"
+										src={order.product.format === 'label'
+											? '/images/studies/service.webp'
+											: '/images/studies/fire.webp'}
+									/>
 									<Div class="min-w-0">
 										<P
 											class="text-xs font-semibold tracking-wider text-primary-600 dark:text-primary-300"

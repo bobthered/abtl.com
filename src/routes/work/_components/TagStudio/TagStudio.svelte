@@ -14,7 +14,8 @@
 		PrintLoupe,
 		RadioChoice,
 		Section,
-		Span
+		Span,
+		StockColorOverlay
 	} from '#lib/components';
 	import { ArrowLeft, ArrowRight, ArrowUpRight, FlipHorizontal2, RotateCcw } from '#lib/icons';
 	import { goto, replaceState } from '$app/navigation';
@@ -88,42 +89,55 @@
 	<Container class="grid items-center gap-4 py-16 md:grid-cols-2 lg:py-24">
 		<Div
 			data-scroll-reveal
-			class="relative isolate aspect-square overflow-hidden rounded-sm bg-gray-100 md:aspect-[.88] lg:aspect-square"
+			class="group/photo relative isolate aspect-square overflow-hidden rounded-sm bg-gray-100 md:aspect-[.88] lg:aspect-square"
 		>
-			<Img
-				variants={['fullColor']}
-				bind:element={background}
-				src="/images/campaign/alps.webp"
-				loading="lazy"
-				class="absolute inset-0 size-full object-cover object-[84%_50%]"
-				alt=""
-			/>
-			{#if !scene}
+			<Div
+				class={twMerge(
+					'absolute inset-0',
+					!isEditing &&
+						!isInspecting &&
+						'grayscale group-hover/photo:grayscale-0 group-has-focus-visible/photo:grayscale-0 motion-safe:transition-[filter] motion-safe:duration-500'
+				)}
+			>
 				<Img
 					variants={['fullColor']}
-					src="/images/campaign/ridge.webp"
+					bind:element={background}
+					src="/images/campaign/alps.webp"
 					loading="lazy"
-					class="absolute inset-0 size-full object-cover object-center"
-					alt="Ridge outdoor hang tag against snowy mountains"
+					class="absolute inset-0 size-full object-cover object-[84%_50%]"
+					alt=""
 				/>
-			{/if}
-			<Canvas
-				data-live-tag
-				bind:element={canvas}
-				role="img"
-				aria-hidden={!scene}
-				aria-label={(isBack ? 'Back' : 'Front') +
-					' of ' +
-					(details.brand.trim() || 'Ridge') +
-					' tag, ' +
-					(details.line.trim() || 'Outdoor goods') +
-					', ' +
-					details.eyelet +
-					' eyelet and ' +
-					details.cord +
-					' elastic'}
-				class="pointer-events-none absolute inset-0 size-full"
-			/>
+				{#if !scene}
+					<Img
+						variants={['fullColor']}
+						src="/images/campaign/ridge.webp"
+						loading="lazy"
+						class="absolute inset-0 size-full object-cover object-center"
+						alt="Ridge outdoor hang tag against snowy mountains"
+					/>
+				{/if}
+				<Canvas
+					data-live-tag
+					bind:element={canvas}
+					role="img"
+					aria-hidden={!scene}
+					aria-label={(isBack ? 'Back' : 'Front') +
+						' of ' +
+						(details.brand.trim() || 'Ridge') +
+						' tag, ' +
+						(details.line.trim() || 'Outdoor goods') +
+						', ' +
+						details.eyelet +
+						' eyelet and ' +
+						details.cord +
+						' elastic'}
+					class="pointer-events-none absolute inset-0 size-full"
+				/>
+			</Div>
+			{#if !isEditing && !isInspecting}<StockColorOverlay
+					color="green-light"
+					class="left-0 w-1/5 group-hover/photo:opacity-0 group-has-focus-visible/photo:opacity-0 motion-safe:transition-opacity motion-safe:duration-500"
+				/>{/if}
 			{#if scene && background}
 				<PrintLoupe image={background} bind:isInspecting overlay={canvas} />
 				<Button

@@ -13,22 +13,16 @@
 		RadioChoice,
 		Section
 	} from '#lib/components';
-	import BeerArtwork from './BeerArtwork.svelte';
 	import { beerConcepts, wineConcepts } from './options';
 	import { ContentLayout } from '#lib/layouts';
-	import { floatIllustration } from '#lib/attachments';
-	import GrowlerArtwork from './GrowlerArtwork.svelte';
 	import { onMount } from 'svelte';
-	import WineArtwork from './WineArtwork.svelte';
 
 	// consts
 	const controlId = $props.id();
 
 	// $state
 	let beerConceptId = $state('coast');
-	let beerView = $state('can');
 	let elastic = $state('Black');
-	let growlerView = $state('growler');
 	let isReady = $state(false);
 	let isWineBack = $state(false);
 	let wineConceptId = $state('estate');
@@ -91,18 +85,9 @@
 					<ProductStudy
 						src="/images/studies/can.webp"
 						alt="Craft beer can with a coastal label"
-						selection={JSON.stringify([beerConceptId, beerView])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div variants={['illustration']} class="h-144 p-6 sm:h-160" data-beer-preview>
-							<Div {@attach floatIllustration} class="size-full">
-								<BeerArtwork
-									concept={beerConcept.id}
-									isFlat={beerView === 'flat'}
-									title={beerConcept.title}
-								/>
-							</Div>
-						</Div>
+						<P data-beer-preview>Label concept &middot; {beerConcept.title}</P>
 					</ProductStudy>
 					<Div class="py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
@@ -127,29 +112,15 @@
 						<P class="mt-4 min-h-12 text-sm text-gray-600 dark:text-gray-300">
 							{beerConcept.description}
 						</P>
-						<Div
-							role="radiogroup"
-							aria-label="Beer preview view"
-							class="mt-6 grid grid-cols-2 gap-4"
-						>
-							<RadioChoice name={`${controlId}-beer-view`} value="can" bind:group={beerView}>
-								On the can
-							</RadioChoice><RadioChoice
-								name={`${controlId}-beer-view`}
-								value="flat"
-								bind:group={beerView}
-							>
-								Flat artwork
-							</RadioChoice>
-						</Div>
+
 						<P class="mt-6 text-gray-600 dark:text-gray-300">
 							Start with your container and application process. Share when the labels are applied
 							and whether they will encounter refrigeration, condensation, or moisture so we can
 							discuss the right construction.
 						</P>
 						<P class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-							Original fictional artwork, shown as a label concept. Final dimensions, materials, and
-							required product copy are planned for your beverage.
+							These design ideas are fictional. Final dimensions, materials, and required product
+							copy are planned for your beverage.
 						</P>
 					</Div>
 				</Div>
@@ -186,25 +157,7 @@
 									{option}
 								</RadioChoice>{/each}
 						</Div>
-						<Div
-							role="radiogroup"
-							aria-label="Growler preview view"
-							class="mt-6 grid grid-cols-2 gap-4"
-						>
-							<RadioChoice
-								name={`${controlId}-growler-view`}
-								value="growler"
-								bind:group={growlerView}
-							>
-								On the growler
-							</RadioChoice><RadioChoice
-								name={`${controlId}-growler-view`}
-								value="detail"
-								bind:group={growlerView}
-							>
-								Tag detail
-							</RadioChoice>
-						</Div>
+
 						<P class="mt-6 text-gray-600 dark:text-gray-300">
 							The example uses our standard tag shape and a patch at the hole. Bring your growler
 							sample so we can plan the tag size and elastic fit together.
@@ -213,21 +166,16 @@
 							<ActionLabel>Explore attachments</ActionLabel>
 						</A>
 						<P class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-							Illustrative attachment and print layout. The tag is not a tamper seal or a substitute
+							The photo shows one attachment option. The tag is not a tamper seal or a substitute
 							for required container labeling.
 						</P>
 					</Div>
 					<ProductStudy
 						src="/images/studies/growler.webp"
 						alt="Neck tag on a glass growler"
-						selection={JSON.stringify([elastic, growlerView])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div variants={['illustration']} class="h-144 p-6 sm:h-160" data-growler-preview>
-							<Div {@attach floatIllustration} class="size-full">
-								<GrowlerArtwork {elastic} isDetail={growlerView === 'detail'} />
-							</Div>
-						</Div>
+						<P data-growler-preview>Attachment &middot; {elastic} elastic</P>
 					</ProductStudy>
 				</Div>
 			</Container>
@@ -246,22 +194,17 @@
 					<ProductStudy
 						src="/images/studies/wine.webp"
 						alt="Printed wine label on glass"
-						selection={JSON.stringify([wineConceptId])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div variants={['illustration']} class="h-144 p-6 sm:h-160" data-wine-preview>
-							<FlipPreview bind:isBack={isWineBack}>
-								{#snippet artwork(isReverseVisible: boolean)}<WineArtwork
-										concept={wineConcept.id}
-										isBack={isReverseVisible}
-									/>{/snippet}
-							</FlipPreview>
-						</Div>
+						<FlipPreview bind:isBack={isWineBack}>
+							{#snippet details(isReverseVisible: boolean)}{#if isReverseVisible}{wineConcept.name} &middot;
+									Tasting notes and winery story{:else}{wineConcept.name} &middot; Winery and wine name{/if}{/snippet}
+						</FlipPreview>
 					</ProductStudy>
 					<Div class="py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 							A wine label can introduce the name, establish a visual character, and leave room for
-							the story on the reverse. Explore two design directions, then turn the example over to
+							the story on the reverse. Explore two design directions, then compare both sides to
 							see how the back label carries the conversation forward.
 						</P>
 						<Div

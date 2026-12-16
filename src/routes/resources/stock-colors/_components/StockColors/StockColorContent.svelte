@@ -11,28 +11,17 @@
 		Figure,
 		H2,
 		H3,
-		Img,
 		P,
 		ProductStudy,
 		Section,
-		Span,
-		StockTag
+		Span
 	} from '#lib/components';
 	import { ContentLayout } from '#lib/layouts';
-	import { floatIllustration } from '#lib/attachments';
-	import inspectionBack from '#lib/assets/tags/backs/inspection-record-01.svg';
-	import inspectionFront from '#lib/assets/tags/fronts/inspection-record-01.svg';
-	import { RotateCw } from '#lib/icons';
-	import serviceFront from '#lib/assets/tags/fronts/service-tag-01.svg';
-	import serviceSecondFront from '#lib/assets/tags/fronts/service-tag-02.svg';
 	import type { Snippet } from 'svelte';
 	import { stockColors } from '#lib/data/stockColors.js';
 	import { stockPhotoExamples } from './stockPhotoExamples';
-	import { twMerge } from 'tailwind-merge';
 
 	// consts
-	const colorStudioSideClass =
-		'absolute top-1/2 w-28 -translate-y-1/2 transition-transform duration-700 ease-out sm:w-36 motion-reduce:transition-none';
 	const controlId = $props.id();
 
 	// $props()
@@ -49,30 +38,12 @@
 	} = $props();
 
 	// $state
-	let isBackVisible = $state(false);
 	let selectedColorId = $state('manila');
 
 	// $derived
 	const example = $derived(stockPhotoExamples.find((item) => item.id === selectedColorId)!);
 	const selectedColor = $derived(stockColors.find((color) => color.id === selectedColorId)!);
 </script>
-
-{#snippet tagImage(id: string, artwork?: string)}
-	<Div class="relative w-full">
-		<StockTag class={stockColors.find((color) => color.id === id)?.className} />
-		{#if artwork}
-			<Img
-				variants={['fullColor']}
-				src={artwork}
-				alt=""
-				aria-hidden="true"
-				width="237"
-				height="474"
-				class="absolute inset-0 h-full w-full mix-blend-multiply"
-			/>
-		{/if}
-	</Div>
-{/snippet}
 
 {#snippet studio()}
 	<Section
@@ -123,68 +94,14 @@
 				</Div>
 			</Div>
 			<Figure>
-				<ProductStudy isFullColor src={example.image} alt={example.alt}>
-					<Div
-						variants={['illustration']}
-						data-illustration-surface
-						class="flex flex-col items-center p-6 perspective-distant sm:p-8"
-					>
-						<Div {@attach floatIllustration} class="relative h-96 w-full sm:h-112">
-							<Div
-								class={twMerge(
-									colorStudioSideClass,
-									'left-1/2 -translate-x-full -rotate-12 group-focus-within:-rotate-18 group-hover:-translate-x-5/4 group-hover:-rotate-18'
-								)}
-							>
-								{@render tagImage('white', serviceFront)}
-							</Div>
-							<Div
-								class={twMerge(
-									colorStudioSideClass,
-									'right-1/2 translate-x-full rotate-12 group-focus-within:rotate-18 group-hover:translate-x-5/4 group-hover:rotate-18'
-								)}
-							>
-								{@render tagImage('fluorescent-orange', serviceSecondFront)}
-							</Div>
-							<Button
-								variants={['ghost']}
-								class="absolute top-1/2 left-1/2 z-10 w-36 -translate-1/2 bg-transparent! p-0 hover:bg-transparent! sm:w-44"
-								aria-label={isBackVisible ? 'Show tag front' : 'Show tag back'}
-								onclick={() => (isBackVisible = !isBackVisible)}
-							>
-								<Div
-									class={twMerge(
-										'w-full transition-transform duration-700 transform-3d motion-reduce:transition-none',
-										isBackVisible ? 'rotate-y-180' : ''
-									)}
-									data-stock-preview-color={selectedColorId}
-									data-stock-preview-side={isBackVisible ? 'back' : 'front'}
-								>
-									<Div class="w-full backface-hidden">
-										{@render tagImage(selectedColorId, inspectionFront)}
-									</Div>
-									<Div class="absolute inset-0 rotate-y-180 backface-hidden">
-										{@render tagImage(selectedColorId, inspectionBack)}
-									</Div>
-								</Div>
-							</Button>
-						</Div>
-						<Div class="relative flex w-full items-center justify-between gap-4">
-							<P class="text-sm font-medium" aria-live="polite">
-								{selectedColor.name} &middot; {isBackVisible ? 'Back' : 'Front'}
-							</P>
-							<Button
-								variants={['neutral-outline']}
-								onclick={() => (isBackVisible = !isBackVisible)}
-							>
-								<RotateCw class="size-4" aria-hidden="true" />Flip tag
-							</Button>
-						</Div>
-					</Div>
+				<ProductStudy color={selectedColor.id} src={example.image} alt={example.alt}>
+					<P data-stock-preview-color={selectedColorId}>
+						<Span class="font-medium">{selectedColor.name}</Span> &middot; {example.context}
+					</P>
 				</ProductStudy>
 				<Figcaption class="mt-4 text-sm text-gray-600 dark:text-gray-300">
-					Your stock is part of the design. Explore our supplied tag artwork on each color; physical
-					samples are the best way to choose.
+					Select a color to see a photo of that stock in use. Compare physical samples for the
+					closest match.
 				</Figcaption>
 			</Figure>
 		</Div>

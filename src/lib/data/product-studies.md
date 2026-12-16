@@ -1,8 +1,8 @@
 # Product photography concepts
 
-These are illustrative concepts created with the built-in image generation tool. They are not customer work or documentation of a specific order, material, facility or certification. Check the physical sample for color and dimensions. Live previews are separate diagrams. The patch color overlay follows the location of the hole in the current square crop. Recheck alignment if that file changes.
+These are illustrative concepts created with the built-in image generation tool. They are not customer work or documentation of a specific order, material, facility or certification. Check the physical sample for color and dimensions. Selection controls update the details beneath the reference photo. The patch swatches only update the selected color name.
 
-Tag photos use a straight-on template with the long side twice the short side, two straight diagonal shoulder cuts, square lower corners and a kraft patch around the punched hole. The image frame can include the environment. The print demo uses transparent 260 by 520 pixel faces with open holes. The remaining labels and background images retain their original prompts.
+Tag photos use a straight-on template with the long side twice the short side, two straight diagonal shoulder cuts, square lower corners and a kraft patch around the punched hole. The image frame can include the environment. The remaining labels and background images retain their original prompts.
 
 ## `static/images/studies/can.webp`
 
@@ -18,7 +18,7 @@ Use case: product-mockup. One premium real-world editorial product photograph, s
 
 ## `static/images/studies/patch.webp`
 
-Manila paper on blue. The circular patch is centered at 50% across and 17.4% down, with an outer radius of about 4.95% of the square frame. The photo color picker masks the paper ring and leaves the punched hole open.
+Manila paper on blue with a round reinforcement patch and an open punched hole.
 
 ## `static/images/studies/eyelets.webp`
 

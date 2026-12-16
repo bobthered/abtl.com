@@ -15,9 +15,9 @@
 		children?: Snippet;
 		height?: number;
 		imageClass?: string;
-		isFullColor?: boolean;
 		isPriority?: boolean;
 		onVisibilityChange?: (isVisible: boolean) => void;
+		overlayColor?: ComponentProps<typeof EditorialPhoto>['color'];
 		src: string;
 		width?: number;
 	};
@@ -50,9 +50,9 @@
 		class: className = '',
 		height = 720,
 		imageClass = '',
-		isFullColor = false,
 		isPriority = false,
 		onVisibilityChange,
+		overlayColor,
 		src,
 		width = 960,
 		...restProps
@@ -82,7 +82,7 @@
 	<Figure class="relative m-0 flex h-full min-h-0 w-full flex-col gap-6">
 		<BentoMedia class={twMerge('h-full w-full flex-1', imageClass)}>
 			<EditorialPhoto
-				{isFullColor}
+				color={overlayColor}
 				isInteractive
 				{src}
 				{alt}

@@ -1,18 +1,6 @@
 <script lang="ts">
 	// Imports
-	import {
-		Circle,
-		Div,
-		H3,
-		Img,
-		Logo,
-		P,
-		Path,
-		RadioChoice,
-		Section,
-		Span,
-		Svg
-	} from '#lib/components';
+	import { Div, H3, Img, Logo, P, RadioChoice, Section, Span } from '#lib/components';
 	import { Barcode, QrCode, ScanLine, Type } from '#lib/icons';
 	import type { TicketExample } from './ticketExamples';
 
@@ -75,21 +63,6 @@
 				data-variable-designed-label
 			>
 				<Div class="relative overflow-hidden bg-abtl-blue-700 px-6 py-5 text-white">
-					<Svg
-						viewBox="0 0 240 120"
-						class="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 text-primary-200/30"
-						aria-hidden="true"
-					>
-						<Circle cx={150} cy={60} r={44} fill="none" stroke="currentColor" stroke-width={1} />
-						<Circle cx={190} cy={60} r={44} fill="none" stroke="currentColor" stroke-width={1} />
-						<Circle cx={230} cy={60} r={44} fill="none" stroke="currentColor" stroke-width={1} />
-						<Path
-							d="M0 105L105 0M45 120L165 0"
-							fill="none"
-							stroke="currentColor"
-							stroke-width={1}
-						/>
-					</Svg>
 					<Div class="relative flex items-center justify-between gap-4">
 						<Logo class="w-16" blueColor="#ffffff" redColor="#ffffff" aria-hidden="true" />
 						<Div class="text-right">
@@ -106,27 +79,6 @@
 				<Div
 					class="relative flex h-88 flex-none flex-col items-center justify-center gap-5 px-6 py-8 text-center"
 				>
-					<Svg
-						viewBox="0 0 360 260"
-						class="pointer-events-none absolute inset-0 size-full text-abtl-blue-700/5"
-						aria-hidden="true"
-					>
-						<Circle
-							cx={0}
-							cy={260}
-							r={140}
-							fill="none"
-							stroke="currentColor"
-							stroke-width={1}
-						/><Circle
-							cx={0}
-							cy={260}
-							r={170}
-							fill="none"
-							stroke="currentColor"
-							stroke-width={1}
-						/><Circle cx={0} cy={260} r={200} fill="none" stroke="currentColor" stroke-width={1} />
-					</Svg>
 					<P
 						class="relative text-xs font-semibold tracking-widest text-abtl-blue-700 uppercase dark:text-abtl-blue-700"
 					>

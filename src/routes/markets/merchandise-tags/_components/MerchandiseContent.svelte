@@ -3,7 +3,6 @@
 	import {
 		A,
 		ActionLabel,
-		Br,
 		ColorSwatch,
 		Container,
 		Div,
@@ -17,7 +16,6 @@
 	} from '#lib/components';
 	import { ContentLayout } from '#lib/layouts';
 	import { merchandiseSizes } from './sizes';
-	import MerchandiseTag from './MerchandiseTag.svelte';
 	import { onMount } from 'svelte';
 	import { stockColors } from '#lib/data/stockColors.js';
 	import textile from '#lib/assets/tags/photos/ivory.webp';
@@ -121,23 +119,12 @@
 						</A>
 					</Div>
 					<ProductStudy
+						color={selectedColor.id}
 						src="/images/studies/retail.webp"
 						alt="Mint price tag tied to denim"
-						selection={JSON.stringify([selectedColorId])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div
-							variants={['illustration']}
-							class="flex h-128 flex-col items-center p-6 sm:h-144"
-							data-merchandise-color-preview
-						>
-							<Div class="min-h-0 w-full flex-1">
-								<MerchandiseTag colorClass={selectedColor.className} colorId={selectedColor.id} />
-							</Div>
-							<P class="mt-4 shrink-0 text-center text-sm text-gray-600 dark:text-gray-300">
-								Merchandise tag / {selectedColor.name}<Br />Knotted string
-							</P>
-						</Div>
+						<P data-merchandise-color-preview>{selectedColor.name} &middot; Knotted string</P>
 					</ProductStudy>
 				</Div>
 			</Container>
@@ -154,37 +141,19 @@
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<ProductStudy
+						color={selectedColor.id}
 						src="/images/studies/string.webp"
 						alt="Cord through a merchandise tag"
-						selection={JSON.stringify([selectedColorId, selectedSizeNumber])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div
-							variants={['illustration']}
-							class="flex h-128 flex-col items-center p-6 sm:h-144"
-							data-merchandise-size-preview
-						>
-							<Div class="min-h-0 w-full flex-1">
-								<MerchandiseTag
-									colorClass={selectedColor.className}
-									colorId={selectedColor.id}
-									size={selectedSize}
-									isSizeComparison
-								/>
-							</Div>
-							<P
-								class="mt-4 min-h-16 shrink-0 text-center text-sm text-gray-600 dark:text-gray-300"
-							>
-								Size #{selectedSize.number} / {selectedColor.name}<Br />{selectedSize.dimensions} (length
-								x width)
-							</P>
-						</Div>
+						<P data-merchandise-size-preview>
+							Size #{selectedSize.number} &middot; {selectedColor.name} &middot; {selectedSize.dimensions}
+						</P>
 					</ProductStudy>
 					<Div class="py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 							From a discreet marking tag to a more prominent merchandise detail, choose from nine
-							numbered sizes. The preview compares lengths using a common shape. See the listed
-							dimensions for the actual width of each size.
+							numbered sizes. Select a size to check its length and width.
 						</P>
 						<Div
 							role="radiogroup"
@@ -213,9 +182,7 @@
 							Your chosen stock color stays with the preview as you compare sizes.
 						</P>
 						<P class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-							The preview preserves the relative tag dimensions; it is not actual size on screen.
-							String length is illustrative. Screen colors are representations; compare physical
-							stock when color matching matters.
+							Screen colors are representations; compare physical stock when color matching matters.
 						</P>
 					</Div>
 				</Div>

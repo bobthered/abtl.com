@@ -66,9 +66,9 @@ test('variable data preserves the supplied tag and compares matching code format
 		'data-variable-ticket',
 		'612000'
 	);
-	await expect(output.locator('svg')).toHaveAttribute('viewBox', '0 0 180 360');
+	await expect(output.locator('svg')).toHaveCount(0);
 	await expect(output.locator('[data-variable-matrix]')).toHaveCount(7);
-	const firstCode = await output.locator('[data-variable-matrix]').first().getAttribute('href');
+	const firstCode = await output.locator('[data-variable-matrix]').first().getAttribute('src');
 	await content.getByRole('radio', { name: 'Sample 003, reference 612002', exact: true }).click();
 	await expect(output.locator('[data-variable-ticket]')).toHaveAttribute(
 		'data-variable-ticket',
@@ -89,7 +89,7 @@ test('variable data preserves the supplied tag and compares matching code format
 		'003/612002-1'
 	);
 	await expect
-		.poll(() => output.locator('[data-variable-matrix]').first().getAttribute('href'))
+		.poll(() => output.locator('[data-variable-matrix]').first().getAttribute('src'))
 		.not.toBe(firstCode);
 	await expect(studio.getByRole('group', { name: 'Printed format' })).toHaveCount(0);
 	await expect(
@@ -270,7 +270,9 @@ test('shipping selects actual destinations, and refreshes standalone', async ({ 
 	await page.goto('/capabilities/shipping');
 	const content = page.locator('main');
 	await expect(page.locator('[data-topic-ready=true]')).toBeVisible();
-	await expect(content.locator('[data-shipping-state]')).toHaveCount(50);
+	await expect(
+		content.locator('[data-shipping-section="domestic"] [data-stock-overlay]')
+	).toBeVisible();
 	await expect(content.locator('[data-shipping-state-count]')).toHaveText('50');
 	await content.getByRole('radio', { name: 'Switzerland', exact: true }).click();
 	await expect(content.getByRole('radio', { name: 'Switzerland', exact: true })).toBeChecked();
@@ -299,8 +301,8 @@ test('synthetic materials explores stock, and refreshes standalone', async ({ pa
 	await expect(content.locator('[data-synthetic-material]')).toHaveCount(5);
 	await content.getByRole('slider', { name: 'Wind strength' }).fill('100');
 	await expect(
-		content.locator('[data-synthetic-section="weather"] [data-weather-tag]')
-	).toHaveAttribute('data-weather-intensity', 'storm');
+		content.locator('[data-synthetic-section="weather"] [data-product-study]')
+	).toContainText('exposed sites');
 	for (const name of ['Tyvek', 'Valeron', 'Polyart', 'Tundra', 'V-Max']) {
 		await content.getByRole('radio', { name, exact: true }).click();
 		await expect(content.getByRole('radio', { name, exact: true })).toBeChecked();
@@ -323,8 +325,8 @@ test('synthetic materials explores stock, and refreshes standalone', async ({ pa
 	await expect(page.getByRole('dialog')).toHaveCount(0);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await expect(
-		page.locator('[data-synthetic-section="weather"] [data-weather-tag]')
-	).toHaveAttribute('data-weather-motion', 'static');
+		page.locator('[data-synthetic-section="weather"] [data-product-study]')
+	).toContainText('sheltered sites');
 	for (const width of [390, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);

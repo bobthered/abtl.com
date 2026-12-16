@@ -17,7 +17,6 @@
 	import { ContentLayout } from '#lib/layouts';
 	import nursery from '#lib/assets/tags/photos/green-light.webp';
 	import { onMount } from 'svelte';
-	import TreeTagArtwork from './TreeTagArtwork.svelte';
 
 	// consts
 	const controlId = $props.id();
@@ -79,30 +78,18 @@
 					<ProductStudy
 						src="/images/studies/pine.webp"
 						alt="Orange inventory tag on an evergreen"
-						selection={JSON.stringify([company, number, treeName])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div
-							variants={['illustration']}
-							class="h-112 p-6 sm:h-128"
-							data-tree-shape-preview="standard"
-						>
-							<FlipPreview bind:isBack={isStandardBack}>
-								{#snippet artwork(isReverseVisible: boolean)}<TreeTagArtwork
-										{company}
-										isBack={isReverseVisible}
-										{number}
-										shape="standard"
-										{treeName}
-									/>{/snippet}
-							</FlipPreview>
-						</Div>
+						<FlipPreview bind:isBack={isStandardBack}>
+							{#snippet details(isReverseVisible: boolean)}{#if isReverseVisible}{number} &middot; Planting
+									date / Row / Lot{:else}{company} &middot; {treeName} &middot; {number}{/if}{/snippet}
+						</FlipPreview>
 					</ProductStudy>
 					<Div class="py-2 lg:pl-10">
 						<P class="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 							Our standard tag shape gives your identity and tree details a clear place to live. Try
-							your farm name, a tree type, and a record number, then turn it over to explore the
-							reverse.
+							your farm name, a tree type, and a record number, then compare the fields on each
+							side.
 						</P>
 
 						<Div class="mt-8 grid gap-4">
@@ -168,31 +155,18 @@
 							Your personalized details carry into this example, too. Explore the front and back to
 							see how your identity and tree information can work within the shape.
 						</P><P class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-							Original concept artwork. Final shapes, dimensions, and printed details are planned
-							around your product.
+							Final shapes, dimensions, and printed details are planned around your product.
 						</P>
 					</Div>
 					<ProductStudy
 						src="/images/studies/diecut.webp"
 						alt="Red snowflake tag with a reinforced hole on a fir branch"
-						selection={JSON.stringify([company, number, treeName])}
 						class="lg:sticky lg:top-24"
 					>
-						<Div
-							variants={['illustration']}
-							class="h-112 p-6 sm:h-128"
-							data-tree-shape-preview="tree"
-						>
-							<FlipPreview bind:isBack={isTreeBack}>
-								{#snippet artwork(isReverseVisible: boolean)}<TreeTagArtwork
-										{company}
-										isBack={isReverseVisible}
-										{number}
-										shape="tree"
-										{treeName}
-									/>{/snippet}
-							</FlipPreview>
-						</Div>
+						<FlipPreview bind:isBack={isTreeBack}>
+							{#snippet details(isReverseVisible: boolean)}{#if isReverseVisible}{company} &middot; {number}
+									&middot; Care instructions{:else}{treeName} &middot; {number}{/if}{/snippet}
+						</FlipPreview>
 					</ProductStudy>
 				</Div>
 			</Container>
