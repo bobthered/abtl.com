@@ -39,6 +39,91 @@ test('fixed header follows direction, mouse position and keyboard focus without 
 	await expect.poll(top).toBe(0);
 });
 
+test('search shares the menu reveal below the fixed header and keeps focus on explicit activation', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1280, height: 900 });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+	const banner = page.getByRole('banner');
+	const products = banner.getByRole('button', { name: 'Products', exact: true });
+	const search = banner.getByRole('button', { name: 'Search site' });
+	const panel = page.getByRole('dialog', { name: 'Search Allen-Bailey' });
+	const input = panel.getByRole('searchbox');
+	await expect(banner).toHaveCSS('height', '96px');
+	await expect(banner.locator('a[href="/"] svg').first()).toHaveCSS('width', '112px');
+	await page.mouse.move(1260, 650);
+	await page.mouse.wheel(0, 500);
+	await expect
+		.poll(() => banner.evaluate((node) => node.getBoundingClientRect().bottom))
+		.toBeLessThanOrEqual(0);
+	await page.mouse.wheel(0, -50);
+	await expect.poll(() => banner.evaluate((node) => node.getBoundingClientRect().top)).toBe(0);
+	await products.hover();
+	await expect(products).toHaveAttribute('aria-expanded', 'true');
+	await search.hover();
+	await expect(products).toHaveAttribute('aria-expanded', 'false');
+	await expect(panel).toBeVisible();
+	await expect
+		.poll(() =>
+			panel.evaluate((node) =>
+				node.getAnimations().some((animation) => animation.effect?.getTiming().duration === 240)
+			)
+		)
+		.toBe(true);
+	await expect.poll(() => panel.evaluate((node) => node.getBoundingClientRect().top)).toBe(96);
+	await expect(input).not.toBeFocused();
+	await page.mouse.move(1250, 800);
+	await expect(panel).not.toBeVisible();
+	await search.click();
+	await expect(input).toBeFocused();
+	await input.fill('tree');
+	await page.mouse.move(1100, 710);
+	await expect(panel.getByRole('link', { name: 'Tree Tags', exact: true })).toBeVisible();
+	await input.press('Escape');
+	await expect(search).toBeFocused();
+	await expect(panel).not.toBeVisible();
+	await search.press('Enter');
+	await expect(input).toBeFocused();
+	await expect(input).toHaveValue('');
+	await products.hover();
+	await expect(panel).not.toBeVisible();
+	await expect(products).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('related shortcuts enter in order and skip movement with reduced motion', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+	await page.getByRole('banner').getByRole('button', { name: 'Products', exact: true }).hover();
+	const panel = page.locator('[data-nav-panel]:not([inert])');
+	const labels = panel.getByRole('link', { name: 'Labels', exact: true });
+	await labels.hover();
+	const shortcuts = panel.getByRole('group', { name: 'Labels' }).getByRole('link');
+	await expect(shortcuts).toHaveCount(3);
+	const delays = () =>
+		shortcuts.evaluateAll((nodes) =>
+			nodes.flatMap((node) =>
+				node
+					.getAnimations()
+					.filter((animation) => animation.effect?.getTiming().duration === 240)
+					.map((animation) => animation.effect!.getTiming().delay)
+			)
+		);
+	expect(await delays()).toEqual([0, 38, 76]);
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await expect.poll(delays).toEqual([]);
+	await panel.getByRole('link', { name: 'Tags', exact: true }).hover();
+	await expect(
+		panel.getByRole('group', { name: 'Tags' }).getByRole('link', { name: 'Tag studio' })
+	).toBeVisible();
+	expect(
+		await panel
+			.locator('[role="group"] a')
+			.evaluateAll((nodes) => nodes.flatMap((node) => node.getAnimations()).length)
+	).toBe(0);
+});
+
 test('mega menu pairs primary links with keyboard-accessible shortcuts and a resource column', async ({
 	page
 }) => {

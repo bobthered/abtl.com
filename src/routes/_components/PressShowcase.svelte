@@ -128,7 +128,7 @@
 	aria-label="Printing highlights"
 	aria-roledescription="carousel"
 	bind:element={stage}
-	class="relative isolate flex min-h-[max(38rem,92svh)] flex-col overflow-hidden md:-mt-18 md:min-h-[max(42rem,100svh)] md:pt-18"
+	class="relative isolate flex min-h-[max(38rem,92svh)] flex-col overflow-hidden md:-mt-(--site-header-height) md:min-h-[max(42rem,100svh)] md:pt-(--site-header-height)"
 	ontouchstart={(event) => (touch = event.touches[0])}
 	ontouchend={swipe}
 >

@@ -150,7 +150,7 @@
 
 <Main id="main-content" tabindex={-1}>
 	<PressShowcase />
-	<Section id="products" variants={['surfaceAlternate']} class="scroll-mt-18">
+	<Section id="products" variants={['surfaceAlternate']}>
 		<Container class="pt-16 pb-20 lg:py-32">
 			<H2 class={headline}>Our products</H2>
 			<P class={intro}>
@@ -254,36 +254,45 @@
 						{href}
 						variants={['ghost']}
 						class={twMerge(
-							'group relative block overflow-hidden rounded-sm bg-white text-gray-950 focus-visible:outline-offset-4 dark:bg-gray-900 dark:text-white',
+							'group @container relative block overflow-hidden rounded-sm bg-slate-200 text-gray-950 focus-visible:outline-offset-4 dark:bg-gray-800 dark:text-white',
 							index >= 3 && !isExpanded && 'hidden sm:block [@media(scripting:none)]:block'
 						)}
 					>
-						<Div class="grid aspect-square place-items-center bg-slate-200 dark:bg-gray-800">
+						<Div class="mb-22 grid aspect-square place-items-center">
 							<Img
 								alt=""
 								loading="lazy"
 								src={'/images/landing/' + image + '.webp'}
-								class="size-3/5 object-contain drop-shadow-lg motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-3 motion-safe:group-focus-visible:-translate-y-3"
+								class="size-3/5 object-contain drop-shadow-lg group-hover:-translate-y-1/4 group-hover:scale-80 group-focus-visible:-translate-y-1/4 group-focus-visible:scale-80 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out @max-xs:group-hover:-translate-y-1/3 @max-xs:group-hover:scale-65 @max-xs:group-focus-visible:-translate-y-1/3 @max-xs:group-focus-visible:scale-65"
 								width={420}
 								height={420}
 							/>
 						</Div>
-						<Div class="relative z-10 min-h-22 p-5">
+						<Div
+							class="absolute inset-x-0 bottom-0 bg-white text-gray-950 group-hover:bg-cyan-950 group-hover:text-white group-focus-visible:bg-cyan-950 group-focus-visible:text-white motion-safe:transition-colors motion-safe:duration-300 dark:bg-gray-900 dark:text-white dark:group-hover:bg-cyan-950 dark:group-focus-visible:bg-cyan-950"
+						>
 							<H3
-								class="flex items-start justify-between gap-4 text-2xl font-normal tracking-tight text-gray-950 group-hover:text-white group-focus-visible:text-white dark:text-white"
+								class="flex min-h-22 items-center justify-between gap-4 px-5 text-2xl font-normal tracking-tight text-inherit dark:text-inherit"
 							>
-								{title}<ArrowRight
-									class="size-7 text-primary-700 group-hover:text-primary-300 group-focus-visible:text-primary-300 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 dark:text-primary-300"
+								{title}
+								<ArrowRight
+									class="size-7 shrink-0 text-primary-700 group-hover:text-primary-300 group-focus-visible:text-primary-300 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1 dark:text-primary-300"
 									strokeWidth={1.25}
 									aria-hidden="true"
 								/>
 							</H3>
+							<Div
+								class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-500 motion-safe:ease-out"
+							>
+								<Div class="min-h-0 overflow-hidden">
+									<Span
+										class="block px-5 pb-6 text-base leading-snug text-pretty opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:group-hover:delay-100 motion-safe:group-focus-visible:delay-100 xl:text-lg @max-xs:pb-5 @max-xs:text-sm"
+									>
+										{description}
+									</Span>
+								</Div>
+							</Div>
 						</Div>
-						<Span
-							class="absolute inset-0 bg-cyan-950 p-5 text-lg leading-snug text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:transition-opacity motion-safe:duration-300 lg:text-xl dark:bg-cyan-950"
-						>
-							{description}
-						</Span>
 					</A>
 				{/each}
 			</Div>

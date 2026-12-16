@@ -5,21 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 7032ddbdbb5d0b4a0bb2ce37c12928d65f7fd743 -->
+<!-- pending-base: 9e2fc14f31f8107a488c2b57d1167e3086217bd2 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: add a scroll-aware fixed header and three-column mega menus
+feat: align header search with mega menus and animate market details
 
-Hide the header on downward scroll and reveal it on upward scroll or when the mouse enters the top quarter of the viewport. Keep navigation visible for keyboard focus and open menus.
+Enlarge the desktop header, logo and navigation. Share the header height across page offsets, anchor scrolling and the homepage and Work heroes.
 
-Pair larger menu links with contextual shortcuts and a separate resources column. Synchronize panel resizing with slide transitions and preserve keyboard access between columns.
+Open search below the header with the menu backdrop and reveal. Preview on hover, focus on activation and restore focus on Escape. Stagger submenu shortcuts as they appear.
 
-Use the primary palette for interface accents and remove vertical button movement on hover. Update the homepage review guide, browser tests and changelog.
+Slide market descriptions into view while keeping product photos visible. Respect keyboard focus and reduced motion, and update browser coverage, the review guide and changelog.
 ```
 
 ## 2026-12-16
+
+- **feat: add a scroll-aware fixed header and three-column mega menus** (`9e2fc14`)
+  Hide the fixed header on downward scroll and restore it on upward scroll, mouse movement into the top quarter or keyboard focus. Add contextual shortcuts and resources to desktop menus, synchronize panel transitions, switch interface accents to the primary palette and remove vertical button movement on hover.
 
 - **rebuild the storefront homepage and add an interactive Work gallery** (`7032ddb`)
   Rebuild the homepage with press footage, product and market features, related articles and a contact panel. Add navigation, search and a responsive footer. Move the gallery, studio and interactive demos to Work, and support two-sided tag quotes and PNGs. Document tag geometry, regenerate imagery and update previews. Expand articles and guidance, refresh the archive, careers, account and error pages, and update tests and design notes.

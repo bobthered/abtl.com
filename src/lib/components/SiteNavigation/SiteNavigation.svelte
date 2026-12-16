@@ -28,6 +28,27 @@
 	const resourceLinks = navigation.find((item) => item.href === '/resources')?.children ?? [];
 
 	// helpers
+	const animateLink = (index: number) => (node: HTMLElement) => {
+		if (isReducedMotion) return;
+		const entrance = node.animate(
+			[
+				{ opacity: 0, translate: '-12px 0' },
+				{ opacity: 1, translate: '0 0' }
+			],
+			{
+				duration: 240,
+				delay: index * 38,
+				easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+				fill: 'backwards'
+			}
+		);
+		const finish = () => entrance.finish();
+		node.addEventListener('focus', finish);
+		return () => {
+			node.removeEventListener('focus', finish);
+			entrance.cancel();
+		};
+	};
 	const animateMenuHeight = (isMotionReduced: boolean) => (node: HTMLElement) => {
 		const content = node.firstElementChild as HTMLElement;
 		let animation: Animation | undefined;
@@ -74,7 +95,7 @@
 	const cancelClose = () => {
 		clearTimeout(closeTimer);
 	};
-	const close = () => {
+	export const close = () => {
 		cancelClose();
 		clearTimeout(childTimer);
 		activeChild = '';
@@ -204,7 +225,7 @@
 />
 <Div
 	bind:element={root}
-	class="hidden xl:block"
+	class="hidden h-full items-center xl:flex"
 	onpointerenter={cancelClose}
 	onpointerleave={scheduleClose}
 	onfocusout={handleFocusOut}
@@ -218,7 +239,7 @@
 					data-nav-trigger={index}
 					variants={['ghost']}
 					class={twMerge(
-						'gap-1 px-2 text-sm font-medium text-gray-950 hover:text-primary-600 focus:text-primary-600 dark:text-white dark:hover:text-primary-300 dark:focus:text-primary-300',
+						'gap-1 px-1.5 text-base font-medium text-gray-950 hover:text-primary-600 focus:text-primary-600 min-[85rem]:px-2 dark:text-white dark:hover:text-primary-300 dark:focus:text-primary-300',
 						activeIndex === index && 'text-primary-600 dark:text-primary-300',
 						isOverImage &&
 							'text-white hover:bg-white/15 hover:text-white focus:bg-white/15 focus:text-white focus-visible:outline-white dark:text-white dark:hover:bg-white/15 dark:hover:text-white dark:focus:bg-white/15 dark:focus:text-white'
@@ -245,7 +266,7 @@
 					data-nav-trigger={index}
 					variants={['ghost', 'navigation']}
 					class={twMerge(
-						'px-2 text-gray-950 hover:text-primary-600 dark:text-white dark:hover:text-primary-300',
+						'px-1.5 text-base text-gray-950 hover:text-primary-600 min-[85rem]:px-2 dark:text-white dark:hover:text-primary-300',
 						isOverImage &&
 							'text-white hover:text-white hover:underline focus-visible:outline-white dark:hover:text-white'
 					)}
@@ -337,10 +358,11 @@
 														class="absolute inset-y-0 right-0 w-3/5 pt-1 pr-6"
 														onpointerenter={() => clearTimeout(childTimer)}
 													>
-														{#each links as [label, href] (href)}
+														{#each links as [label, href], linkIndex (href)}
 															<A
 																variants={['ghost']}
 																class={linkClass}
+																{@attach animateLink(linkIndex)}
 																href={href.startsWith('#') ? child.href + href : href}
 																onclick={close}
 															>

@@ -94,7 +94,7 @@
 
 <Section
 	variants={['surface']}
-	class="relative isolate -mt-18 overflow-hidden bg-white pt-18 dark:bg-gray-950"
+	class="relative isolate -mt-(--site-header-height) overflow-hidden bg-white pt-(--site-header-height) dark:bg-gray-950"
 >
 	<Div class="relative flex min-h-[clamp(43rem,52vw,56rem)] items-center justify-center">
 		<Container

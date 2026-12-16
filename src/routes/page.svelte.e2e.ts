@@ -54,8 +54,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			}
 			await expect(marketLinks).toHaveCount(9);
 			await marketLinks.first().scrollIntoViewIfNeeded();
-			await marketLinks.first().focus();
-			await expect(marketLinks.first().locator('span').last()).toBeInViewport();
+			// Enter the first tile by keyboard after using the pointer on the hero.
+			await marketLinks.nth(1).focus();
+			await page.keyboard.press('Shift+Tab');
+			await expect(marketLinks.first()).toBeFocused();
+			const description = marketLinks.first().locator('span').last();
+			await expect(description).toHaveCSS('opacity', '1');
+			await expect(description).toBeInViewport();
 			const counter = page.locator('section[aria-label="Related articles"] [aria-live]');
 			await page.getByRole('button', { name: 'Next article' }).click();
 			await expect(counter).toHaveText(/02.*03/);
@@ -106,6 +111,53 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		});
 	}
 }
+
+test('market captions slide open within the tile and leave the product in view', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1280, height: 900 });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+	const card = page.locator('#markets a').first();
+	const description = card.locator('span').last();
+	await card.evaluate((node) => node.scrollIntoView({ behavior: 'instant', block: 'center' }));
+	await expect(description).toHaveCSS('opacity', '0');
+	await card.hover();
+	await expect
+		.poll(() =>
+			card.evaluate((node) =>
+				node
+					.getAnimations({ subtree: true })
+					.some(
+						(animation) =>
+							animation instanceof CSSTransition &&
+							animation.transitionProperty === 'grid-template-rows'
+					)
+			)
+		)
+		.toBe(true);
+	await expect(description).toHaveCSS('opacity', '1');
+	await card.evaluate((node) =>
+		Promise.allSettled(node.getAnimations({ subtree: true }).map((animation) => animation.finished))
+	);
+	const initial = await card.boundingBox();
+	const gap = () =>
+		card.evaluate(
+			(node) =>
+				node.querySelector('h3')!.getBoundingClientRect().top -
+				node.querySelector('img')!.getBoundingClientRect().bottom
+		);
+	expect(await gap()).toBeGreaterThan(0);
+	await page.mouse.move(1, 700);
+	await expect(description).toHaveCSS('opacity', '0');
+	expect((await card.boundingBox())!.height).toBe(initial!.height);
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 320, height: 800 });
+	await page.keyboard.press('Tab');
+	await card.focus();
+	await expect(description).toHaveCSS('opacity', '1');
+	expect(await gap()).toBeGreaterThan(0);
+});
 
 test('the press video and progress pause and resume together', async ({ page }) => {
 	await page.goto('/');
