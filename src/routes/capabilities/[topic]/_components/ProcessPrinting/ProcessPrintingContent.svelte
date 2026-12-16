@@ -136,6 +136,7 @@
 				</Div>
 			</Div>
 			<ProductStudy
+				isFullColor
 				src="/images/studies/print.webp"
 				alt="Botanical illustration printed on a fragrance tag"
 				selection={JSON.stringify([channels, isSeparated])}
@@ -206,6 +207,7 @@
 				</Div>
 			</Div>
 			<ProductStudy
+				isFullColor
 				src="/images/studies/artwork.webp"
 				alt="Color references on a print proof"
 				class="lg:col-span-3"

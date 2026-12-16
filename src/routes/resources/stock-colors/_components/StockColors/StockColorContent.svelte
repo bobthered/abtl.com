@@ -62,6 +62,7 @@
 		<StockTag class={stockColors.find((color) => color.id === id)?.className} />
 		{#if artwork}
 			<Img
+				variants={['fullColor']}
 				src={artwork}
 				alt=""
 				aria-hidden="true"
@@ -122,7 +123,7 @@
 				</Div>
 			</Div>
 			<Figure>
-				<ProductStudy src={example.image} alt={example.alt}>
+				<ProductStudy isFullColor src={example.image} alt={example.alt}>
 					<Div
 						variants={['illustration']}
 						data-illustration-surface

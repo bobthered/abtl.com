@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Imports
-	import { BentoItem, BentoMedia, Figure, ImageLightbox, Img } from '#lib/components';
+	import { BentoItem, BentoMedia, EditorialPhoto, Figure, ImageLightbox } from '#lib/components';
 	import type { ComponentProps, Snippet } from 'svelte';
 	import { twMerge } from 'tailwind-merge';
 	import { untrack } from 'svelte';
@@ -15,6 +15,7 @@
 		children?: Snippet;
 		height?: number;
 		imageClass?: string;
+		isFullColor?: boolean;
 		isPriority?: boolean;
 		onVisibilityChange?: (isVisible: boolean) => void;
 		src: string;
@@ -49,6 +50,7 @@
 		class: className = '',
 		height = 720,
 		imageClass = '',
+		isFullColor = false,
 		isPriority = false,
 		onVisibilityChange,
 		src,
@@ -72,14 +74,16 @@
 	aria-label={`Enlarge image: ${alt}`}
 	{...restProps}
 	aria-haspopup="dialog"
-	class={twMerge('w-full cursor-zoom-in', className)}
+	class={twMerge('group/photo w-full cursor-zoom-in', className)}
 	onclick={openImage}
 	onfocusin={preloadImage}
 	onpointerenter={preloadImage}
 >
 	<Figure class="relative m-0 flex h-full min-h-0 w-full flex-col gap-6">
 		<BentoMedia class={twMerge('h-full w-full flex-1', imageClass)}>
-			<Img
+			<EditorialPhoto
+				{isFullColor}
+				isInteractive
 				{src}
 				{alt}
 				{width}
@@ -87,7 +91,7 @@
 				loading={isPriority ? 'eager' : 'lazy'}
 				fetchpriority={isPriority ? 'high' : 'auto'}
 				decoding="async"
-				class="h-full w-full object-cover"
+				class="size-full"
 			/>
 		</BentoMedia>
 		{#if children}{@render children()}{/if}

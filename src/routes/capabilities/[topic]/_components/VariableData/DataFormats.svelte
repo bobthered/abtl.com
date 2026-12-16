@@ -66,9 +66,7 @@
 	aria-labelledby="variable-formats-heading"
 >
 	<Div class="grid items-center gap-4 lg:grid-cols-2">
-		<Div
-			class="order-2 rounded-sm bg-linear-to-br from-primary-100 via-gray-100 to-secondary-100 p-6 sm:p-10 lg:order-1 dark:from-primary-950 dark:via-gray-900 dark:to-secondary-950"
-		>
+		<Div class="order-2 rounded-sm bg-gray-100 p-6 sm:p-10 lg:order-1 dark:bg-gray-800">
 			<Div
 				class="relative isolate overflow-hidden rounded-sm bg-stone-50 text-gray-950 shadow-lg inset-ring-1 inset-ring-gray-950/10"
 				aria-live="polite"

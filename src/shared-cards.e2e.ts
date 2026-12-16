@@ -8,10 +8,28 @@ for (const [route, selector] of [
 		await page.setViewportSize({ width: 1440, height: 1000 });
 		await page.goto(route);
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'light', { timeout: 60000 });
-		const card = page.locator(selector).first();
-		await card.scrollIntoViewIfNeeded();
-		await expect(card).toHaveCSS('opacity', '1');
+		await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+		const isStockGallery = route === '/resources/stock-colors';
+		const cards = page.locator(selector);
 		await page.mouse.move(0, 0);
+		if (isStockGallery) {
+			// The gallery starts on a random stock. Pause it over the top padding, then pick a visible sample.
+			const gallery = page.getByRole('region', { name: 'Stock tag colors in use' });
+			await gallery.hover({ position: { x: 20, y: 5 } });
+		} else {
+			await cards.first().scrollIntoViewIfNeeded();
+		}
+		const index = isStockGallery
+			? await cards.evaluateAll((nodes) =>
+					nodes.findIndex((node) => {
+						const { left, right } = node.getBoundingClientRect();
+						return left > 0 && right < innerWidth;
+					})
+				)
+			: 0;
+		expect(index).toBeGreaterThanOrEqual(0);
+		const card = cards.nth(index);
+		await expect(card).toHaveCSS('opacity', '1');
 		const media = card.locator('[data-bento-media]').first();
 		const surface = card.locator('[data-bento-surface]');
 		const initial = (await media.boundingBox())!;
@@ -19,10 +37,12 @@ for (const [route, selector] of [
 		const restingClip = await media.evaluate((node) => getComputedStyle(node).clipPath);
 		expect(restingClip).toContain('4px');
 		await card.hover();
-		if (route === '/resources/stock-colors') {
-			// A moving marquee can carry the hovered item away; keyboard focus holds its interaction.
-			await page.keyboard.press('Tab');
-			await card.focus();
+		if (isStockGallery) {
+			await expect(media.locator('img')).toHaveCSS('filter', 'none');
+			await expect(media.locator('[data-stock-overlay]')).toHaveCount(0);
+		} else {
+			await expect(media.locator('img')).toHaveCSS('filter', 'grayscale(0)');
+			await expect(media.locator('[data-stock-overlay]')).toHaveCSS('opacity', '0');
 		}
 		await expect
 			.poll(() => media.evaluate((node) => getComputedStyle(node).clipPath))

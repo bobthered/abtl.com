@@ -91,6 +91,7 @@
 			class="relative isolate aspect-square overflow-hidden rounded-sm bg-gray-100 md:aspect-[.88] lg:aspect-square"
 		>
 			<Img
+				variants={['fullColor']}
 				bind:element={background}
 				src="/images/campaign/alps.webp"
 				loading="lazy"
@@ -99,6 +100,7 @@
 			/>
 			{#if !scene}
 				<Img
+					variants={['fullColor']}
 					src="/images/campaign/ridge.webp"
 					loading="lazy"
 					class="absolute inset-0 size-full object-cover object-center"

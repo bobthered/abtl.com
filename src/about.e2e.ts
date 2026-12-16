@@ -59,6 +59,8 @@ test('the archive opens full-size photographs and restores focus', async ({ page
 	const dialog = page.getByRole('dialog');
 	await expect(dialog).toBeVisible();
 	await expect(dialog.getByRole('img')).toHaveAttribute('src', /archive-horse-drawn-tag-wagon/);
+	await expect(dialog.getByRole('img')).toHaveCSS('filter', 'none');
+	await expect(dialog.locator('[data-stock-overlay]')).toHaveCount(0);
 	await page.keyboard.press('Escape');
 	await expect(image).toBeFocused();
 });

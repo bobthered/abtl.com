@@ -31,8 +31,7 @@
 
 	// consts
 	const controlId = $props.id();
-	const shippingArtworkClass =
-		'overflow-hidden rounded-sm bg-gradient-to-br from-primary-50 via-gray-100 to-secondary-50 dark:from-primary-950 dark:via-gray-900 dark:to-secondary-950';
+	const shippingArtworkClass = 'overflow-hidden rounded-sm bg-gray-100 dark:bg-gray-800';
 
 	// $props()
 	let { introduction, isStandalone = false }: { introduction: Snippet; isStandalone?: boolean } =

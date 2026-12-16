@@ -442,6 +442,17 @@ test('mega menu runs reveal and real horizontal panel transitions', async ({ pag
 	const navigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
 	await navigation.getByRole('button', { name: 'Products', exact: true }).hover();
 	const menu = page.locator('#desktop-subnavigation');
+	// A new height measurement can cancel an earlier animation as the panel settles.
+	const waitForMenu = () =>
+		expect
+			.poll(() =>
+				menu.evaluate((node) =>
+					node
+						.getAnimations({ subtree: true })
+						.some((animation) => animation.playState === 'running')
+				)
+			)
+			.toBe(false);
 	await expect(menu).toBeVisible();
 	expect(
 		await menu.evaluate((node) =>
@@ -456,9 +467,7 @@ test('mega menu runs reveal and real horizontal panel transitions', async ({ pag
 				)
 		)
 	).toBe(true);
-	await menu.evaluate(async (node) => {
-		await Promise.all(node.getAnimations({ subtree: true }).map((animation) => animation.finished));
-	});
+	await waitForMenu();
 	await navigation.getByRole('button', { name: 'Resources', exact: true }).hover();
 	const incoming = page.locator('[data-nav-panel]:not([inert])');
 	const getTravel = async () =>
@@ -475,20 +484,19 @@ test('mega menu runs reveal and real horizontal panel transitions', async ({ pag
 		});
 	await expect.poll(getTravel).toEqual({ start: 96, end: 0 });
 	await expect(page.locator('[data-nav-panel][inert]')).toContainText('Manifold tags');
-	await menu.evaluate(async (node) => {
-		await Promise.all(node.getAnimations({ subtree: true }).map((animation) => animation.finished));
-	});
+	await waitForMenu();
 	await navigation.getByRole('button', { name: 'Products', exact: true }).hover();
 	await expect.poll(getTravel).toEqual({ start: -96, end: 0 });
-	await menu.evaluate(async (node) => {
-		await Promise.all(node.getAnimations({ subtree: true }).map((animation) => animation.finished));
-	});
+	await waitForMenu();
 	await page.mouse.move(20, 700);
+	// The default polling delay can skip the entire 240 ms exit.
 	await expect
-		.poll(() =>
-			menu.evaluate((node) =>
-				node.getAnimations().some((animation) => animation.effect?.getTiming().duration === 240)
-			)
+		.poll(
+			() =>
+				menu.evaluate((node) =>
+					node.getAnimations().some((animation) => animation.effect?.getTiming().duration === 240)
+				),
+			{ intervals: [40] }
 		)
 		.toBe(true);
 	await expect(menu).not.toBeVisible();

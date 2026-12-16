@@ -22,7 +22,7 @@
 	};
 
 	// $state
-	let columns = $state(Array.from({ length: columnCount }, () => stockColors));
+	let columns = $state(Array.from({ length: columnCount }, () => [...stockColors]));
 	let element = $state<HTMLDivElement | null>(null);
 	let isReady = $state(false);
 

@@ -124,6 +124,7 @@
 		</Button>
 		<Div class="relative flex max-w-full flex-col items-center gap-4" data-lightbox-content>
 			<Img
+				variants={['fullColor']}
 				{src}
 				{alt}
 				width="960"

@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from '@playwright/test';
+import { stockColors } from '../lib/data/stockColors';
 
 // Resolve the computed colors through the browser, including OKLCH and translucent layers.
 const contrast = (control: Locator) =>
@@ -23,6 +24,12 @@ const contrast = (control: Locator) =>
 		const fg = luminance();
 		return (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
 	});
+
+const tintOpacity = (photo: Locator) =>
+	photo
+		.locator('..')
+		.locator('[data-stock-overlay]')
+		.evaluate((node) => getComputedStyle(node).opacity);
 
 for (const colorScheme of ['light', 'dark'] as const) {
 	for (const width of [390, 1280]) {
@@ -58,9 +65,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await marketLinks.nth(1).focus();
 			await page.keyboard.press('Shift+Tab');
 			await expect(marketLinks.first()).toBeFocused();
-			const description = marketLinks.first().locator('span').last();
-			await expect(description).toHaveCSS('opacity', '1');
-			await expect(description).toBeInViewport();
+			const photo = marketLinks.first().locator('img');
+			await expect(photo).toHaveCSS('filter', /grayscale\(0\)/);
+			await expect.poll(() => tintOpacity(photo)).toBe('0');
+			await expect(photo).toHaveCSS('transition-duration', '0s');
+			await expect(photo).toBeInViewport();
 			const counter = page.locator('section[aria-label="Related articles"] [aria-live]');
 			await page.getByRole('button', { name: 'Next article' }).click();
 			await expect(counter).toHaveText(/02.*03/);
@@ -112,51 +121,132 @@ for (const colorScheme of ['light', 'dark'] as const) {
 	}
 }
 
-test('market captions slide open within the tile and leave the product in view', async ({
+test('market photos reveal their original colors without moving the product or caption', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
-	const card = page.locator('#markets a').first();
-	const description = card.locator('span').last();
+	const cards = page.locator('#markets a');
+	const card = cards.first();
 	await card.evaluate((node) => node.scrollIntoView({ behavior: 'instant', block: 'center' }));
-	await expect(description).toHaveCSS('opacity', '0');
-	await card.hover();
+	await expect(card).toHaveAttribute('data-scroll-reveal-state', 'complete');
+	// The shared reveal marks a card complete when its entrance starts.
+	await card.evaluate(async (node) => {
+		await Promise.allSettled(node.getAnimations().map((animation) => animation.finished));
+		node.scrollIntoView({ behavior: 'instant', block: 'center' });
+	});
+	await expect(cards.locator('img')).toHaveCount(9);
+	const layout = () =>
+		card.evaluate((node) =>
+			[node, ...node.querySelectorAll('img, h3, span')].map((item) =>
+				item.getBoundingClientRect().toJSON()
+			)
+		);
+	const initial = await layout();
+	const photo = card.locator('img');
+	await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
+	expect(await tintOpacity(photo)).toBe('0.7');
+	const box = (await card.boundingBox())!;
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await expect(photo).toHaveAttribute('src', '/images/landing/can.webp');
 	await expect
 		.poll(() =>
-			card.evaluate((node) =>
+			photo.evaluate((node) =>
 				node
-					.getAnimations({ subtree: true })
+					.getAnimations()
 					.some(
 						(animation) =>
-							animation instanceof CSSTransition &&
-							animation.transitionProperty === 'grid-template-rows'
+							animation instanceof CSSTransition && animation.transitionProperty === 'filter'
 					)
 			)
 		)
 		.toBe(true);
-	await expect(description).toHaveCSS('opacity', '1');
-	await card.evaluate((node) =>
-		Promise.allSettled(node.getAnimations({ subtree: true }).map((animation) => animation.finished))
-	);
-	const initial = await card.boundingBox();
-	const gap = () =>
-		card.evaluate(
-			(node) =>
-				node.querySelector('h3')!.getBoundingClientRect().top -
-				node.querySelector('img')!.getBoundingClientRect().bottom
-		);
-	expect(await gap()).toBeGreaterThan(0);
+	await expect(photo).toHaveCSS('filter', /grayscale\(0\)/);
+	await expect.poll(() => tintOpacity(photo)).toBe('0');
+	expect(await layout()).toEqual(initial);
 	await page.mouse.move(1, 700);
-	await expect(description).toHaveCSS('opacity', '0');
-	expect((await card.boundingBox())!.height).toBe(initial!.height);
+	await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
+	await expect.poll(() => tintOpacity(photo)).toBe('0.7');
+	expect(await layout()).toEqual(initial);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await page.setViewportSize({ width: 320, height: 800 });
-	await page.keyboard.press('Tab');
-	await card.focus();
-	await expect(description).toHaveCSS('opacity', '1');
-	expect(await gap()).toBeGreaterThan(0);
+	for (const tile of await cards.all()) {
+		await tile.hover();
+		const scene = tile.locator('img');
+		await expect(scene).toHaveCSS('filter', /grayscale\(0\)/);
+		await expect.poll(() => tintOpacity(scene)).toBe('0');
+		await expect(scene).toHaveCSS('transition-duration', '0s');
+		expect(await scene.evaluate((node) => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(
+			0
+		);
+	}
+});
+
+test('all 21 stock colors appear as rectangular overlays on monochrome photos', async ({
+	page
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+	const colors = new Set<string>();
+	for (const stock of ['yellow', 'blue-dark', 'red']) {
+		const media = page.locator('#showcase :is(img,video)');
+		await expect(media).toHaveCSS('filter', 'grayscale(1)');
+		const overlay = page.locator('#showcase [data-stock-overlay]');
+		await expect(overlay).toHaveAttribute('data-stock-overlay', stock);
+		await expect(overlay).toHaveCSS(
+			'height',
+			await media.evaluate((node) => getComputedStyle(node).height)
+		);
+		await expect(page.locator('main [data-stock-overlay] svg')).toHaveCount(0);
+		for (const { id, className } of await page
+			.locator('main [data-stock-overlay]')
+			.evaluateAll((nodes) =>
+				nodes.map((node) => ({
+					id: node.getAttribute('data-stock-overlay')!,
+					className: node.getAttribute('class')!
+				}))
+			)) {
+			expect(className.split(' ')).toContain(
+				stockColors.find((color) => color.id === id)?.className
+			);
+			colors.add(id);
+		}
+		await page.getByRole('button', { name: 'Next highlight' }).click();
+	}
+	expect(colors).toEqual(new Set(stockColors.map((stock) => stock.id)));
+});
+
+test('related articles reveal color on hover and immediately on reduced-motion keyboard focus', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1280, height: 900 });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+	const links = page.locator('section[aria-label="Related articles"] a');
+	const link = links.first();
+	const overlay = link.locator('[data-stock-overlay]');
+	const photo = link.locator('img');
+	await expect(overlay).toHaveCSS('opacity', '0.7');
+	await expect(photo).toHaveCSS('filter', 'grayscale(1)');
+	await link.hover();
+	await expect(overlay).toHaveCSS('opacity', '0');
+	await expect(photo).toHaveCSS('filter', 'grayscale(0)');
+	await expect(overlay).toHaveCSS('transition-duration', '0.5s');
+	await page.mouse.move(0, 500);
+	await expect(overlay).toHaveCSS('opacity', '0.7');
+	await expect(photo).toHaveCSS('filter', 'grayscale(1)');
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await links.nth(1).focus();
+	await page.keyboard.press('Shift+Tab');
+	await expect(link).toBeFocused();
+	await expect(overlay).toHaveCSS('opacity', '0');
+	await expect(photo).toHaveCSS('filter', 'grayscale(0)');
+	await expect(overlay).toHaveCSS('transition-duration', '0s');
+	await expect(links.last().locator('[data-stock-overlay]')).toHaveAttribute(
+		'data-stock-overlay',
+		(await overlay.getAttribute('data-stock-overlay'))!
+	);
 });
 
 test('the press video and progress pause and resume together', async ({ page }) => {

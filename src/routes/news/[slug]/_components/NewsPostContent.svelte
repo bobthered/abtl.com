@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Imports
-	import { A, Div, H1, Img, P, Span, Time } from '#lib/components';
+	import { A, Div, EditorialPhoto, H1, P, Span, Time } from '#lib/components';
 	import type { NewsPost } from '#lib/data/news.js';
 
 	// $props()
@@ -23,11 +23,7 @@
 				{post.publishedAt.slice(0, 10)}
 			</Time>{/if}
 	</Div>
-	<Img
-		src={post.image}
-		alt={post.alt}
-		class="my-12 aspect-video w-full rounded-sm object-cover lg:aspect-2/1"
-	/>
+	<EditorialPhoto src={post.image} alt={post.alt} class="my-12 aspect-video w-full lg:aspect-2/1" />
 	<Div class="mx-auto max-w-2xl">
 		{#each post.body as paragraph, index (index)}<P class="mt-6 text-lg leading-relaxed">
 				{paragraph}

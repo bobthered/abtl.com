@@ -5,21 +5,26 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 9e2fc14f31f8107a488c2b57d1167e3086217bd2 -->
+<!-- pending-base: 3df9520be2018019b2e96cdc18092bda73786f24 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: align header search with mega menus and animate market details
+feat: reveal full-color photos on hover and keyboard focus
 
-Enlarge the desktop header, logo and navigation. Share the header height across page offsets, anchor scrolling and the homepage and Work heroes.
+Pair grayscale editorial photography and video with rectangular overlays drawn from all 21 stock colors. Use bold headings, monochrome logos, neutral surfaces and teal controls in light and dark modes.
 
-Open search below the header with the menu backdrop and reveal. Preview on hover, focus on activation and restore focus on Escape. Stagger submenu shortcuts as they appear.
+Fade the bands away as interactive photos return to full color across the homepage, newsroom, galleries and print studies. Remove the extra Work card graphics, keep all nine market captions visible and respect reduced motion.
 
-Slide market descriptions into view while keeping product photos visible. Respect keyboard focus and reduced motion, and update browser coverage, the review guide and changelog.
+Show enlarged images, stock samples, proofs, attachments, design tools and order previews in their original colors.
+
+Update appearance settings, review notes and the changelog. Add browser coverage for overlays, color transitions and product previews, and stabilize animation checks for the mega menu and stock sample gallery.
 ```
 
 ## 2026-12-16
+
+- **feat: align header search with mega menus and animate market details** (`3df9520`)
+  Enlarge the desktop header and logo, align hero and anchor offsets and open search below the header. Stagger submenu links and introduce sliding market captions with reduced-motion and keyboard support.
 
 - **feat: add a scroll-aware fixed header and three-column mega menus** (`9e2fc14`)
   Hide the fixed header on downward scroll and restore it on upward scroll, mouse movement into the top quarter or keyboard focus. Add contextual shortcuts and resources to desktop menus, synchronize panel transitions, switch interface accents to the primary palette and remove vertical button movement on hover.

@@ -140,6 +140,7 @@
 										aria-hidden="true"
 									>
 										<Img
+											variants={['fullColor']}
 											alt=""
 											class="size-full rounded-sm object-cover"
 											src={order.product.format === 'label'

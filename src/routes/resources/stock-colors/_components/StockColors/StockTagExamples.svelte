@@ -17,6 +17,7 @@
 >
 	{#snippet renderItem(example, isDuplicate)}
 		<LightboxImage
+			isFullColor
 			surface="neutral"
 			class="w-80 shrink-0 p-6 sm:w-96"
 			data-stock-photo-color={example.id}

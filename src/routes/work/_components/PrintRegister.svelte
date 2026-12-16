@@ -163,6 +163,7 @@
 				</Div>
 				{#key design}
 					<Img
+						variants={['fullColor']}
 						bind:element={artwork}
 						loading="lazy"
 						class={twMerge(

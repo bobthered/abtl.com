@@ -6,6 +6,7 @@
 		Container,
 		Dialog,
 		Div,
+		EditorialPhoto,
 		H2,
 		H3,
 		Img,
@@ -14,6 +15,7 @@
 		P,
 		Section,
 		Span,
+		StockColorOverlay,
 		Textarea
 	} from '#lib/components';
 	import { ArrowLeft, ArrowRight, Mail, X } from '#lib/icons';
@@ -30,66 +32,43 @@
 		warehouse: 'studies/storage'
 	};
 	const articles = visibleNewsPosts.slice(0, 3);
+	const articleStocks = ['orange', 'fluorescent-green', 'ivory'] as const;
 	const headline =
-		'border-b border-gray-300 pb-7 text-lg font-medium tracking-tight text-primary-700 dark:border-gray-700 dark:text-primary-300';
+		'border-b border-gray-300 pb-6 text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl dark:border-gray-700 dark:text-white';
 	const intro =
 		'mt-9 max-w-2xl text-xl leading-snug tracking-tight text-gray-900 md:text-2xl dark:text-gray-100';
 	const markets = [
-		[
-			'Beverage',
-			'can',
-			'/markets/beverage',
-			'From a cold can to a wine bottle, match the label to the surface, the filling line and the time it spends on ice.'
-		],
+		['Beverage', 'can', '/markets/beverage', 'Can labels, bottle labels and growler tags'],
 		[
 			'Merchandise',
 			'sweater',
 			'/markets/merchandise-tags',
-			'Put a size, price and barcode where shoppers can find them. Compare stock colors and choose a tie that suits the fabric.'
+			'Hang tags for pricing, sizing and barcodes'
 		],
-		[
-			'Hospitality',
-			'case',
-			'/markets/hospitality',
-			'Pair a luggage tag with a matching claim check, mark a valet key or let a guest request a quiet morning.'
-		],
-		[
-			'Industrial',
-			'bin',
-			'/markets/industrial-manufacturing',
-			'Follow a part from the shop floor to the shipping dock. Plan the writing area, numbering and attachment together.'
-		],
-		[
-			'Healthcare',
-			'health',
-			'/markets/healthcare',
-			'Identify equipment, supplies and storage locations. Reserve a clear space for the code your team scans.'
-		],
+		['Hospitality', 'case', '/markets/hospitality', 'Luggage tags, valet tickets and claim checks'],
+		['Industrial', 'bin', '/markets/industrial-manufacturing', 'Parts tags and inventory labels'],
+		['Healthcare', 'health', '/markets/healthcare', 'Labels for equipment and supplies'],
 		[
 			'Fire suppression',
 			'fire',
 			'/markets/fire-suppression',
-			'Keep inspection dates and service records with the equipment. Explore write-on tags, collars and adhesive records.'
+			'Inspection tags, service labels and collars'
 		],
-		[
-			'Shellfish',
-			'oysters',
-			'/markets/shellfish',
-			'Keep harvest details with each shipment. Compare single tags, pinfed forms and sheets for laser printing.'
-		],
-		[
-			'Tree farms',
-			'tree',
-			'/markets/tree-tags',
-			'Mark varieties, prices and inventory in the field. Compare stock options and see how a tie fits around the branch.'
-		],
-		[
-			'Designers',
-			'colors',
-			'/resources/artwork',
-			'Plan bleeds, choose colors and leave room for the hole and patch. Check your artwork before sending the file.'
-		]
+		['Shellfish', 'oysters', '/markets/shellfish', 'Harvest tags for shellfish shipments'],
+		['Tree farms', 'tree', '/markets/tree-tags', 'Tree tags for varieties, sizes and inventory'],
+		['Designers', 'colors', '/resources/artwork', 'Artwork, color and print preparation']
 	];
+	const marketStocks = [
+		'blue-light',
+		'fluorescent-pink',
+		'buff',
+		'gray',
+		'white',
+		'fluorescent-red',
+		'salmon',
+		'green-dark',
+		'fluorescent-yellow'
+	] as const;
 	const products = [
 		[
 			'Labels',
@@ -116,6 +95,7 @@
 			'Match the tie to the job, from soft cotton on a garment to a loop of elastic around a bottle neck.'
 		]
 	];
+	const productStocks = ['fluorescent-orange', 'pink', 'green-light', 'lilac'] as const;
 
 	// helpers
 	const move = (step: number) => {
@@ -165,7 +145,7 @@
 								0{index + 1}
 							</Span>
 							<H3
-								class="mt-2 text-4xl leading-tight font-medium tracking-tight text-gray-950 lg:text-6xl dark:text-white"
+								class="mt-2 text-4xl leading-tight font-bold tracking-tight text-gray-950 lg:text-6xl dark:text-white"
 							>
 								{title}
 							</H3>
@@ -175,17 +155,21 @@
 							variants={['ghost']}
 							aria-label={'Explore ' + title}
 							class={twMerge(
-								'group relative grid aspect-square w-full place-items-center overflow-hidden rounded-sm bg-slate-100 md:row-span-2 md:row-start-1 dark:bg-gray-800',
+								'group/photo block aspect-square w-full overflow-hidden rounded-sm bg-gray-100 md:row-span-2 md:row-start-1 dark:bg-gray-800',
 								index % 2 === 1 ? 'md:col-start-1' : 'md:col-start-2'
 							)}
 						>
-							<Img
+							<EditorialPhoto
 								alt=""
 								width={640}
 								height={640}
 								loading="lazy"
 								src={'/images/landing/' + image + '.webp'}
-								class="size-3/4 object-contain drop-shadow-xl motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:-translate-y-2 motion-safe:group-focus-visible:-translate-y-2"
+								color={productStocks[index]}
+								isInteractive
+								class="grid size-full place-items-center"
+								imageClass="size-3/4 object-contain drop-shadow-xl"
+								overlayClass="w-2/5 mix-blend-multiply dark:mix-blend-hard-light"
 							/>
 						</A>
 						<Div
@@ -200,7 +184,7 @@
 							<A
 								{href}
 								aria-label={'Learn more about ' + title}
-								variants={['button.base', 'button.variant.aqua']}
+								variants={['button.base']}
 								class="mt-7"
 							>
 								Learn more
@@ -217,7 +201,7 @@
 				class="grid gap-4 border-y border-gray-300 py-12 md:grid-cols-[2.4fr_1fr] lg:py-24 dark:border-gray-700"
 			>
 				<P
-					class="max-w-4xl text-3xl leading-tight font-light tracking-tight text-cyan-950 md:pr-10 lg:text-5xl xl:text-[3.375rem] dark:text-cyan-100"
+					class="max-w-4xl text-3xl leading-tight font-medium tracking-tight text-gray-950 md:pr-10 lg:text-5xl xl:text-[3.375rem] dark:text-white"
 				>
 					&ldquo;Our guests hand us a suitcase and get a little slip of paper. At the end of a long
 					trip, those two numbers need to match at a glance.&rdquo;
@@ -230,7 +214,7 @@
 					<A
 						href="/work"
 						variants={['ghost']}
-						class="group mt-5 inline-flex min-h-11 items-center gap-3 text-lg text-gray-950 hover:underline dark:text-white dark:hover:text-cyan-200"
+						class="group mt-5 inline-flex min-h-11 items-center gap-3 text-lg text-gray-950 hover:underline dark:text-white dark:hover:text-primary-200"
 					>
 						See our work<ArrowRight
 							aria-hidden="true"
@@ -254,50 +238,43 @@
 						{href}
 						variants={['ghost']}
 						class={twMerge(
-							'group @container relative block overflow-hidden rounded-sm bg-slate-200 text-gray-950 focus-visible:outline-offset-4 dark:bg-gray-800 dark:text-white',
+							'group group/photo block overflow-hidden rounded-sm bg-white text-gray-950 focus-visible:outline-offset-4 dark:bg-gray-900 dark:text-white',
 							index >= 3 && !isExpanded && 'hidden sm:block [@media(scripting:none)]:block'
 						)}
 					>
-						<Div class="mb-22 grid aspect-square place-items-center">
-							<Img
-								alt=""
-								loading="lazy"
-								src={'/images/landing/' + image + '.webp'}
-								class="size-3/5 object-contain drop-shadow-lg group-hover:-translate-y-1/4 group-hover:scale-80 group-focus-visible:-translate-y-1/4 group-focus-visible:scale-80 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out @max-xs:group-hover:-translate-y-1/3 @max-xs:group-hover:scale-65 @max-xs:group-focus-visible:-translate-y-1/3 @max-xs:group-focus-visible:scale-65"
-								width={420}
-								height={420}
-							/>
-						</Div>
-						<Div
-							class="absolute inset-x-0 bottom-0 bg-white text-gray-950 group-hover:bg-cyan-950 group-hover:text-white group-focus-visible:bg-cyan-950 group-focus-visible:text-white motion-safe:transition-colors motion-safe:duration-300 dark:bg-gray-900 dark:text-white dark:group-hover:bg-cyan-950 dark:group-focus-visible:bg-cyan-950"
-						>
+						<EditorialPhoto
+							alt=""
+							loading="lazy"
+							src={'/images/landing/' + image + '.webp'}
+							width={420}
+							height={420}
+							color={marketStocks[index]}
+							isInteractive
+							class="grid aspect-square place-items-center bg-gray-200 dark:bg-gray-800"
+							imageClass="size-3/5 object-contain drop-shadow-lg"
+							overlayClass="w-2/5"
+						/>
+						<Div class="p-5 lg:pb-6">
 							<H3
-								class="flex min-h-22 items-center justify-between gap-4 px-5 text-2xl font-normal tracking-tight text-inherit dark:text-inherit"
+								class="flex items-center justify-between gap-4 text-2xl font-bold tracking-tight text-gray-950 dark:text-white"
 							>
 								{title}
 								<ArrowRight
-									class="size-7 shrink-0 text-primary-700 group-hover:text-primary-300 group-focus-visible:text-primary-300 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1 dark:text-primary-300"
+									class="size-7 shrink-0 text-primary-700 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1 dark:text-primary-300"
 									strokeWidth={1.25}
 									aria-hidden="true"
 								/>
 							</H3>
-							<Div
-								class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-500 motion-safe:ease-out"
+							<Span
+								class="mt-1 block text-sm leading-snug text-pretty text-gray-600 dark:text-gray-300"
 							>
-								<Div class="min-h-0 overflow-hidden">
-									<Span
-										class="block px-5 pb-6 text-base leading-snug text-pretty opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:group-hover:delay-100 motion-safe:group-focus-visible:delay-100 xl:text-lg @max-xs:pb-5 @max-xs:text-sm"
-									>
-										{description}
-									</Span>
-								</Div>
-							</Div>
+								{description}
+							</Span>
 						</Div>
 					</A>
 				{/each}
 			</Div>
 			<Button
-				variants={['aqua']}
 				aria-expanded={isExpanded}
 				class="mt-10 sm:hidden [@media(scripting:none)]:hidden"
 				onclick={() => (isExpanded = !isExpanded)}
@@ -318,17 +295,19 @@
 			width={1774}
 			height={887}
 		/>
+		<StockColorOverlay color="brown" class="right-1/4 -z-10 w-1/12" />
+		<StockColorOverlay color="manila" class="right-0 -z-10 w-1/4" />
 		<Div
 			aria-hidden="true"
 			class="absolute inset-0 -z-10 bg-linear-to-tr from-black/85 via-black/30 to-transparent"
 		/>
 		<Container class="w-full py-16 lg:py-24">
 			<H2
-				class="max-w-xl text-4xl leading-tight font-normal tracking-tight text-balance text-white lg:text-6xl dark:text-white"
+				class="max-w-xl text-4xl leading-tight font-bold tracking-tight text-balance text-white lg:text-6xl dark:text-white"
 			>
 				From a nursery in 1911 to our print floor today.
 			</H2>
-			<A href="/about" variants={['button.base', 'button.variant.aqua']} class="mt-9">About us</A>
+			<A href="/about" variants={['button.base']} class="mt-9">About us</A>
 		</Container>
 	</Section>
 	{#if articles.length}
@@ -353,20 +332,22 @@
 								aria-hidden={i === articles.length || undefined}
 								tabindex={i === articles.length ? -1 : undefined}
 								class={twMerge(
-									'group block w-full shrink-0 rounded-sm focus-visible:-outline-offset-2 md:w-[47%]',
+									'group group/photo block w-full shrink-0 rounded-sm focus-visible:-outline-offset-2 md:w-[47%]',
 									i === articles.length ? 'hidden md:block' : 'snap-start'
 								)}
 							>
-								<Img
+								<EditorialPhoto
 									src={articlePhotos[post.id]
 										? '/images/' + articlePhotos[post.id] + '.webp'
 										: post.image}
 									alt=""
 									loading="lazy"
-									class="aspect-3/2 w-full rounded-sm object-cover"
+									color={articleStocks[i % articles.length]}
+									isInteractive
+									class="aspect-3/2 w-full"
 								/>
 								<H3
-									class="mt-6 text-xl leading-tight font-medium tracking-tight text-gray-950 group-hover:underline md:text-2xl dark:text-white"
+									class="mt-6 text-xl leading-tight font-medium tracking-tight text-gray-950 group-hover:underline group-focus-visible:underline md:text-2xl dark:text-white"
 								>
 									{post.title}
 								</H3>
@@ -418,19 +399,19 @@
 			</Container>
 		</Section>
 	{/if}
-	<Section variants={['surface']} class="bg-cyan-950 dark:bg-gray-800">
+	<Section variants={['surface']} class="bg-black dark:bg-black">
 		<Container
 			class="flex flex-col items-start justify-between gap-4 pt-16 pb-28 md:flex-row lg:pb-40"
 		>
 			<H2
-				class="max-w-xl text-4xl leading-tight font-normal tracking-tight text-white lg:text-6xl dark:text-white"
+				class="max-w-xl text-4xl leading-tight font-bold tracking-tight text-white lg:text-6xl dark:text-white"
 			>
-				What are you printing?<Span class="block text-cyan-200">Let's talk.</Span>
+				What are you printing?<Span class="block text-secondary-500">Let's talk.</Span>
 			</H2>
 			<A
 				href="/contact"
 				variants={['button.base', 'button.variant.neutral-outline']}
-				class="mt-5 text-white inset-ring-white/70 hover:bg-white hover:text-cyan-950 focus:bg-white focus:text-cyan-950 md:mt-0 dark:text-white dark:inset-ring-white/60 dark:hover:bg-white dark:hover:text-gray-950 dark:focus:bg-white dark:focus:text-gray-950"
+				class="mt-5 text-white inset-ring-white/70 hover:bg-white hover:text-gray-950 focus:bg-white focus:text-gray-950 md:mt-0 dark:text-white dark:inset-ring-white/60 dark:hover:bg-white dark:hover:text-gray-950 dark:focus:bg-white dark:focus:text-gray-950"
 			>
 				Contact us
 			</A>
@@ -439,7 +420,7 @@
 	<A
 		data-scroll-reveal="off"
 		href="/contact#contact-inquiry"
-		variants={['button.base', 'button.variant.ocean']}
+		variants={['button.base', 'button.variant.primary-bright']}
 		aria-label="Leave us a message"
 		aria-haspopup="dialog"
 		onclick={(event) => {
@@ -484,7 +465,7 @@
 	/>
 	<Div class="mt-5 flex flex-wrap items-center gap-4">
 		<Button
-			variants={['ocean']}
+			variants={['primary-bright']}
 			onclick={() => goto('/contact#contact-inquiry', { state: { inquiryDraft: message } })}
 		>
 			Continue to contact<ArrowRight class="size-4" aria-hidden="true" />

@@ -1,5 +1,33 @@
 import { expect, test } from '@playwright/test';
 
+for (const [path, selector] of [
+	['/', '#products a:has(img)'],
+	['/about', 'main button:has(img)'],
+	['/news', 'main a:has(img)'],
+	['/work', '#collection a:has(img)'],
+	['/markets/beverage', '[data-product-study] button[aria-label="Inspect print"]']
+]) {
+	test('interactive photography reveals original colors on ' + path, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+		await page.goto(path);
+		await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+		const control = page.locator(selector).first();
+		const area = path === '/markets/beverage' ? control.locator('..') : control;
+		const photo = area.locator('img').first();
+		const overlay = area.locator('[data-stock-overlay]').first();
+		await control.scrollIntoViewIfNeeded();
+		await page.mouse.move(1, 1);
+		await expect(overlay).toHaveCSS('opacity', '0.7');
+		await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
+		await control.hover();
+		await expect(overlay).toHaveCSS('opacity', '0');
+		await expect(photo).toHaveCSS('filter', /grayscale\(0\)/);
+		await page.mouse.move(1, 1);
+		await expect(overlay).toHaveCSS('opacity', '0.7');
+		await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
+	});
+}
+
 for (const colorScheme of ['light', 'dark'] as const) {
 	test('neutral homepage surfaces in both palettes in ' + colorScheme, async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
@@ -38,7 +66,7 @@ test('site themes switch through a footer dialog and persist across routes', asy
 	await page.goto('/about');
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'monochrome');
 	const photo = page.locator('main img').first();
-	await expect(photo).toHaveCSS('filter', 'none');
+	await expect(photo).toHaveCSS('filter', 'grayscale(1)');
 	await page.getByRole('button', { name: 'Appearance', exact: true }).click();
 	await page.getByRole('radio', { name: 'Standard' }).check();
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
@@ -111,7 +139,7 @@ for (const path of [
 	'/capabilities/attachments',
 	'/capabilities/full-color-printing'
 ]) {
-	test(`B preserves brand and product colors at ${path}`, async ({ page }) => {
+	test(`Switching accents preserves product colors at ${path}`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
 		await page.goto(path);
 		const trigger = page.getByRole('button', { name: 'Appearance', exact: true });
@@ -154,15 +182,22 @@ for (const path of [
 			expect(before.patches.length).toBeGreaterThan(0);
 			expect(before.materials.length).toBeGreaterThan(5);
 		}
+		const checkPhotos = async () => {
+			await expect(page.locator('[data-content-title] img')).toHaveCSS('filter', 'grayscale(1)');
+			const samples = page.locator('[data-content-body] img, main canvas');
+			await expect(samples.first()).toBeAttached();
+			expect(
+				await samples.evaluateAll((nodes) =>
+					nodes.every((node) => getComputedStyle(node).filter === 'none')
+				)
+			).toBe(true);
+		};
+		await checkPhotos();
 		await trigger.click();
 		await page.getByRole('radio', { name: 'Monochrome' }).check();
 		await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'monochrome');
 		expect(await capture()).toEqual(before);
-		expect(
-			await page
-				.locator('main canvas, main img')
-				.evaluateAll((nodes) => nodes.every((node) => getComputedStyle(node).filter === 'none'))
-		).toBe(true);
+		await checkPhotos();
 	});
 }
 

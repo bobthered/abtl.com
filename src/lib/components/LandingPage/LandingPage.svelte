@@ -4,10 +4,10 @@
 		A,
 		Container,
 		Div,
+		EditorialPhoto,
 		H1,
 		H2,
 		H3,
-		Img,
 		Main,
 		Nav,
 		P,
@@ -58,11 +58,13 @@
 			</Container>
 			{#if !content.examples}
 				<Container class="pb-12 lg:pb-20">
-					<Img
+					<EditorialPhoto
 						src={content.image}
 						alt=""
 						fetchpriority="high"
-						class="h-72 w-full rounded-sm object-cover object-[50%_15%] md:h-[45svh]"
+						class="h-72 w-full md:h-[45svh]"
+						imageClass="object-[50%_15%]"
+						overlayClass="left-[12%] w-1/4"
 					/>
 				</Container>
 			{/if}
@@ -120,11 +122,12 @@
 		</Section>
 		<Section variants={['surface']}>
 			<Container class="grid items-center gap-4 py-14 md:grid-cols-2 lg:py-20">
-				{#if content.examples}<Img
+				{#if content.examples}<EditorialPhoto
 						src={content.image}
 						loading="lazy"
 						alt=""
-						class="aspect-5/3 w-full rounded-sm object-cover object-[50%_15%]"
+						class="aspect-5/3 w-full"
+						imageClass="object-[50%_15%]"
 					/>
 				{:else}<H2 class="text-4xl tracking-tight md:pr-12 lg:text-6xl">
 						{content.detailTitle}

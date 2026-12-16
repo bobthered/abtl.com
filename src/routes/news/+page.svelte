@@ -1,6 +1,17 @@
 <script lang="ts">
 	// Imports
-	import { A, Container, Div, H1, H2, Img, Main, P, Section, Span } from '#lib/components';
+	import {
+		A,
+		Container,
+		Div,
+		EditorialPhoto,
+		H1,
+		H2,
+		Main,
+		P,
+		Section,
+		Span
+	} from '#lib/components';
 	import type { PageProps } from './$types';
 
 	// $props()
@@ -22,12 +33,13 @@
 				<A
 					variants={['ghost']}
 					href={`/news/${post.id}`}
-					class="group grid items-center gap-4 border-t border-gray-200 py-8 text-left md:grid-cols-12 dark:border-gray-700"
+					class="group group/photo grid items-center gap-4 border-t border-gray-200 py-8 text-left md:grid-cols-12 dark:border-gray-700"
 				>
-					<Img
+					<EditorialPhoto
+						isInteractive
 						src={post.image}
 						alt={post.alt}
-						class="aspect-video w-full rounded-sm object-cover md:col-span-4"
+						class="aspect-video w-full md:col-span-4"
 						loading={index === 0 ? 'eager' : 'lazy'}
 					/>
 					<Div class="md:col-span-8 md:pl-8 lg:pl-16">

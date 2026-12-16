@@ -5,9 +5,9 @@
 		Button,
 		Container,
 		Div,
+		EditorialPhoto,
 		H2,
 		H3,
-		Img,
 		P,
 		PrintLoupe,
 		Section,
@@ -111,14 +111,16 @@
 				<Div class="pb-9 md:pb-0">
 					<Div
 						data-scroll-reveal
-						class="relative aspect-[1.38] overflow-hidden rounded-sm lg:aspect-[1.55]"
+						class="group/photo relative aspect-[1.38] overflow-hidden rounded-sm lg:aspect-[1.55]"
 					>
-						<Img
+						<EditorialPhoto
+							isInteractive
 							bind:element={images[i]}
 							loading="lazy"
 							alt={project.alt}
 							src={'/images/campaign/' + project.photo + '.webp'}
-							class="size-full object-cover object-[100%_16%]"
+							class="size-full"
+							imageClass="object-[100%_16%]"
 						/>
 						{#if images[i]}<PrintLoupe image={images[i]} />{/if}
 						<Span
@@ -197,11 +199,12 @@
 				<Div
 					class="grid w-full shrink-0 snap-start items-stretch gap-4 overflow-hidden rounded-sm bg-white md:grid-cols-[1fr_1.1fr] dark:bg-gray-900"
 				>
-					<Img
+					<EditorialPhoto
 						loading="lazy"
 						alt={story.alt}
 						src={'/images/' + story.image + '.webp'}
-						class="aspect-5/4 w-full object-cover object-[50%_15%] md:aspect-auto md:h-full md:max-h-[34rem]"
+						class="aspect-5/4 w-full md:aspect-auto md:h-full md:max-h-[34rem]"
+						imageClass="object-[50%_15%]"
 					/>
 					<Div class="flex flex-col justify-center p-6 pt-3 md:p-10 lg:p-16">
 						<P class="mb-8 text-sm font-medium text-gray-600 dark:text-gray-300">

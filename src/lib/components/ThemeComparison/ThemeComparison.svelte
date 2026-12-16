@@ -98,8 +98,10 @@
 		</Button>
 	</Div>
 	<P id={`${controlId}-description`}>
-		Choose a presentation for the whole site. Your choice stays with you as you browse. Photos, the
-		logo, and product colors keep their original colors.
+		Standard uses several accent colors for the interface. Monochrome uses teal. Both pair
+		black-and-white photography with overlays in our 21 stock colors. Hover over an interactive
+		photo or focus it with the keyboard to see its original colors. Samples and design previews stay
+		in full color.
 	</P>
 	<Div role="radiogroup" aria-label="Site theme" class="mt-6 grid gap-4">
 		<RadioChoice bind:group={selection} name={`${controlId}-theme`} value="current">

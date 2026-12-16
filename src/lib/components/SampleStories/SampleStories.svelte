@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Imports
-	import { A, Details, Div, H2, H3, Img, P, Span, Summary } from '#lib/components';
+	import { A, Details, Div, EditorialPhoto, H2, H3, P, Span, Summary } from '#lib/components';
 	import { ArrowRight, Plus } from '#lib/icons';
 	import { twMerge } from 'tailwind-merge';
 
@@ -59,11 +59,12 @@
 								aria-hidden="true"
 							/>
 						</A>
-						<Img
+						<EditorialPhoto
 							src={image}
 							alt=""
 							loading="lazy"
-							class="mt-6 aspect-5/3 w-full rounded-sm object-cover object-[50%_15%] lg:hidden"
+							class="mt-6 aspect-5/3 w-full lg:hidden"
+							imageClass="object-[50%_15%]"
 						/>
 					</Div>
 				</Details>
@@ -75,12 +76,13 @@
 		data-scroll-reveal
 	>
 		{#each stories as story, index (story[0])}
-			<Img
+			<EditorialPhoto
 				src={story[4]}
 				alt=""
 				loading="lazy"
+				imageClass="object-[50%_15%]"
 				class={twMerge(
-					'absolute inset-0 size-full object-cover object-[50%_15%] motion-safe:transition-opacity motion-safe:duration-500',
+					'absolute inset-0 size-full motion-safe:transition-opacity motion-safe:duration-500',
 					index === current ? 'opacity-100' : 'opacity-0'
 				)}
 			/>

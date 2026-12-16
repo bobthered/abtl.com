@@ -4,18 +4,13 @@
 		A,
 		BentoItem,
 		BentoMedia,
-		Circle,
 		Container,
 		Div,
-		G,
+		EditorialPhoto,
 		H2,
 		H3,
-		Img,
 		P,
-		Path,
-		Rect,
-		Section,
-		Svg
+		Section
 	} from '#lib/components';
 	import { ArrowRight, ArrowUpRight } from '#lib/icons';
 	import { twMerge } from 'tailwind-merge';
@@ -51,8 +46,6 @@
 			photo: 'colors'
 		}
 	];
-	const motion =
-		'origin-center [transform-box:fill-box] motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out';
 </script>
 
 <Section id="collection" variants={['surface']} aria-label="Product collection">
@@ -72,105 +65,21 @@
 			</A>
 		</Div>
 		<Div class="grid gap-4 md:grid-cols-12">
-			{#each cards as card, i (card.href)}
+			{#each cards as card (card.href)}
 				<BentoItem
 					href={card.href}
 					isExpandVisible={false}
-					class={twMerge('group gap-0', card.span)}
+					class={twMerge('group group/photo gap-0', card.span)}
 				>
 					<BentoMedia class="h-56 w-full md:h-64 lg:h-80">
-						<Img
-							class={twMerge(
-								'absolute inset-0 size-full object-cover',
-								(card.photo === 'tags' || card.photo === 'claim') && 'object-[50%_12%]'
-							)}
+						<EditorialPhoto
+							isInteractive
+							class="size-full"
+							imageClass={card.photo === 'tags' || card.photo === 'claim' ? 'object-[50%_12%]' : ''}
 							loading="lazy"
 							src={'/images/products/' + card.photo + '.webp'}
 							alt=""
 						/>
-						<Svg
-							viewBox="0 0 320 220"
-							preserveAspectRatio="xMaxYMax slice"
-							aria-hidden="true"
-							class="absolute inset-0 size-full text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:transition-opacity motion-safe:duration-500"
-						>
-							{#if i === 0}
-								<G
-									class={twMerge(
-										motion,
-										'-translate-y-3 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0'
-									)}
-								>
-									{#each Array(16).keys() as j (j)}
-										<Path
-											d={'M-10 ' +
-												(135 + j * 5) +
-												'Q60 ' +
-												(60 + j * 5) +
-												' 102 ' +
-												(184 + j * 5) +
-												' T270 ' +
-												(162 + j * 5) +
-												'T360 150'}
-											stroke="currentColor"
-											stroke-width=".6"
-											fill="none"
-											opacity=".65"
-										/>
-									{/each}
-								</G>
-							{:else if i === 1}
-								<G
-									class={twMerge(
-										motion,
-										'motion-safe:group-hover:-translate-x-8 motion-safe:group-focus-visible:-translate-x-8'
-									)}
-								>
-									{#each Array(13).keys() as j (j)}
-										<Circle
-											cx="330"
-											cy="200"
-											r={40 + 6 * j}
-											stroke="currentColor"
-											stroke-width=".7"
-											fill="none"
-										/>
-									{/each}
-								</G>
-							{:else if i === 2}
-								<G
-									class={twMerge(
-										motion,
-										'motion-safe:group-hover:translate-x-10 motion-safe:group-focus-visible:translate-x-10'
-									)}
-								>
-									{#each Array(30).keys() as j (j)}
-										<Rect
-											x={j * 3 - 30}
-											y="160"
-											width={j % 3 === 1 ? 1 : 2}
-											height="46"
-											fill="currentColor"
-										/>
-									{/each}
-								</G>
-							{:else}
-								<G
-									class={twMerge(
-										motion,
-										'motion-safe:group-hover:rotate-12 motion-safe:group-focus-visible:rotate-12'
-									)}
-								>
-									{#each Array(26).keys() as j (j)}
-										<Path
-											d={'M182 248 L' + j * 13 + ' 65'}
-											stroke="currentColor"
-											stroke-width=".7"
-										/>
-									{/each}
-								</G>
-							{/if}
-						</Svg>
 					</BentoMedia>
 					<Div class="w-full px-6 py-7 md:px-8">
 						<H3

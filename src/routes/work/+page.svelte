@@ -1,6 +1,18 @@
 <script lang="ts">
 	// Imports
-	import { A, Container, Div, H2, Img, Main, P, Section, ShippingGlobe } from '#lib/components';
+	import {
+		A,
+		Container,
+		Div,
+		EditorialPhoto,
+		H2,
+		Img,
+		Main,
+		P,
+		Section,
+		ShippingGlobe,
+		StockColorOverlay
+	} from '#lib/components';
 	import { ArrowRight } from '#lib/icons';
 	import Collection from './_components/Collection.svelte';
 	import PrintRegister from './_components/PrintRegister.svelte';
@@ -27,6 +39,7 @@
 			loading="lazy"
 			class="absolute inset-0 -z-20 size-full object-cover object-bottom"
 		/>
+		<StockColorOverlay color="red" class="left-[56%] -z-10 w-1/4" />
 		<Div
 			class="absolute inset-0 -z-10 bg-linear-to-b from-black/70 via-black/10 to-transparent"
 			aria-hidden="true"
@@ -88,20 +101,20 @@
 					Tell us what the tag or label goes on, how many you need and when you need them.
 				</P>
 				<A
-					variants={['button.base', 'button.variant.ocean']}
+					variants={['button.base', 'button.variant.primary-bright']}
 					href="/contact#contact-inquiry"
 					class="mt-8"
 				>
 					Start a project <ArrowRight class="size-4" aria-hidden="true" />
 				</A>
 			</Div>
-			<Img
+			<EditorialPhoto
 				src="/images/campaign/ridge-collection.webp"
 				alt="An ivory Ridge hang tag and matching navy roll labels"
 				loading="lazy"
 				width={1425}
 				height={950}
-				class="w-full"
+				class="aspect-3/2 w-full"
 			/>
 		</Container>
 	</Section>

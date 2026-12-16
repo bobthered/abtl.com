@@ -21,6 +21,10 @@ export const initializeTheme = () => {
 			component.variants![name] = normalizeCornerRadius(component.variants![name]);
 	}
 	theme.set.theme(siteTheme);
+	// Editorial media defaults to black and white. Color-dependent product tools opt out.
+	theme.update.base('img', 'grayscale');
+	theme.update.base('video', 'grayscale');
+	theme.set.variant('img', 'fullColor', 'filter-none');
 	theme.update.base(
 		'a',
 		'hover:text-primary-700 focus:text-primary-700 dark:hover:text-primary-300 dark:focus:text-primary-300'
@@ -52,13 +56,8 @@ export const initializeTheme = () => {
 	// Set both foreground and background on every interactive state, including links using button styles.
 	theme.set.variant(
 		'button',
-		'aqua',
-		'bg-cyan-100 text-cyan-950 hover:bg-cyan-950 hover:text-white focus:bg-cyan-950 focus:text-white dark:bg-cyan-200 dark:text-cyan-950 dark:hover:bg-white dark:hover:text-cyan-950 dark:focus:bg-white dark:focus:text-cyan-950'
-	);
-	theme.set.variant(
-		'button',
-		'ocean',
-		'bg-cyan-950 text-white hover:bg-cyan-800 hover:text-white focus:bg-cyan-800 focus:text-white dark:bg-cyan-200 dark:text-cyan-950 dark:hover:bg-white dark:hover:text-cyan-950 dark:focus:bg-white dark:focus:text-cyan-950'
+		'primary-bright',
+		'bg-primary-500 text-black hover:bg-black hover:text-white focus:bg-black focus:text-white dark:bg-primary-400 dark:text-black dark:hover:bg-white dark:hover:text-black dark:focus:bg-white dark:focus:text-black'
 	);
 	theme.set.variant('button', 'large', 'min-h-13 gap-4 px-6 py-4 text-base');
 	theme.set.variant(
@@ -97,7 +96,7 @@ export const initializeTheme = () => {
 	theme.set.variant('input', 'success', 'inset-ring-green-500 focus-visible:inset-ring-green-500');
 	// Compact display type and a consistent hierarchy across pages and topic dialogs.
 	for (const heading of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) {
-		theme.update.base(heading, 'font-medium leading-[1.08] tracking-[-0.05em] text-balance');
+		theme.update.base(heading, 'font-bold leading-[1.08] tracking-[-0.05em] text-balance');
 	}
 	theme.update.base('card', 'rounded-sm bg-white p-8 shadow-none dark:bg-gray-900');
 	theme.set.base(
@@ -126,7 +125,7 @@ export const initializeTheme = () => {
 	);
 	theme.set.base('tag', 'block aspect-1/2 h-auto w-full');
 	theme.set.base('logo', 'inline-block h-auto w-32');
-	theme.set.variant('logo', 'onSurface', 'dark:[&_path]:fill-white');
+	theme.set.variant('logo', 'onSurface', '[&_path]:fill-gray-950 dark:[&_path]:fill-white');
 	theme.set.variant('logo', 'site', 'w-16 sm:w-20');
 	theme.update.base(
 		'button',
@@ -152,7 +151,7 @@ export const initializeTheme = () => {
 	theme.set.variant(
 		'h2',
 		'section',
-		'text-3xl font-medium leading-[1.08] tracking-[-0.055em] text-gray-950 sm:text-4xl lg:text-5xl dark:text-gray-50'
+		'text-3xl font-bold leading-[1.08] tracking-[-0.055em] text-gray-950 sm:text-4xl lg:text-5xl dark:text-gray-50'
 	);
 	theme.set.variant('p', 'description', 'my-6 max-w-xl text-lg leading-relaxed');
 	theme.set.variant(

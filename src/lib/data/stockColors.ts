@@ -144,7 +144,18 @@ export const stockColors = [
 		id: 'white',
 		name: 'White'
 	}
-];
+] as const;
+
+export type StockColorId = (typeof stockColors)[number]['id'];
+
+export const getStockColor = (id: StockColorId) => stockColors.find((color) => color.id === id)!;
+
+// A photo keeps its stock on navigation, server rendering and hydration.
+export const stockForPhoto = (src: string) => {
+	let index = 0;
+	for (const character of src) index = (index * 31 + character.charCodeAt(0)) % stockColors.length;
+	return stockColors[index].id;
+};
 
 /** Dialog group order is independent of the decorative fan's stacking order. */
 export const stockColorGroups = [

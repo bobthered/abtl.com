@@ -301,7 +301,7 @@
 	<Div
 		aria-hidden="true"
 		class={twMerge(
-			'pointer-events-none fixed inset-0 z-19 bg-cyan-950/85 motion-safe:transition-opacity motion-safe:duration-300 dark:bg-gray-950/85',
+			'pointer-events-none fixed inset-0 z-19 bg-black/75 motion-safe:transition-opacity motion-safe:duration-300 dark:bg-gray-950/85',
 			isDropdownVisible ? 'opacity-100' : 'opacity-0'
 		)}
 	/>
@@ -350,7 +350,7 @@
 							class={twMerge(
 								'group inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-gray-950 hover:text-primary-700 dark:text-white dark:hover:text-primary-200',
 								isOverImage &&
-									'text-white hover:text-cyan-100 hover:underline focus-visible:outline-white'
+									'text-white hover:text-primary-100 hover:underline focus-visible:outline-white'
 							)}
 						>
 							Sign in <ArrowRight
@@ -359,7 +359,7 @@
 							/>
 						</A><A
 							href="/contact#contact-inquiry"
-							variants={['button.base', 'button.variant.ocean']}
+							variants={['button.base', 'button.variant.primary-bright']}
 							class="group gap-2 px-4"
 						>
 							Get a quote<ArrowRight
@@ -370,7 +370,7 @@
 				</Div>
 				<A
 					href="/contact#contact-inquiry"
-					variants={['button.base', 'button.variant.ocean']}
+					variants={['button.base', 'button.variant.primary-bright']}
 					class="min-h-10 px-2 py-2 whitespace-nowrap min-[360px]:px-3 xl:hidden max-[360px]:[&_svg]:hidden"
 				>
 					Get a quote <ArrowRight aria-hidden="true" class="size-3.5" />
@@ -611,7 +611,7 @@
 		variants={['ghost', 'icon']}
 		class={twMerge(
 			'text-gray-950 hover:text-primary-600 dark:text-white dark:hover:text-primary-200',
-			isOverImage && isOpener && 'md:text-white md:hover:text-cyan-100'
+			isOverImage && isOpener && 'md:text-white md:hover:text-primary-100'
 		)}
 	>
 		{#if isMenuVisible}
@@ -629,7 +629,7 @@
 		variants={['ghost', 'icon']}
 		aria-label="Search site"
 		aria-haspopup="dialog"
-		class="bg-slate-200 text-cyan-950 hover:bg-cyan-100 hover:text-cyan-950 focus:bg-cyan-100 focus:text-cyan-950 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600 dark:hover:text-white dark:focus:bg-gray-600 dark:focus:text-white [@media(scripting:none)]:hidden"
+		class="bg-gray-200 text-gray-950 hover:bg-primary-100 hover:text-gray-950 focus:bg-primary-100 focus:text-gray-950 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600 dark:hover:text-white dark:focus:bg-gray-600 dark:focus:text-white [@media(scripting:none)]:hidden"
 		onpointerenter={(event) => {
 			if (
 				!isSearchVisible &&

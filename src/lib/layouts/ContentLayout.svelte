@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Imports
-	import { A, Container, Div, Img, Nav, Section, Span } from '#lib/components';
+	import { A, Container, Div, EditorialPhoto, Nav, Section, Span } from '#lib/components';
 	import { ArrowDownRight } from '#lib/icons';
 	import type { Snippet } from 'svelte';
 
@@ -52,10 +52,11 @@
 							</A>
 						{/each}
 					</Nav>
-				</Div><Img
+				</Div><EditorialPhoto
 					src={image}
 					alt=""
-					class="aspect-5/4 w-full rounded-sm object-cover object-[50%_15%] sm:aspect-[1.85] lg:aspect-square"
+					class="aspect-5/4 w-full sm:aspect-[1.85] lg:aspect-square"
+					imageClass="object-[50%_15%]"
 				/>
 			</Container>
 		</Section>

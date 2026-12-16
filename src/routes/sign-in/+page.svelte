@@ -6,10 +6,10 @@
 		Button,
 		Container,
 		Div,
+		EditorialPhoto,
 		Form,
 		H1,
 		H2,
-		Img,
 		Input,
 		Label,
 		Main,
@@ -102,11 +102,7 @@
 					Already working with Allen-Bailey? Your existing ordering process is still available.
 				</P>
 			</Div>
-			<Img
-				src="/images/studies/storage.webp"
-				class="aspect-5/4 w-full rounded-sm object-cover"
-				alt=""
-			/>
+			<EditorialPhoto src="/images/studies/storage.webp" class="aspect-5/4 w-full" alt="" />
 		</Container>
 	</Section>
 	<Section

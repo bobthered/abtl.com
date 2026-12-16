@@ -93,6 +93,7 @@
 							class="absolute top-1/2 left-1/2 aspect-square w-full -translate-x-1/2 -translate-y-1/2"
 						>
 							<Img
+								variants={['fullColor']}
 								src={photoSource}
 								alt={patchColor.name + ' reinforcement patch on a manila tag'}
 								class="size-full"
@@ -117,6 +118,7 @@
 						</Div>
 					{:else}
 						<Img
+							variants={['fullColor']}
 							src={photoSource}
 							alt={option.name + ' detail on a tag'}
 							loading="lazy"

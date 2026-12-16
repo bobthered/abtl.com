@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Imports
-	import { Button, Div, Img, P, PrintLoupe } from '#lib/components';
+	import { Button, Div, EditorialPhoto, P, PrintLoupe } from '#lib/components';
 	import { Camera, SlidersHorizontal } from '#lib/icons';
 	import { onMount, type Snippet, untrack } from 'svelte';
 	import { twMerge } from 'tailwind-merge';
@@ -13,6 +13,7 @@
 		alt,
 		children,
 		class: className = '',
+		isFullColor = false,
 		photo,
 		selection,
 		src
@@ -20,6 +21,7 @@
 		alt: string;
 		children: Snippet;
 		class?: string;
+		isFullColor?: boolean;
 		photo?: Snippet;
 		selection?: string | number;
 		src: string;
@@ -55,17 +57,21 @@
 			{@render children()}
 		</Div>
 		{#if !isEditing}
-			<Div class="absolute inset-0">
+			<Div class="group/photo absolute inset-0">
 				{#if photo}
 					{@render photo()}
 				{:else}
-					<Img
+					<EditorialPhoto
+						{isFullColor}
+						isInteractive
 						bind:element={image}
 						{src}
 						{alt}
 						loading="lazy"
 						decoding="async"
-						class="size-full object-cover object-[50%_15%]"
+						class="size-full"
+						imageClass="object-[50%_15%]"
+						overlayClass="w-1/5"
 					/>
 					{#if isReady && image}<PrintLoupe {image} />{/if}
 				{/if}

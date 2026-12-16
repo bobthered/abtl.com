@@ -6,9 +6,9 @@
 		Button,
 		Container,
 		Div,
+		EditorialPhoto,
 		H2,
 		H3,
-		Img,
 		P,
 		ProductStudy,
 		RadioChoice,
@@ -82,11 +82,11 @@
 					<Span class="text-sm font-medium">One production run. Multiple releases.</Span>
 				</Div>
 			</Div>
-			<Img
+			<EditorialPhoto
 				src="/images/studies/storage.webp"
 				alt="Labeled cartons on warehouse racks"
 				loading="lazy"
-				class="aspect-video w-full rounded-sm object-cover lg:col-span-3"
+				class="aspect-video w-full lg:col-span-3"
 			/>
 		</Div>
 	</Section>

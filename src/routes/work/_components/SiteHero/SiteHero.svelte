@@ -5,9 +5,9 @@
 		Button,
 		Container,
 		Div,
+		EditorialPhoto,
 		H1,
 		ImageLightbox,
-		Img,
 		Marquee,
 		P,
 		Path,
@@ -184,7 +184,7 @@
 					disabled={!orbit}
 					onclick={(event) => inspect(event, index)}
 					class={twMerge(
-						'group cursor-zoom-in bg-transparent! p-0 shadow-none! ring-0! inset-ring-0! hover:z-1 focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 motion-safe:active:scale-100',
+						'group group/photo cursor-zoom-in bg-transparent! p-0 shadow-none! ring-0! inset-ring-0! hover:z-1 focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 motion-safe:active:scale-100',
 						sample.isSquare
 							? 'aspect-square h-auto w-[clamp(2.875rem,13vw,4rem)] md:w-[clamp(4.5rem,7.65vw,9rem)]'
 							: 'aspect-3/2 h-auto w-[clamp(3.75rem,17vw,6rem)] md:w-[clamp(6rem,10.5vw,13rem)]',
@@ -194,13 +194,14 @@
 						!orbit && index >= 6 && index < 18 && 'hidden'
 					)}
 				>
-					<Img
+					<EditorialPhoto
+						isInteractive
 						src={'/images/orbit/thumbs/' + sample.id.replace('/', '-') + '.webp'}
 						alt={sample.alt}
 						width={sample.isSquare ? 268 : 360}
 						height={sample.isSquare ? 268 : 240}
 						draggable="false"
-						class="pointer-events-none block size-full rounded-sm object-cover shadow-[0_10px_20px_-8px_rgba(22,28,45,.26)] ring-1 ring-black/5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110 dark:ring-white/15"
+						class="pointer-events-none block size-full shadow-[0_10px_20px_-8px_rgba(22,28,45,.26)] ring-1 ring-black/5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110 dark:ring-white/15"
 					/>
 				</Button>
 			{/each}

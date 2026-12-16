@@ -1,6 +1,5 @@
 <script lang="ts">
 	// Imports
-
 	import {
 		A,
 		ActionLabel,
@@ -28,8 +27,7 @@
 
 	// consts
 	const controlId = $props.id();
-	const dataArtworkClass =
-		'rounded-sm bg-gradient-to-br from-primary-100 via-gray-100 to-secondary-100 dark:from-primary-950 dark:via-gray-900 dark:to-secondary-950';
+	const dataArtworkClass = 'rounded-sm bg-gray-100 dark:bg-gray-800';
 	const motionPreference = new MediaQuery('(prefers-reduced-motion: reduce)', true);
 
 	// $props()

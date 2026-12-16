@@ -1,8 +1,20 @@
 <script lang="ts">
 	// Imports
-	import { A, Button, Container, Div, H1, Img, Section, Span, Video } from '#lib/components';
+	import {
+		A,
+		Button,
+		Container,
+		Div,
+		H1,
+		Img,
+		Section,
+		Span,
+		StockColorOverlay,
+		Video
+	} from '#lib/components';
 	import { ArrowLeft, ArrowRight, Pause, Play } from '#lib/icons';
 	import { fade } from 'svelte/transition';
+	import { getStockColor } from '#lib/data/stockColors.js';
 	import { onMount } from 'svelte';
 	import { twMerge } from 'tailwind-merge';
 
@@ -12,18 +24,21 @@
 	const duration = 8000;
 	const slides = [
 		{
+			stock: getStockColor('yellow'),
 			title: 'The detail that makes it yours.',
 			name: 'Tags and labels',
 			href: '#products',
 			photo: 'products/press'
 		},
 		{
+			stock: getStockColor('blue-dark'),
 			title: 'From the first proof to the final cut.',
 			name: 'Inside the press',
 			href: '/capabilities/full-color-printing',
 			photo: 'landing/press'
 		},
 		{
+			stock: getStockColor('red'),
 			title: 'A signature you can feel.',
 			name: 'Papers and finishes',
 			href: '/capabilities/finishing',
@@ -135,7 +150,7 @@
 	<Container class="flex w-full flex-1 items-center pt-16 pb-14 md:pt-28 md:pb-12">
 		<Div data-scroll-reveal class="max-w-2xl" aria-live={isPlaying ? 'off' : 'polite'}>
 			<H1
-				class="text-[clamp(2.5rem,5.7vw,5.75rem)] leading-[1.07] font-normal tracking-[-0.045em] text-balance text-gray-950 md:text-white dark:text-white"
+				class="text-5xl leading-none font-bold tracking-[-0.06em] text-balance text-gray-950 md:text-[clamp(2.5rem,5.7vw,5.75rem)] md:text-white dark:text-white"
 			>
 				{#key slide}<Span inTransition={[fade, { duration: isReduced ? 0 : 500 }]}>
 						{slide.title}
@@ -143,38 +158,41 @@
 			</H1>
 		</Div>
 	</Container>
-	<Div
-		class="relative isolate flex min-h-[43svh] items-end overflow-hidden bg-gray-950 md:static md:[isolation:auto] md:min-h-0 md:bg-transparent"
-		data-scroll-reveal="off"
-	>
+	<Div class="relative flex min-h-[51svh] items-end md:static md:min-h-0" data-scroll-reveal="off">
 		{#key slide}
 			<Div
 				bind:element={media}
-				class="absolute inset-0 -z-20"
+				class="absolute inset-0 isolate -z-20"
 				transition={[fade, { duration: isReduced ? 0 : 650 }]}
 			>
-				{#if slide.photo === 'landing/press'}
-					<Video
-						src="/images/landing/press.webm"
-						muted
-						playsinline
-						loop
-						aria-hidden="true"
-						poster="/images/landing/press.webp"
-						class="absolute inset-0 size-full object-cover"
-					/>
-				{:else}
-					<Img
-						alt=""
-						fetchpriority="high"
-						src={'/images/' + slide.photo + '.webp'}
-						class="absolute inset-0 size-full object-cover"
-					/>
-				{/if}
+				<Div class="absolute inset-0 overflow-hidden bg-gray-950">
+					{#if slide.photo === 'landing/press'}
+						<Video
+							src="/images/landing/press.webm"
+							muted
+							playsinline
+							loop
+							aria-hidden="true"
+							poster="/images/landing/press.webp"
+							class="absolute inset-0 size-full object-cover"
+						/>
+					{:else}
+						<Img
+							alt=""
+							fetchpriority="high"
+							src={'/images/' + slide.photo + '.webp'}
+							class="absolute inset-0 size-full object-cover"
+						/>
+					{/if}
+				</Div>
+				<StockColorOverlay
+					color={slide.stock.id}
+					class="left-1/2 max-md:-top-[34svh] md:left-[56%] md:w-1/4 dark:max-md:opacity-40"
+				/>
 			</Div>
 		{/key}
 		<Div
-			class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/65 via-black/5 to-transparent md:bg-linear-to-r md:from-black/70 md:via-black/35 md:to-black/10"
+			class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/65 via-black/5 to-transparent md:bg-linear-to-r md:from-black/80 md:via-black/55 md:via-50% md:to-transparent md:to-75%"
 		/>
 		<Div
 			class="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-56 bg-linear-to-b from-black/75 to-transparent md:block"
@@ -185,7 +203,7 @@
 					<A
 						href={slide.href}
 						variants={['ghost']}
-						class="group flex min-h-11 items-center gap-2 text-base font-medium text-white hover:text-cyan-100 focus:text-cyan-100 md:text-lg dark:text-white dark:hover:text-cyan-100 dark:focus:text-cyan-100"
+						class="group flex min-h-11 items-center gap-2 text-base font-medium text-white hover:text-primary-200 focus:text-primary-200 md:text-lg dark:text-white dark:hover:text-primary-200 dark:focus:text-primary-200"
 						onfocus={() => (isFocused = true)}
 						onblur={() => (isFocused = false)}
 					>
@@ -226,17 +244,23 @@
 						</Button>
 					</Div>
 				</Div>
-				<Div class="mt-4 grid h-0.5 grid-cols-3 bg-white/70" aria-hidden="true">
+				<Div class="mt-4 grid h-0.5 grid-cols-3 bg-white/50" aria-hidden="true">
 					{#each slides as item, i (item.name)}
-						<Span class={twMerge('block', i < index && 'bg-primary-400')}>
+						<Span
+							class={twMerge(
+								'block',
+								item.stock.className,
+								(i < index || (isReduced && i === index)) && 'bg-current'
+							)}
+						>
 							{#if index === i}<Span
 									bind:element={progress}
-									class="block h-full origin-left bg-primary-400"
+									class="block h-full origin-left bg-current"
 								/>{/if}
 						</Span>
 					{/each}
 				</Div>
-				<Span class="mt-4 block font-mono text-sm font-medium text-primary-200">
+				<Span class="mt-4 block font-mono text-sm font-medium text-white">
 					{'0' + (index + 1)} &nbsp;|&nbsp; 03
 				</Span>
 			</Container>
