@@ -93,7 +93,7 @@ for (const height of [600, 900]) {
 			page.locator('main h1[data-scroll-reveal-state], main [data-scroll-reveal]:has(> h1)')
 		).toHaveAttribute('data-scroll-reveal-state', 'complete');
 		await page.evaluate(() => window.scrollTo({ top: 100, behavior: 'instant' }));
-		await expect(page.locator('header')).toHaveCSS('position', 'sticky');
+		await expect(page.locator('header')).toHaveCSS('position', 'fixed');
 		await page.evaluate(() => {
 			const target = document.createElement('div');
 			target.dataset.scrollReveal = '';

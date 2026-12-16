@@ -103,9 +103,19 @@
 			)
 		}
 	];
-	const siteFrameClass = '[--site-header-height:4.5625rem]';
+	const siteFrameClass = 'pt-18 [--site-header-height:4.5625rem]';
 
 	// helpers
+	const handlePointerMove = (event: PointerEvent) => {
+		pointerY = event.pointerType === 'mouse' ? event.clientY : null;
+	};
+
+	const handleScroll = () => {
+		const next = Math.max(0, window.scrollY);
+		if (next !== scrollY) isScrollingDown = next > 8 && next > scrollY;
+		scrollY = next;
+	};
+
 	const initializeFaviconTheme = () => {
 		const updateFaviconTheme = () => {
 			colorMode = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -144,18 +154,29 @@
 	// $state
 	let colorMode = $state<ColorMode>('light');
 	let isGroupOpen = $state<Record<number, boolean>>({});
+	let isMegaVisible = $state(false);
 	let isMenuVisible = $state(false);
 	let isMobileSubmenuVisible = $state<Record<string, boolean>>({});
 	let isNavigationVisible = $state(false);
 	let isReducedMotion = $state(false);
+	let isScrollingDown = $state(false);
 	let isSearchVisible = $state(false);
+	let pointerY = $state<number | null>(null);
 	let query = $state('');
 	let searchForm = $state<HTMLFormElement | null>(null);
 	let scrollY = $state(0);
+	let viewportHeight = $state(0);
 
 	// $derived
 	const faviconHref = $derived(colorMode === 'dark' ? faviconDark : favicon);
-	const isOverImage = $derived(page.url.pathname === '/' && scrollY <= 8);
+	const isHeaderHidden = $derived(
+		isScrollingDown &&
+			!isMegaVisible &&
+			!isMenuVisible &&
+			!isSearchVisible &&
+			(pointerY === null || pointerY > viewportHeight / 4)
+	);
+	const isOverImage = $derived(page.url.pathname === '/' && scrollY <= 8 && !isMegaVisible);
 	const matches = $derived.by(() => {
 		const term = query.toLowerCase().trim();
 		if (!term) return [];
@@ -178,6 +199,7 @@
 		setScrollRevealNavigation(true);
 		setBackgroundImagesNavigation(true);
 		return () => {
+			isScrollingDown = false;
 			setScrollRevealNavigation(false);
 			setBackgroundImagesNavigation(false);
 		};
@@ -189,6 +211,9 @@
 		const form = searchForm;
 		const frame = requestAnimationFrame(() => form.querySelector('input')?.focus());
 		return () => cancelAnimationFrame(frame);
+	});
+	onMount(() => {
+		scrollY = Math.max(0, window.scrollY);
 	});
 	onMount(initializeFaviconTheme);
 	onMount(initializeMenuBreakpoint);
@@ -217,7 +242,14 @@
 	});
 </script>
 
-<svelte:window bind:scrollY />
+<svelte:window
+	bind:innerHeight={viewportHeight}
+	onscroll={handleScroll}
+	onpointermove={handlePointerMove}
+	onpointerout={(event) => {
+		if (!event.relatedTarget) pointerY = null;
+	}}
+/>
 <svelte:head>
 	<title>{pageTitle}</title>
 	<link rel="icon" type="image/svg+xml" sizes="any" href={faviconHref} />
@@ -231,12 +263,23 @@
 	Skip to content
 </A>
 <Div id="site-top" {@attach backgroundImages} {@attach scrollReveal} class={siteFrameClass}>
+	<Div
+		aria-hidden="true"
+		class={twMerge(
+			'pointer-events-none fixed inset-0 z-19 bg-cyan-950/85 motion-safe:transition-opacity motion-safe:duration-300 dark:bg-gray-950/85',
+			isMegaVisible ? 'opacity-100' : 'opacity-0'
+		)}
+	/>
 	<Header
 		class={twMerge(
-			'sticky top-0 z-20 overflow-x-clip border-0 motion-safe:transition-[background-color,box-shadow] motion-safe:duration-300',
-			scrollY > 8
-				? 'bg-white/95 shadow-sm shadow-gray-950/5 backdrop-blur-xl dark:bg-gray-950/95'
-				: 'bg-transparent backdrop-blur-none dark:bg-transparent'
+			'fixed inset-x-0 top-0 z-20 overflow-x-clip border-0 motion-safe:transition-[translate,box-shadow] motion-safe:duration-300 motion-safe:ease-out',
+			isMegaVisible
+				? 'bg-white dark:bg-gray-900'
+				: scrollY > 8
+					? 'bg-white/95 shadow-sm shadow-gray-950/5 backdrop-blur-xl dark:bg-gray-950/95'
+					: 'bg-transparent backdrop-blur-none dark:bg-transparent',
+			isHeaderHidden &&
+				'pointer-events-none -translate-y-full shadow-none has-focus-visible:pointer-events-auto has-focus-visible:translate-y-0'
 		)}
 	>
 		<Container class="flex h-18 items-center justify-between gap-2 sm:gap-4">
@@ -251,7 +294,13 @@
 					class={twMerge('w-14 min-[360px]:w-17 sm:w-20', isOverImage && 'md:[&_path]:fill-white')}
 				/>
 			</A>
-			<SiteNavigation {isOverImage} {isReducedMotion} />
+			<SiteNavigation
+				{isOverImage}
+				{isReducedMotion}
+				onVisibilityChange={(isVisible) => {
+					isMegaVisible = isVisible;
+				}}
+			/>
 			<Div class="hidden items-center gap-2 justify-self-end whitespace-nowrap xl:flex">
 				{#if data.isShopSignedIn}<ShopNavigation {isReducedMotion} />{:else}
 					<A
@@ -458,8 +507,8 @@
 					variants={['ghost']}
 					class="flex h-fit min-h-11 items-center gap-2 text-sm text-gray-950 hover:underline dark:text-white"
 				>
-					<ArrowUp class="size-4 text-orange-700 dark:text-orange-300" aria-hidden="true" />Back to
-					top
+					<ArrowUp class="size-4 text-primary-700 dark:text-primary-300" aria-hidden="true" />Back
+					to top
 				</A>
 			</Div>
 			<A
@@ -551,7 +600,7 @@
 			<Div class="mt-10 grid gap-4 sm:grid-cols-2">
 				{#each searchGroups as group (group.title)}
 					<Div>
-						<P class="mb-4 text-sm font-medium text-orange-700 dark:text-orange-300">
+						<P class="mb-4 text-sm font-medium text-primary-700 dark:text-primary-300">
 							{group.title}
 						</P>
 						<Div class="flex flex-wrap gap-2">

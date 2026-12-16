@@ -31,7 +31,7 @@
 	};
 	const articles = visibleNewsPosts.slice(0, 3);
 	const headline =
-		'border-b border-gray-300 pb-7 text-lg font-medium tracking-tight text-orange-700 dark:border-gray-700 dark:text-orange-300';
+		'border-b border-gray-300 pb-7 text-lg font-medium tracking-tight text-primary-700 dark:border-gray-700 dark:text-primary-300';
 	const intro =
 		'mt-9 max-w-2xl text-xl leading-snug tracking-tight text-gray-900 md:text-2xl dark:text-gray-100';
 	const markets = [
@@ -161,7 +161,7 @@
 				{#each products as [title, image, href, description], index (href)}
 					<Div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-[auto_1fr]">
 						<Div class={twMerge('mb-5', index % 2 === 1 && 'md:col-start-2 md:pl-12')}>
-							<Span class="font-mono text-base font-medium text-orange-700 dark:text-orange-300">
+							<Span class="font-mono text-base font-medium text-primary-700 dark:text-primary-300">
 								0{index + 1}
 							</Span>
 							<H3
@@ -234,7 +234,7 @@
 					>
 						See our work<ArrowRight
 							aria-hidden="true"
-							class="size-5 text-orange-700 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 dark:text-orange-300"
+							class="size-5 text-primary-700 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 dark:text-primary-300"
 						/>
 					</A>
 				</Div>
@@ -273,7 +273,7 @@
 								class="flex items-start justify-between gap-4 text-2xl font-normal tracking-tight text-gray-950 group-hover:text-white group-focus-visible:text-white dark:text-white"
 							>
 								{title}<ArrowRight
-									class="size-7 text-orange-700 group-hover:text-orange-300 group-focus-visible:text-orange-300 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 dark:text-orange-300"
+									class="size-7 text-primary-700 group-hover:text-primary-300 group-focus-visible:text-primary-300 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 dark:text-primary-300"
 									strokeWidth={1.25}
 									aria-hidden="true"
 								/>
@@ -376,7 +376,7 @@
 										class={twMerge(
 											'h-0.5 flex-1',
 											i <= articleIndex
-												? 'bg-orange-700 dark:bg-orange-300'
+												? 'bg-primary-700 dark:bg-primary-300'
 												: 'bg-gray-300 dark:bg-gray-600'
 										)}
 									/>{/each}
@@ -391,7 +391,7 @@
 								</Button>
 								<Span
 									aria-live="polite"
-									class="font-mono text-sm text-orange-700 dark:text-orange-300"
+									class="font-mono text-sm text-primary-700 dark:text-primary-300"
 								>
 									0{articleIndex + 1} &nbsp;|&nbsp; 0{articles.length}
 								</Span>

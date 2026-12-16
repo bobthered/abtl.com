@@ -130,7 +130,7 @@ export const initializeTheme = () => {
 	theme.set.variant('logo', 'site', 'w-16 sm:w-20');
 	theme.update.base(
 		'button',
-		'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-primary-600 hover:bg-primary-700 focus:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:bg-primary-700 px-6 py-3 text-sm leading-5 font-medium transition-[transform,background-color,color,box-shadow] duration-200 motion-safe:active:scale-[.98] motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-500 motion-reduce:transition-none text-white hover:text-white focus:text-white dark:text-white dark:hover:text-white dark:focus:text-white dark:focus-visible:outline-primary-300'
+		'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-primary-600 hover:bg-primary-700 focus:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:bg-primary-700 px-6 py-3 text-sm leading-5 font-medium transition-[transform,background-color,color,box-shadow] duration-200 motion-safe:active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-500 motion-reduce:transition-none text-white hover:text-white focus:text-white dark:text-white dark:hover:text-white dark:focus:text-white dark:focus-visible:outline-primary-300'
 	);
 	theme.update.base('p', 'text-base leading-relaxed tracking-tight dark:text-gray-50');
 	theme.set.variant(

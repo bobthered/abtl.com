@@ -18,7 +18,8 @@ test('About is a direct link after the sorted submenu sections', async ({ page }
 		'Resources',
 		'About',
 		'Contact',
-		'News'
+		'News',
+		'Work'
 	]);
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	await page.goto('/about');

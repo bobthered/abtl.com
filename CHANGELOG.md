@@ -5,23 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 912d7f5819ecfcddf9c871e158503abc026b4462 -->
+<!-- pending-base: 7032ddbdbb5d0b4a0bb2ce37c12928d65f7fd743 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: rebuild the storefront homepage and add an interactive Work gallery
+feat: add a scroll-aware fixed header and three-column mega menus
 
-Pair a three-slide hero with press footage, four product features, an illustrative brief, nine market tiles, an About feature, related articles and contact options. Carry message drafts into Contact or email.
+Hide the header on downward scroll and reveal it on upward scroll or when the mouse enters the top quarter of the viewport. Keep navigation visible for keyboard focus and open menus.
 
-Add sticky navigation, keyword search, resource links and a responsive footer. Fix button hover and focus contrast in both themes.
+Pair larger menu links with contextual shortcuts and a separate resources column. Synchronize panel resizing with slide transitions and preserve keyboard access between columns.
 
-Move the 24-photo gallery, sample stories, metrics, shipping globe, print loupe and ink alignment demo to Work. Carry two-sided tag designs into editable quotes and PNG downloads.
-
-Document tag proportions, corner cuts and reinforcement patches in AGENTS.md. Regenerate product imagery and update interactive stock, attachment, merchandise, tree, shellfish and claim tag previews.
-
-Expand six articles and replace repetitive checklists with linked guidance. Refresh the archive, careers, sign-in, shop and error pages. Update design notes, browser and component coverage, demo order date tests and changelog history.
+Use the primary palette for interface accents and remove vertical button movement on hover. Update the homepage review guide, browser tests and changelog.
 ```
+
+## 2026-12-16
+
+- **rebuild the storefront homepage and add an interactive Work gallery** (`7032ddb`)
+  Rebuild the homepage with press footage, product and market features, related articles and a contact panel. Add navigation, search and a responsive footer. Move the gallery, studio and interactive demos to Work, and support two-sided tag quotes and PNGs. Document tag geometry, regenerate imagery and update previews. Expand articles and guidance, refresh the archive, careers, account and error pages, and update tests and design notes.
 
 ## 2026-10-31
 

@@ -1,6 +1,74 @@
 import { expect, test } from '@playwright/test';
 import { createPageTitle } from './lib/pageTitle.js';
+import { quickLinks } from './lib/components/SiteNavigation/quickLinks.js';
 import { mainNavigation as sections, navigation as routeSections } from './lib/data/navigation.js';
+
+test('fixed header follows direction, mouse position and keyboard focus without shifting controls', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+	const banner = page.getByRole('banner');
+	const top = () => banner.evaluate((node) => node.getBoundingClientRect().top);
+	const bottom = () => banner.evaluate((node) => node.getBoundingClientRect().bottom);
+	const quote = banner.getByRole('link', { name: 'Get a quote' });
+	const initial = await quote.boundingBox();
+	await quote.hover();
+	await quote.evaluate(async (node) => {
+		await Promise.all(node.getAnimations().map((animation) => animation.finished));
+	});
+	expect((await quote.boundingBox())?.y).toBe(initial?.y);
+	await page.mouse.move(1400, 600);
+	await page.mouse.wheel(0, 500);
+	await expect.poll(bottom).toBeLessThanOrEqual(0);
+	await page.mouse.move(1400, 225);
+	await expect.poll(top).toBe(0);
+	await page.mouse.wheel(0, 100);
+	await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
+	await expect.poll(top).toBe(0);
+	await page.mouse.move(1400, 226);
+	await expect.poll(bottom).toBeLessThanOrEqual(0);
+	await page.mouse.wheel(0, -30);
+	await expect.poll(top).toBe(0);
+	await page.mouse.wheel(0, 100);
+	await expect.poll(bottom).toBeLessThanOrEqual(0);
+	await page.keyboard.press('Tab');
+	await page.keyboard.press('Tab');
+	await expect(banner.getByRole('link', { name: /Allen-Bailey.*home/ })).toBeFocused();
+	await expect.poll(top).toBe(0);
+});
+
+test('mega menu pairs primary links with keyboard-accessible shortcuts and a resource column', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+	const markets = page.getByRole('banner').getByRole('button', { name: 'Markets' });
+	await markets.hover();
+	const panel = page.locator('[data-nav-panel]:not([inert])');
+	const beverage = panel.getByRole('link', { name: 'Beverage', exact: true });
+	await beverage.hover();
+	const cans = panel.getByRole('link', { name: 'Can labels' });
+	const artwork = panel.getByRole('link', { name: 'Artwork planning' });
+	await expect(beverage).toHaveCSS('font-size', '20px');
+	await expect(cans).toHaveCSS('font-size', '16px');
+	await expect(artwork).toHaveCSS('font-size', '16px');
+	expect((await beverage.boundingBox())!.x).toBeLessThan((await cans.boundingBox())!.x);
+	expect((await cans.boundingBox())!.x).toBeLessThan((await artwork.boundingBox())!.x);
+	await page.mouse.move(1410, 760);
+	await expect(panel).toHaveCount(0);
+	await markets.focus();
+	await markets.press('ArrowDown');
+	await expect(beverage).toBeFocused();
+	await page.keyboard.press('Tab');
+	await expect(cans).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL(/\/markets\/beverage#beverage-beer$/);
+	await expect(page.locator('#beverage-beer')).toBeInViewport();
+});
 
 test('megamenu clips horizontal travel and animates height in both directions', async ({
 	page
@@ -8,7 +76,7 @@ test('megamenu clips horizontal travel and animates height in both directions', 
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	await page.goto('/products');
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
-	// Stress natural content sizing now that compact labels normally fit the minimum panel height.
+	// Stress the height transition with larger targets in both menus.
 	await page.addStyleTag({ content: '[data-nav-panel] nav > a { min-height: 100px; }' });
 	const navigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
 	await navigation.getByRole('button', { name: 'Products', exact: true }).hover();
@@ -39,7 +107,8 @@ test('megamenu clips horizontal travel and animates height in both directions', 
 					.getKeyframes()
 					.some((frame) => frame.height !== undefined)
 			)!;
-		const panel = node.querySelector('[data-nav-active="true"]')!;
+		// The outgoing panel keeps its old attributes during the outro but is inert.
+		const panel = node.querySelector('[data-nav-panel]:not([inert])')!;
 		const slide = panel
 			.getAnimations()
 			.find((animation) => animation.effect?.getTiming().duration === 320)!;
@@ -74,7 +143,7 @@ test('capability megamenu fits all links and scrolls within short viewports', as
 		.getByRole('button', { name: 'Capabilities', exact: true });
 	await trigger.hover();
 	const panel = page.locator('[data-nav-panel]:not([inert])');
-	const links = panel.locator('nav a');
+	const links = panel.locator('nav > a');
 	await expect(links).toHaveCount(7);
 	for (const link of await links.all()) {
 		expect((await link.boundingBox())!.y + (await link.boundingBox())!.height).toBeLessThanOrEqual(
@@ -235,6 +304,7 @@ test('submenus show sorted route titles and all destinations exist', async ({ pa
 	await page.goto('/products');
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	const mainNavigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
+	const destinations = new Map<string, string>();
 	for (const section of sections) {
 		if (section.children.length) {
 			const response = await request.get(`${section.href}?source=menu`, { maxRedirects: 0 });
@@ -248,7 +318,7 @@ test('submenus show sorted route titles and all destinations exist', async ({ pa
 					.locator('[data-nav-panel]:not([inert])')
 					.getByRole('link', { name: `All ${section.label.toLowerCase()}`, exact: true })
 			).toHaveCount(0);
-			const links = page.locator('[data-nav-panel]:not([inert]) nav a');
+			const links = page.locator('[data-nav-panel]:not([inert]) nav > a');
 			await expect(links).toHaveText(
 				section.children
 					.map((child) => child.label)
@@ -258,7 +328,22 @@ test('submenus show sorted route titles and all destinations exist', async ({ pa
 		for (const child of section.children) {
 			const response = await request.get(child.href);
 			expect(response.status(), child.href).toBe(200);
-			expect(await response.text()).toContain('main-content');
+			const html = await response.text();
+			expect(html).toContain('main-content');
+			destinations.set(child.href, html);
+		}
+	}
+	for (const [parent, links] of Object.entries(quickLinks)) {
+		expect(destinations.has(parent), parent).toBe(true);
+		for (const [, href] of links) {
+			const [path, fragment] = href.split('#');
+			const target = path || parent;
+			if (!destinations.has(target)) {
+				const response = await request.get(target);
+				expect(response.status(), target).toBe(200);
+				destinations.set(target, await response.text());
+			}
+			if (fragment) expect(destinations.get(target), href).toContain(`id="${fragment}"`);
 		}
 	}
 	for (const route of ['products', 'markets', 'capabilities', 'resources'])
@@ -304,7 +389,7 @@ test('mega menu runs reveal and real horizontal panel transitions', async ({ pag
 			};
 		});
 	await expect.poll(getTravel).toEqual({ start: 96, end: 0 });
-	await expect(page.locator('[data-nav-panel][inert]')).toContainText('Explore Products');
+	await expect(page.locator('[data-nav-panel][inert]')).toContainText('Manifold tags');
 	await menu.evaluate(async (node) => {
 		await Promise.all(node.getAnimations({ subtree: true }).map((animation) => animation.finished));
 	});

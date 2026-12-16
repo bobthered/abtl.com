@@ -155,7 +155,7 @@
 	aria-describedby={hint}
 	aria-pressed={isInspecting}
 	class={twMerge(
-		'group absolute inset-y-0 right-0 flex h-full w-full items-end justify-end rounded-none bg-transparent! p-4 shadow-none! focus-visible:-outline-offset-4 motion-safe:hover:translate-y-0 motion-safe:active:scale-100',
+		'group absolute inset-y-0 right-0 flex h-full w-full items-end justify-end rounded-none bg-transparent! p-4 shadow-none! focus-visible:-outline-offset-4 motion-safe:active:scale-100',
 		isInspecting ? 'cursor-crosshair touch-none' : 'cursor-zoom-in touch-pan-y'
 	)}
 	onkeydown={handleKey}
@@ -177,7 +177,7 @@
 		Move the lens with your pointer or arrow keys. Press Escape to close.
 	</Span>
 	<Span
-		class="inline-flex min-h-10 items-center gap-2 rounded-sm bg-white/90 px-3 text-xs font-medium text-gray-950 shadow-sm backdrop-blur-md group-hover:bg-white motion-safe:transition-transform motion-safe:group-hover:-translate-y-1"
+		class="inline-flex min-h-10 items-center gap-2 rounded-sm bg-white/90 px-3 text-xs font-medium text-gray-950 shadow-sm backdrop-blur-md group-hover:bg-white motion-safe:transition-colors"
 	>
 		{#if isInspecting}
 			<ZoomOut class="size-4" aria-hidden="true" />Close lens

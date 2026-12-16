@@ -228,15 +228,15 @@
 				</Div>
 				<Div class="mt-4 grid h-0.5 grid-cols-3 bg-white/70" aria-hidden="true">
 					{#each slides as item, i (item.name)}
-						<Span class={twMerge('block', i < index && 'bg-orange-400')}>
+						<Span class={twMerge('block', i < index && 'bg-primary-400')}>
 							{#if index === i}<Span
 									bind:element={progress}
-									class="block h-full origin-left bg-orange-400"
+									class="block h-full origin-left bg-primary-400"
 								/>{/if}
 						</Span>
 					{/each}
 				</Div>
-				<Span class="mt-4 block font-mono text-sm font-medium text-orange-200">
+				<Span class="mt-4 block font-mono text-sm font-medium text-primary-200">
 					{'0' + (index + 1)} &nbsp;|&nbsp; 03
 				</Span>
 			</Container>

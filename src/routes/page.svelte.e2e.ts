@@ -35,7 +35,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			const banner = page.getByRole('banner');
 			const heading = page.getByRole('heading', { level: 1 });
 			await expect(heading).toHaveText('The detail that makes it yours.');
-			await expect(banner).toHaveCSS('position', 'sticky');
+			await expect(banner).toHaveCSS('position', 'fixed');
 			if (width >= 1280) {
 				const work = await banner.getByRole('link', { name: 'Work', exact: true }).boundingBox();
 				const signIn = await banner.getByRole('link', { name: 'Sign in' }).boundingBox();
@@ -66,6 +66,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
 				width
 			);
+			await page.mouse.move(width - 5, 100);
 			await page.getByRole('button', { name: 'Search site' }).click();
 			const dialog = page.getByRole('dialog', { name: 'Search Allen-Bailey' });
 			const input = dialog.getByRole('searchbox');

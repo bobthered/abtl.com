@@ -41,7 +41,7 @@ for (const width of [390, 1280, 1440]) {
 			width < 1024 ? '36px' : '60px'
 		);
 		await expect(page.getByRole('region', { name: 'Sample brands', exact: true })).toBeVisible();
-		await expect(page.getByRole('banner')).toHaveCSS('position', 'sticky');
+		await expect(page.getByRole('banner')).toHaveCSS('position', 'fixed');
 		const quote = page.getByRole('link', { name: 'Request a quote' });
 		await expect(quote).toBeInViewport();
 		await page.getByRole('link', { name: 'Explore products', exact: true }).click();
@@ -49,7 +49,13 @@ for (const width of [390, 1280, 1440]) {
 		await expect(gallery).toBeInViewport();
 		const links = gallery.locator('a:has([data-bento-surface])');
 		await expect(links).toHaveCount(4);
-		await expect(page.getByRole('banner')).toBeInViewport();
+		await page.mouse.move(width - 10, 600);
+		await page.evaluate(() => window.scrollBy(0, 50));
+		await expect
+			.poll(() => page.getByRole('banner').evaluate((node) => node.getBoundingClientRect().bottom))
+			.toBeLessThanOrEqual(0);
+		await page.evaluate(() => window.scrollBy(0, -50));
+		await expect(page.getByRole('banner')).toBeInViewport({ ratio: 1 });
 		const stories = page.getByRole('region', { name: 'Customer stories' });
 		const next = stories.getByRole('button', { name: 'Next story' });
 		const previous = stories.getByRole('button', { name: 'Previous story' });

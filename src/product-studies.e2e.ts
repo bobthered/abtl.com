@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 for (const width of [390, 1440]) {
-	test('photo concepts, custom previews and sticky branding at ' + width, async ({ page }) => {
+	test('photo concepts, custom previews and fixed branding at ' + width, async ({ page }) => {
 		await page.setViewportSize({ width, height: 900 });
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.goto('/markets/beverage');
@@ -19,7 +19,8 @@ for (const width of [390, 1440]) {
 		await page.getByRole('radio', { name: 'Flat artwork' }).check();
 		await expect(study.locator('[data-beer-preview]')).toBeVisible();
 		const header = page.locator('header').first();
-		await expect(header).toHaveCSS('position', 'sticky');
+		await expect(header).toHaveCSS('position', 'fixed');
+		await page.mouse.move(width - 5, 100);
 		await expect(header.locator('a[href="/"] svg').first()).toBeInViewport();
 		expect((await header.boundingBox())?.y).toBe(0);
 		await page.goto('/capabilities/attachments#patch');

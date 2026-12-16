@@ -189,7 +189,7 @@
 							? 'aspect-square h-auto w-[clamp(2.875rem,13vw,4rem)] md:w-[clamp(4.5rem,7.65vw,9rem)]'
 							: 'aspect-3/2 h-auto w-[clamp(3.75rem,17vw,6rem)] md:w-[clamp(6rem,10.5vw,13rem)]',
 						orbit
-							? 'absolute top-1/2 left-1/2 -translate-1/2 motion-safe:hover:translate-y-[-50%]'
+							? 'absolute top-1/2 left-1/2 -translate-1/2'
 							: 'disabled:opacity-100 [@media(scripting:enabled)]:invisible',
 						!orbit && index >= 6 && index < 18 && 'hidden'
 					)}
