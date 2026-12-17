@@ -5,19 +5,22 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 18677cff4bc4830ba9c9549efb38242abcd4a088 -->
+<!-- pending-base: 4ebbf9babb35ad9cb6a3e5251078e6d63d43b4a8 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-fix: unify primary buttons and stock-color overlays
+fix: restore the two-color logo on light backgrounds
 
-Use white text on primary-600 with primary-700 on hover and focus for quote links, homepage messaging and the Work page project link. Add browser coverage for both light and dark modes.
+Use Allen-Bailey blue and red in the light header, mobile menu and footer. Keep the white logo on dark surfaces and over the desktop homepage photo.
 
-Use full-opacity multiply blending for stock-color overlays, including homepage products in dark mode. Show navigation chevrons at full opacity and update the changelog.
-
-Wait for the variable-data controls to initialize after navigation before testing format changes at mobile and desktop widths.
+Add browser tests for both color schemes and update the changelog.
 ```
+
+## 2026-12-17
+
+- **fix: unify primary buttons and stock-color overlays** (`4ebbf9b`)
+  Standardize white text and teal hover states on primary actions, use full-opacity multiply overlays and restore full-opacity navigation chevrons. Test button colors and wait for variable-data controls before switching formats.
 
 ## 2026-12-16
 

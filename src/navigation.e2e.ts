@@ -3,6 +3,28 @@ import { createPageTitle } from './lib/pageTitle.js';
 import { quickLinks } from './lib/components/SiteNavigation/quickLinks.js';
 import { mainNavigation as sections, navigation as routeSections } from './lib/data/navigation.js';
 
+for (const colorScheme of ['light', 'dark'] as const) {
+	test('Logo follows the header and footer backgrounds in ' + colorScheme, async ({ page }) => {
+		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/?siteTheme=monochrome');
+		await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'monochrome');
+		const fills = (container: string) =>
+			page
+				.locator(container + ' a[href="/"] svg path')
+				.evaluateAll((paths) => [...new Set(paths.map((path) => getComputedStyle(path).fill))]);
+		const white = ['rgb(255, 255, 255)'];
+		const surface = colorScheme === 'light' ? ['rgb(40, 45, 91)', 'rgb(138, 24, 29)'] : white;
+		await expect.poll(() => fills('header')).toEqual(white);
+		await expect.poll(() => fills('footer')).toEqual(surface);
+		await page.getByRole('banner').getByRole('button', { name: 'Products', exact: true }).hover();
+		await expect.poll(() => fills('header')).toEqual(surface);
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.getByRole('button', { name: 'Open navigation menu' }).click();
+		await expect.poll(() => fills('#mobile-navigation')).toEqual(surface);
+	});
+}
+
 test('fixed header follows direction, mouse position and keyboard focus without shifting controls', async ({
 	page
 }) => {

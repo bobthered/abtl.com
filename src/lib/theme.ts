@@ -119,7 +119,7 @@ export const initializeTheme = () => {
 	);
 	theme.set.base('tag', 'block aspect-1/2 h-auto w-full');
 	theme.set.base('logo', 'inline-block h-auto w-32');
-	theme.set.variant('logo', 'onSurface', '[&_path]:fill-gray-950 dark:[&_path]:fill-white');
+	theme.set.variant('logo', 'onSurface', 'dark:[&_path]:fill-white');
 	theme.set.variant('logo', 'site', 'w-16 sm:w-20');
 	// Override link colors in every state so button-styled anchors match native buttons.
 	theme.update.base(
