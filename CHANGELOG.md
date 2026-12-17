@@ -5,21 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 0d4c79797ca8a1d312ebb534fa3c59c7e1c9f569 -->
+<!-- pending-base: 18677cff4bc4830ba9c9549efb38242abcd4a088 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-refactor: replace product illustrations with grayscale photography
+fix: unify primary buttons and stock-color overlays
 
-Apply stock-color overlays to market and capability photos, stock samples, Work page tools and shop thumbnails. Reveal original colors on interactive photos and keep the print loupe available.
+Use white text on primary-600 with primary-700 on hover and focus for quote links, homepage messaging and the Work page project link. Add browser coverage for both light and dark modes.
 
-Remove SVG mockups and show selected options, front and back details and variable records alongside the photos. Keep the attachment patch photo and its accent fixed when a swatch changes.
+Use full-opacity multiply blending for stock-color overlays, including homepage products in dark mode. Show navigation chevrons at full opacity and update the changelog.
 
-Share photographic CMYK separation between print tools, replace the shipping map and globe fallback with photos, and update documentation, the changelog and regression tests.
+Wait for the variable-data controls to initialize after navigation before testing format changes at mobile and desktop widths.
 ```
 
 ## 2026-12-16
+
+- **refactor: replace product illustrations with grayscale photography** (`18677cf`)
+  Use grayscale photos with stock-color overlays across market and capability pages, Work, stock samples and shop thumbnails. Keep the patch photo fixed during color selection, show product details alongside photos and share CMYK separation between print tools. Replace shipping illustrations with photos and update documentation and tests.
 
 - **feat: reveal full-color photos on hover and keyboard focus** (`0d4c797`)
   Pair grayscale photos and video with rectangular accents from the 21 stock colors. Restore full color on hover and keyboard focus, simplify the Work cards and keep market captions visible. Update appearance settings and browser coverage for photo transitions, navigation and the sample gallery.

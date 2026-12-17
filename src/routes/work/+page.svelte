@@ -100,11 +100,7 @@
 				<P class="mt-5 max-w-md text-lg text-gray-600 dark:text-gray-300">
 					Tell us what the tag or label goes on, how many you need and when you need them.
 				</P>
-				<A
-					variants={['button.base', 'button.variant.primary-bright']}
-					href="/contact#contact-inquiry"
-					class="mt-8"
-				>
+				<A variants={['button.base']} href="/contact#contact-inquiry" class="mt-8">
 					Start a project <ArrowRight class="size-4" aria-hidden="true" />
 				</A>
 			</Div>

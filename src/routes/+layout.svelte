@@ -359,7 +359,7 @@
 							/>
 						</A><A
 							href="/contact#contact-inquiry"
-							variants={['button.base', 'button.variant.primary-bright']}
+							variants={['button.base']}
 							class="group gap-2 px-4"
 						>
 							Get a quote<ArrowRight
@@ -370,7 +370,7 @@
 				</Div>
 				<A
 					href="/contact#contact-inquiry"
-					variants={['button.base', 'button.variant.primary-bright']}
+					variants={['button.base']}
 					class="min-h-10 px-2 py-2 whitespace-nowrap min-[360px]:px-3 xl:hidden max-[360px]:[&_svg]:hidden"
 				>
 					Get a quote <ArrowRight aria-hidden="true" class="size-3.5" />

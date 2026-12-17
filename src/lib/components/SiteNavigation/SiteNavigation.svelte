@@ -255,7 +255,7 @@
 					{item.label}<ChevronDown
 						aria-hidden="true"
 						class={twMerge(
-							'size-3.5 opacity-70 motion-safe:transition-transform',
+							'size-3.5 motion-safe:transition-transform',
 							activeIndex === index && 'rotate-180'
 						)}
 					/>

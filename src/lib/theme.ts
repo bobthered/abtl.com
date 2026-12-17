@@ -53,12 +53,6 @@ export const initializeTheme = () => {
 		'neutral',
 		'bg-gray-50 inset-ring-1 inset-ring-gray-200 dark:bg-gray-950 dark:inset-ring-gray-800'
 	);
-	// Set both foreground and background on every interactive state, including links using button styles.
-	theme.set.variant(
-		'button',
-		'primary-bright',
-		'bg-primary-500 text-black hover:bg-black hover:text-white focus:bg-black focus:text-white dark:bg-primary-400 dark:text-black dark:hover:bg-white dark:hover:text-black dark:focus:bg-white dark:focus:text-black'
-	);
 	theme.set.variant('button', 'large', 'min-h-13 gap-4 px-6 py-4 text-base');
 	theme.set.variant(
 		'button',
@@ -127,6 +121,7 @@ export const initializeTheme = () => {
 	theme.set.base('logo', 'inline-block h-auto w-32');
 	theme.set.variant('logo', 'onSurface', '[&_path]:fill-gray-950 dark:[&_path]:fill-white');
 	theme.set.variant('logo', 'site', 'w-16 sm:w-20');
+	// Override link colors in every state so button-styled anchors match native buttons.
 	theme.update.base(
 		'button',
 		'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-primary-600 hover:bg-primary-700 focus:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:bg-primary-700 px-6 py-3 text-sm leading-5 font-medium transition-[transform,background-color,color,box-shadow] duration-200 motion-safe:active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-500 motion-reduce:transition-none text-white hover:text-white focus:text-white dark:text-white dark:hover:text-white dark:focus:text-white dark:focus-visible:outline-primary-300'

@@ -169,7 +169,7 @@
 								isInteractive
 								class="grid size-full place-items-center"
 								imageClass="size-3/4 object-contain drop-shadow-xl"
-								overlayClass="w-2/5 mix-blend-multiply dark:mix-blend-hard-light"
+								overlayClass="w-2/5 mix-blend-multiply"
 							/>
 						</A>
 						<Div
@@ -420,7 +420,7 @@
 	<A
 		data-scroll-reveal="off"
 		href="/contact#contact-inquiry"
-		variants={['button.base', 'button.variant.primary-bright']}
+		variants={['button.base']}
 		aria-label="Leave us a message"
 		aria-haspopup="dialog"
 		onclick={(event) => {
@@ -464,10 +464,7 @@
 		placeholder="What are you printing?"
 	/>
 	<Div class="mt-5 flex flex-wrap items-center gap-4">
-		<Button
-			variants={['primary-bright']}
-			onclick={() => goto('/contact#contact-inquiry', { state: { inquiryDraft: message } })}
-		>
+		<Button onclick={() => goto('/contact#contact-inquiry', { state: { inquiryDraft: message } })}>
 			Continue to contact<ArrowRight class="size-4" aria-hidden="true" />
 		</Button>
 		<A

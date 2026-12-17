@@ -25,6 +25,21 @@ const contrast = (control: Locator) =>
 		return (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
 	});
 
+const expectPrimaryAction = async (action: Locator) => {
+	const page = action.page();
+	const expectColors = async (background: string) => {
+		await expect(action).toHaveCSS('background-color', background);
+		await expect(action).toHaveCSS('color', 'rgb(255, 255, 255)');
+	};
+	await page.mouse.move(1, 1);
+	await expectColors('rgb(0, 117, 117)');
+	await action.hover();
+	await expectColors('rgb(0, 96, 96)');
+	await page.mouse.move(1, 1);
+	await action.focus();
+	await expectColors('rgb(0, 96, 96)');
+};
+
 const tintOpacity = (photo: Locator) =>
 	photo
 		.locator('..')
@@ -92,6 +107,30 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await expect(page).toHaveURL(/\/resources\/artwork$/);
 		});
 	}
+	test(
+		'Primary links and buttons share rest, hover and focus colors in ' + colorScheme,
+		async ({ page }) => {
+			await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+			for (const width of [390, 1440]) {
+				await page.setViewportSize({ width, height: 900 });
+				await page.goto('/?siteTheme=' + (width === 390 ? 'monochrome' : 'current'));
+				await expect(page.locator('html')).toHaveAttribute(
+					'data-site-theme',
+					width === 390 ? 'monochrome' : 'current'
+				);
+				await expectPrimaryAction(
+					page.getByRole('banner').getByRole('link', { name: 'Get a quote' })
+				);
+				const message = page.getByRole('link', { name: 'Leave us a message' });
+				await expectPrimaryAction(message);
+				await message.click();
+				await expectPrimaryAction(page.getByRole('button', { name: 'Continue to contact' }));
+			}
+			await page.goto('/work');
+			await expectPrimaryAction(page.getByRole('link', { name: 'Start a project', exact: true }));
+		}
+	);
+
 	for (const palette of ['current', 'monochrome']) {
 		test(`Landing action contrast in ${palette} ${colorScheme}`, async ({ page }) => {
 			await page.setViewportSize({ width: 1340, height: 880 });

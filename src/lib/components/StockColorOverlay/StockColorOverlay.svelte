@@ -12,7 +12,7 @@
 	aria-hidden="true"
 	data-stock-overlay={color}
 	class={twMerge(
-		'pointer-events-none absolute inset-y-0 w-1/3 bg-current opacity-70 mix-blend-hard-light',
+		'pointer-events-none absolute inset-y-0 w-1/3 bg-current mix-blend-multiply',
 		getStockColor(color).className,
 		className
 	)}

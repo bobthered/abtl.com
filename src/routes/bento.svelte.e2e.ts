@@ -158,6 +158,7 @@ test('variable data preserves the supplied tag and compares matching code format
 	);
 	await page.goto('/capabilities/variable-data');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Variable data printing');
+	await expect(page.locator('[data-topic-ready]')).toHaveAttribute('data-topic-ready', 'true');
 	for (const width of [390, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
