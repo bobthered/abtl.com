@@ -5,21 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 9e41c2c12526a004fbfeac77fe893b76dd284ed2 -->
+<!-- pending-base: d3afc8ceb677fb7ea7e8af701b2894c0942dea5b -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: unify photo hover effects with 19 stock-color overlays
+fix: share the message button highlight across filled buttons
 
-Give EditorialPhoto a random overlay per image and an optional color override. Share a seed between server rendering and hydration so repeated photos keep the same tint. Exclude white and gray from overlays while keeping all 21 paper choices available.
+Apply the 1px white inset ring at 25% opacity through the global button theme. Keep transparent buttons clear and preserve outline and selection indicators.
 
-Reveal full color on hover across standalone photos, linked cards, homepage banners, the press video and Work previews. Support keyboard focus and reduced motion and keep active editing tools in full color.
+Use the shared highlight for search, the image viewer and the tag preview. Keep the floating shadow on the message button.
 
-Update browser tests, component guidance and the changelog.
+Cover the highlight and transparent exception in light and dark mode browser tests and update the changelog.
 ```
 
 ## 2026-12-17
+
+- **feat: unify photo hover effects with 19 stock-color overlays** (`d3afc8c`)
+  Share randomized photo overlays across the site, exclude white and gray while preserving all paper choices, and reveal full color on hover or keyboard focus. Update browser tests and component guidance.
 
 - **fix: restore the two-color logo on light backgrounds** (`9e41c2c`)
   Use company blue and red on light navigation and footer surfaces, preserve white over dark backgrounds and the desktop hero, and test both color schemes.

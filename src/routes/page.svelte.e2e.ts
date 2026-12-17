@@ -25,9 +25,14 @@ const contrast = (control: Locator) =>
 		return (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
 	});
 
+const expectHighlight = async (action: Locator) => {
+	await expect(action).toHaveCSS('box-shadow', /0\.25\) 0px 0px 0px 1px inset/);
+};
+
 const expectPrimaryAction = async (action: Locator) => {
 	const page = action.page();
 	const expectColors = async (background: string) => {
+		await expectHighlight(action);
 		await expect(action).toHaveCSS('background-color', background);
 		await expect(action).toHaveCSS('color', 'rgb(255, 255, 255)');
 	};
@@ -121,6 +126,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				await expectPrimaryAction(
 					page.getByRole('banner').getByRole('link', { name: 'Get a quote' })
 				);
+				await expectHighlight(page.getByRole('button', { name: 'Search site' }));
+				if (width === 390) {
+					await expect(page.getByRole('button', { name: 'Open navigation menu' })).not.toHaveCSS(
+						'box-shadow',
+						/0px 0px 0px 1px inset/
+					);
+				}
 				const message = page.getByRole('link', { name: 'Leave us a message' });
 				await expectPrimaryAction(message);
 				await message.click();

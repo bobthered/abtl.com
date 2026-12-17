@@ -407,7 +407,7 @@
 			event.preventDefault();
 			isMessageVisible = true;
 		}}
-		class="fixed right-4 bottom-4 z-10 px-3 py-2 shadow-lg inset-ring-1 inset-ring-white/25"
+		class="fixed right-4 bottom-4 z-10 px-3 py-2 shadow-lg"
 	>
 		<Mail class="size-5" aria-hidden="true" /><Span class="hidden sm:inline">
 			Leave us a message

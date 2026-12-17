@@ -137,7 +137,7 @@
 				<PrintLoupe image={background} bind:isInspecting overlay={canvas} />
 				<Button
 					type="button"
-					variants={['ghost']}
+					variants={['neutral']}
 					onclick={() => {
 						isInspecting = false;
 						isBack = !isBack;

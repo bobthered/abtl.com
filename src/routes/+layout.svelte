@@ -626,7 +626,7 @@
 	<Button
 		{...props}
 		bind:element={searchTrigger}
-		variants={['ghost', 'icon']}
+		variants={['icon']}
 		aria-label="Search site"
 		aria-haspopup="dialog"
 		class="bg-gray-200 text-gray-950 hover:bg-primary-100 hover:text-gray-950 focus:bg-primary-100 focus:text-gray-950 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600 dark:hover:text-white dark:focus:bg-gray-600 dark:focus:text-white [@media(scripting:none)]:hidden"

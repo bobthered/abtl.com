@@ -115,8 +115,8 @@
 >
 	<Div class="relative flex min-h-full flex-col items-center justify-center gap-4 p-6 sm:p-16">
 		<Button
-			variants={['neutral-outline', 'icon']}
-			class="fixed top-4 right-4 z-10 bg-gray-950/60 text-white inset-ring-white/40 hover:bg-gray-950 hover:text-white focus:bg-gray-950 focus:text-white dark:bg-gray-950/60 dark:inset-ring-white/40 dark:hover:bg-gray-950 dark:focus:bg-gray-950"
+			variants={['icon']}
+			class="fixed top-4 right-4 z-10 bg-gray-950/60 text-white hover:bg-gray-950 hover:text-white focus:bg-gray-950 focus:text-white dark:bg-gray-950/60 dark:hover:bg-gray-950 dark:focus:bg-gray-950"
 			aria-label="Close image"
 			onclick={() => (isVisible = false)}
 		>
