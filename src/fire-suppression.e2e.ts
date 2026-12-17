@@ -59,19 +59,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
 	}
 }
 
-test('market navigation starts fresh and the root redirects without JavaScript', async ({
+test('the market directory links to fire suppression without JavaScript', async ({
 	browser,
 	request
 }) => {
-	const response = await request.get('/markets?source=menu', { maxRedirects: 0 });
-	expect(response.status()).toBe(308);
-	expect(response.headers().location).toBe('/markets/fire-suppression?source=menu');
-	for (const old of ['equipment-service', 'retail', 'outdoor']) {
+	for (const old of ['equipment-service', 'outdoor']) {
 		expect((await request.get(`/markets/${old}`)).status()).toBe(404);
 	}
 	const context = await browser.newContext({ javaScriptEnabled: false });
 	const page = await context.newPage();
 	await page.goto('/markets');
+	await page
+		.locator('main')
+		.getByRole('link', { name: /Fire Suppression/ })
+		.click();
 	await expect(page).toHaveURL(/markets\/fire-suppression$/);
 	for (const product of [...tags, ...labels]) {
 		await expect(page.getByText(product.name, { exact: true }).first()).toBeAttached();

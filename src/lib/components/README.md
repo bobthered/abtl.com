@@ -1,7 +1,7 @@
 # Component ownership
 
 Import shared UI from `#lib/components`. This directory contains reusable components:
-Logo, BentoItem, BentoMedia, ImageLightbox, LightboxImage, Marquee, StockTag, the retained site-wide FloatingTags
+Logo, MarketLayout, BentoItem, BentoMedia, ImageLightbox, LightboxImage, Marquee, StockTag, the retained site-wide FloatingTags
 effect and settings, EditorialPhoto, ProductStudy, ShippingGlobe and WarehouseScene.
 
 The Work page owns SiteHero, Collection, Reach, Projects, PrintRegister and TagStudio under `src/routes/work/_components`. The gallery uses direct links to standalone pages. PrintRegister creates a browser preview of the four process inks from a transparent tag image. PrintLoupe is shared by Projects, TagStudio and ProductStudy. Place it alongside an object-cover photo with percentage-based object positioning in a positioned wrapper matching the displayed image. BentoSection, TagRain and TagMachine are retained experiments. StockTagColumns tests still use BentoSection to check the artwork in a tile.

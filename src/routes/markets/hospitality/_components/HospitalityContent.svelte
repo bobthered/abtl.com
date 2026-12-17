@@ -7,18 +7,17 @@
 		Container,
 		Div,
 		FlipPreview,
-		H1,
 		H2,
 		H3,
 		Input,
 		Label,
+		MarketLayout,
 		P,
 		ProductStudy,
 		RadioChoice,
 		Section
 	} from '#lib/components';
 	import { applications } from './applications';
-	import { ContentLayout } from '#lib/layouts';
 	import { Layers, Scissors } from '#lib/icons';
 	import { onMount } from 'svelte';
 
@@ -45,39 +44,20 @@
 	});
 </script>
 
-{#snippet introduction()}
-	<P variants={['eyebrow']}>Markets / Hospitality</P><H1 variants={['h2.variant.section']}>
-		Luggage tags &amp; claim checks
-	</H1>
-	<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-		A guest leaves three bags and walks away with one claim check. See how matching numbers keep the
-		pieces together at the bell desk, then explore valet tickets and door hangers.
-	</P>
-{/snippet}
-
-{#snippet callToAction()}
-	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-		Print for your property.
-	</H2>
-	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
-		Bring a sample, your branding, or a list of the tags your team uses. We'll work through the
-		format, numbering, printed information, and finishing for your hospitality project.
-	</P>
-	<A href="/contact#contact-inquiry" variants={['button.base', 'button.variant.large']}>
-		<ActionLabel>Plan your hospitality tags</ActionLabel>
-	</A>
-{/snippet}
-
 <Div data-hospitality-ready={isReady}>
-	<ContentLayout
+	<MarketLayout
 		chapters={[
 			['luggage-claim', 'Luggage claim tags'],
 			['hospitality-applications', 'Guest services'],
 			['guest-room', 'Door hangers']
 		]}
 		image="/images/studies/guest.webp"
-		{callToAction}
-		{introduction}
+		market="Hospitality"
+		title="Luggage tags &amp; claim checks"
+		description="A guest leaves three bags and walks away with one claim check. See how matching numbers keep the pieces together at the bell desk, then explore valet tickets and door hangers."
+		actionTitle="Print for your property."
+		actionText="Bring a sample, your branding, or a list of the tags your team uses. We'll work through the format, numbering, printed information, and finishing for your hospitality project."
+		actionLabel="Plan your hospitality tags"
 	>
 		<Section id="luggage-claim" variants={['surfaceAlternate']} aria-labelledby="luggage-heading">
 			<Container class="py-16 lg:py-24">
@@ -123,6 +103,10 @@
 							A set of matching labels identifies multiple pieces of luggage, while a separate claim
 							check stays with the guest. Put the same reference on every part, with your property
 							identity at the top.
+						</P><P class="mt-5 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+							For cruise embarkation and side trips, a two-sided manifold tag can carry five or more
+							peel-off labels with the same number. Choose cotton or elastic string for the handle,
+							or ask about a self-adhesive loop.
 						</P>
 						<Div class="mt-8 grid gap-4 sm:grid-cols-2">
 							<Div>
@@ -249,5 +233,5 @@
 				</Div>
 			</Container>
 		</Section>
-	</ContentLayout>
+	</MarketLayout>
 </Div>

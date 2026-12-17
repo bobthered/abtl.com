@@ -5,21 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: d3afc8ceb677fb7ea7e8af701b2894c0942dea5b -->
+<!-- pending-base: 3ed636f77f86f282811c00876da2fc194806a956 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-fix: share the message button highlight across filled buttons
+feat: expand markets and standardize industry pages
 
-Apply the 1px white inset ring at 25% opacity through the global button theme. Keep transparent buttons clear and preserve outline and selection indicators.
+Add a directory for 16 markets, eight new industry pages and two shellfish guides. Expand existing product information, connect the homepage and search, and preserve 14 published URLs with query-aware redirects.
 
-Use the shared highlight for search, the image viewer and the tag preview. Keep the floating shadow on the message button.
+Group market links in adjacent columns with a separate panel for shortcuts. Use MarketLayout for split introductions, chapter navigation and quote invitations across all markets and guides.
 
-Cover the highlight and transparent exception in light and dark mode browser tests and update the changelog.
+Add 29 high-resolution WebP images, print inspection and interactive application choices. Preserve existing product previews and update browser coverage, documentation and the changelog.
 ```
 
 ## 2026-12-17
+
+- **fix: share the message button highlight across filled buttons** (`3ed636f`)
+  Move the white inset highlight to the global button theme, preserve transparent and outlined controls, and test the shared styling in both color schemes.
 
 - **feat: unify photo hover effects with 19 stock-color overlays** (`d3afc8c`)
   Share randomized photo overlays across the site, exclude white and gray while preserving all paper choices, and reveal full color on hover or keyboard focus. Update browser tests and component guidance.

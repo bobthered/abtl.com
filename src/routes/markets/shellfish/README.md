@@ -1,10 +1,10 @@
 # Shellfish
 
-Route-owned market page using ContentLayout: title, standard-tag preview, pinfed preview, six-up laser sheet preview, and centered contact CTA. Markets navigation includes Shellfish alphabetically; its root redirect is unchanged.
+Route-owned market page using MarketLayout: title, standard-tag preview, pinfed preview, six-up laser sheet preview, and centered contact CTA.
 
 ## Product scope
 
-The owner confirmed standard and pinfed tags, including digger and harvester examples, plus laser-compatible sheets with six tags on an 8.5 x 11 inch sheet. Dealer/shipper is an additional custom-layout concept informed by industry research, not a confirmed stock SKU. The examples are deliberately incomplete artwork, not regulatory forms. Do not describe them as compliant, approved, certified, food-contact safe, or suitable for a specific printer. No material, coating, waterproof performance, individual tag dimensions, hole pitch, specific printer model, minimum order, or turnaround has been confirmed.
+The owner confirmed standard and pinfed tags, including digger and harvester examples, plus laser-compatible sheets with six tags on an 8.5 x 11 inch sheet. Dealer/shipper is an additional custom-layout concept informed by industry research, not a confirmed stock SKU. The examples are deliberately incomplete artwork, not regulatory forms. Do not describe them as compliant, approved, certified, food-contact safe, or suitable for a specific printer. The published shellfish page also describes ganged Tyvek® tags and fastening options. No coating, waterproof performance, individual tag dimensions, hole pitch, specific printer model, minimum order, or turnaround has been confirmed.
 
 ## Research
 

@@ -5,7 +5,7 @@ export const applications = [
 		name: 'Valet tags',
 		title: 'Keep the vehicle and claim connected.',
 		description:
-			'Plan matching identifiers and useful fields for the vehicle, key, and guest claim. Build the layout around the way your valet team receives and returns vehicles.',
+			'Separate a perforated ticket into vehicle, key and guest sections. Repeat the number and barcode on each part so the attendant can match them at pickup.',
 		fields: ['Vehicle / plate', 'Date / time', 'Attendant'],
 		printTitle: 'VALET CLAIM'
 	},
@@ -32,7 +32,7 @@ export const applications = [
 		name: 'Laundry & dry-cleaning tags',
 		title: 'Keep the service details together.',
 		description:
-			'Organize guest-service items with room or reference information, item details, and the requested service. Share the handling and exposure your tag needs to suit.',
+			'Record the room and requested service on guest laundry. For staff uniforms, use a repair tag to mark the garment, the alteration and the department it returns to.',
 		fields: ['Room / reference', 'Items / service', 'Collection date'],
 		printTitle: 'LAUNDRY SERVICE'
 	},

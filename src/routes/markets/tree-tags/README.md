@@ -1,6 +1,6 @@
 # Tree Tags
 
-Route-owned market page using `ContentLayout` for the shared title, two alternating body sections, and centered closing contact invitation. Navigation adds Tree Tags after Fire Suppression; the Markets root continues to redirect to Fire Suppression.
+Route-owned market page using `MarketLayout` for the shared title, two alternating body sections, and centered closing contact invitation.
 
 The owner supplies the product scope: standard tag shape and custom die-cut tree shapes, available on any substrate, with Polyart and Tyvek most popular. Copy does not infer grades, dimensions, material performance, or certifications. The introduction contains the owner-provided substrate overview.
 

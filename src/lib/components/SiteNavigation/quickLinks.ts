@@ -1,3 +1,5 @@
+import { shellfishGuides } from '../../data/navigation';
+
 // Local fragments open the relevant section. Other paths lead to related tools or examples.
 export const quickLinks: Record<string, [label: string, href: string][]> = {
 	'/products/labels': [
@@ -54,6 +56,38 @@ export const quickLinks: Record<string, [label: string, href: string][]> = {
 		['Stock releases', '#warehouse-shelf-heading'],
 		['Delivery timing', '#warehouse-timing-heading']
 	],
+	'/markets/agriculture': [
+		['At harvest', '#example-0'],
+		['Seed bags & nursery stock', '#example-1']
+	],
+	'/markets/automotive': [
+		['On the assembly line', '#example-0'],
+		['At the service counter', '#example-1']
+	],
+	'/markets/brick-and-concrete': [
+		['Wrap, strap or stick', '#example-0'],
+		['Instructions on the cube', '#example-1']
+	],
+	'/markets/chemical': [
+		['Drums & returnable jugs', '#example-0'],
+		['Valves & tank wash records', '#example-1']
+	],
+	'/markets/rebar-steel-fabrication': [
+		['Bundle identification', '#example-0'],
+		['Shop & delivery copies', '#example-1']
+	],
+	'/markets/retail': [
+		['From rack to register', '#example-0'],
+		['Pricing & promotions', '#example-1']
+	],
+	'/markets/service': [
+		['Repair & rental counters', '#example-0'],
+		['Passenger & parcel claims', '#example-1']
+	],
+	'/markets/wire-cable': [
+		['Reels & inventory', '#example-0'],
+		['Printing on the line', '#example-1']
+	],
 	'/markets/beverage': [
 		['Can labels', '#beverage-beer'],
 		['Growler tags', '#beverage-growlers'],
@@ -65,7 +99,7 @@ export const quickLinks: Record<string, [label: string, href: string][]> = {
 		['Neck collars', '#collars']
 	],
 	'/markets/healthcare': [
-		['Healthcare applications', '#details'],
+		['Healthcare applications', '#example-0'],
 		['Variable data', '/capabilities/variable-data']
 	],
 	'/markets/hospitality': [
@@ -74,7 +108,7 @@ export const quickLinks: Record<string, [label: string, href: string][]> = {
 		['Door hangers', '#guest-room']
 	],
 	'/markets/industrial-manufacturing': [
-		['Industrial applications', '#details'],
+		['Industrial applications', '#example-0'],
 		['Synthetic materials', '/capabilities/synthetic-materials']
 	],
 	'/markets/merchandise-tags': [
@@ -84,7 +118,8 @@ export const quickLinks: Record<string, [label: string, href: string][]> = {
 	'/markets/shellfish': [
 		['Standard tags', '#shellfish-standard'],
 		['Pinfed tags', '#shellfish-pinfed'],
-		['Sheeted tags', '#shellfish-sheets']
+		['Sheeted tags', '#shellfish-sheets'],
+		...shellfishGuides.map(({ label, href }): [string, string] => [label, href])
 	],
 	'/markets/tree-tags': [
 		['Standard tree tags', '#tree-standard'],

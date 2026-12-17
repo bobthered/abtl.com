@@ -42,8 +42,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				true
 			);
 			expect(
-				(await request.get('/markets?source=beverage', { maxRedirects: 0 })).headers().location
-			).toBe('/markets/fire-suppression?source=beverage');
+				await (await request.get('/markets?source=beverage', { maxRedirects: 0 })).text()
+			).toContain('href="/markets/beverage"');
 			await page.screenshot({
 				path: `.svelte-kit/beverage-${width}-${colorScheme}.png`,
 				fullPage: true

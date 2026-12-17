@@ -7,18 +7,17 @@
 		Container,
 		Div,
 		FlipPreview,
-		H1,
 		H2,
 		H3,
 		Input,
 		Label,
+		MarketLayout,
 		P,
 		ProductStudy,
 		RadioChoice,
 		Section
 	} from '#lib/components';
 	import { ArrowDown, RotateCcw } from '#lib/icons';
-	import { ContentLayout } from '#lib/layouts';
 	import { onMount } from 'svelte';
 	import { tagExamples } from './examples';
 
@@ -47,36 +46,34 @@
 	});
 </script>
 
-{#snippet introduction()}
-	<P variants={['eyebrow']}>Markets / Shellfish</P>
-	<H1 variants={['h2.variant.section']}>Shellfish harvest tags</H1>
-	<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-		Carry the harvest area, species and company name from the growing site to the buyer. Try a
-		record on standard, pinfed and laser-compatible tags, or ask about four-up formats.
+{#snippet extra()}<Div class="mt-5 flex flex-wrap gap-4">
+		<A href="/markets/shellfish/traceability" variants={['accent']}>Trace a harvest</A><A
+			href="/markets/shellfish/marketing"
+			variants={['accent']}
+		>
+			Market your shellfish
+		</A>
+	</Div><P class="mt-4 max-w-2xl text-gray-600 dark:text-gray-300">
+		For bags and bins, choose a stainless steel diamond deadlock, parcel hook, UV-resistant cable
+		tie or 12-inch double wire.
 	</P>
-{/snippet}
-
-{#snippet callToAction()}
-	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">Plan your next run.</H2>
-	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
-		Send your current tag, approved wording, or a sample of your current stock. We'll work through
-		the format, printed fields, numbering, and finishing for your shellfish tags.
-	</P>
-	<A href="/contact#contact-inquiry" variants={['button.base', 'button.variant.large']}>
-		<ActionLabel>Plan your shellfish tags</ActionLabel>
-	</A>
 {/snippet}
 
 <Div data-shellfish-ready={isReady}>
-	<ContentLayout
+	<MarketLayout
 		chapters={[
 			['shellfish-standard', 'Standard tags'],
 			['shellfish-pinfed', 'Pinfed tags'],
 			['shellfish-sheets', 'Sheeted tags']
 		]}
 		image="/images/studies/shellfish.webp"
-		{callToAction}
-		{introduction}
+		market="Shellfish"
+		title="Shellfish harvest tags"
+		description="Carry the harvest area, species and company name from the growing site to the buyer. Try a record on standard, pinfed and laser-compatible tags, or ask about four-up formats."
+		actionTitle="Plan your next run."
+		actionText="Send your current tag, approved wording, or a sample of your current stock. We'll work through the format, printed fields, numbering, and finishing for your shellfish tags."
+		actionLabel="Plan your shellfish tags"
+		{extra}
 	>
 		<Section
 			id="shellfish-standard"
@@ -103,6 +100,10 @@
 							From a digger at the landing to a harvester preparing the day's catch, start with a
 							familiar tag and a layout that puts the right fields in reach. Explore these print
 							concepts, then make one your own.
+						</P><P class="mt-5 text-lg text-gray-600 dark:text-gray-300">
+							Write by hand on ganged Tyvek? tags or use thermal transfer stock for changing lot
+							information. Ask about lobster crate tags, wet storage, depuration, shucking and
+							post-harvest treatment records.
 						</P>
 						<Div class="mt-8 grid gap-4" role="radiogroup" aria-label="Shellfish tag example">
 							{#each tagExamples as example (example.id)}<RadioChoice
@@ -311,5 +312,5 @@
 				</Div>
 			</Container>
 		</Section>
-	</ContentLayout>
+	</MarketLayout>
 </Div>

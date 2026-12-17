@@ -238,8 +238,6 @@ for (const path of [
 	'/resources/artwork',
 	'/resources/material-guide',
 	'/resources/ordering',
-	'/markets/industrial-manufacturing',
-	'/markets/healthcare',
 	'/products/manifold-tags',
 	'/products/ribbons',
 	'/capabilities/finishing'

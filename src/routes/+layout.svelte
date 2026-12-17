@@ -19,7 +19,7 @@
 		Span,
 		ThemeComparison
 	} from '#lib/components';
-	import { allNavigation, mobileNavigation } from '#lib/data/navigation.js';
+	import { allNavigation, mobileNavigation, shellfishGuides } from '#lib/data/navigation.js';
 	import { ArrowRight, ArrowUp, ChevronDown, Menu, Minus, Plus, Search, X } from '#lib/icons';
 	import {
 		backgroundImages,
@@ -77,6 +77,7 @@
 			{ href, label, description },
 			...children
 		]),
+		...shellfishGuides,
 		{ href: '/careers', label: 'Careers', description: 'jobs' },
 		{ href: '/work#studio', label: 'Tag studio', description: 'personalize a tag' },
 		{ href: '/sign-in', label: 'Sign in', description: 'Order online' }

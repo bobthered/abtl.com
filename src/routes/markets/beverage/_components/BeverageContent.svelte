@@ -6,15 +6,14 @@
 		Container,
 		Div,
 		FlipPreview,
-		H1,
 		H2,
+		MarketLayout,
 		P,
 		ProductStudy,
 		RadioChoice,
 		Section
 	} from '#lib/components';
 	import { beerConcepts, wineConcepts } from './options';
-	import { ContentLayout } from '#lib/layouts';
 	import { onMount } from 'svelte';
 
 	// consts
@@ -41,36 +40,20 @@
 	});
 </script>
 
-{#snippet introduction()}
-	<P variants={['eyebrow']}>Markets / Beverage</P>
-	<H1 variants={['h2.variant.section']}>Beverage labels &amp; hang tags</H1>
-	<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-		A can goes from the filling line to the cooler. A growler comes back for a refill. Compare a
-		printed wrap, a removable neck tag and a wine label on glass.
-	</P>
-{/snippet}
-
-{#snippet callToAction()}
-	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">Plan your next label.</H2>
-	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
-		Send your artwork, a container sample, or the tag you have in mind. We'll work through shape,
-		print layout, application conditions, and attachments for your project.
-	</P>
-	<A href="/contact#contact-inquiry" variants={['button.base', 'button.variant.large']}>
-		<ActionLabel>Plan your beverage project</ActionLabel>
-	</A>
-{/snippet}
-
 <Div data-beverage-ready={isReady}>
-	<ContentLayout
+	<MarketLayout
 		chapters={[
 			['beverage-beer', 'Can labels'],
 			['beverage-growlers', 'Growler tags'],
 			['beverage-wine', 'Wine labels']
 		]}
 		image="/images/products/terra.webp"
-		{callToAction}
-		{introduction}
+		market="Beverage"
+		title="Beverage labels &amp; hang tags"
+		description="A can goes from the filling line to the cooler. A growler comes back for a refill. Compare a printed wrap, a removable neck tag and a wine label on glass."
+		actionTitle="Plan your next label."
+		actionText="Send your artwork, a container sample, or the tag you have in mind. We'll work through shape, print layout, application conditions, and attachments for your project."
+		actionLabel="Plan your beverage project"
 	>
 		<Section
 			id="beverage-beer"
@@ -240,5 +223,5 @@
 				</Div>
 			</Container>
 		</Section>
-	</ContentLayout>
+	</MarketLayout>
 </Div>

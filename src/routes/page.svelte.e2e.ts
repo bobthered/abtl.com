@@ -74,12 +74,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await page.getByRole('button', { name: 'Next highlight' }).click();
 			await page.locator('#showcase a').click();
 			await expect(page.locator('#products h3')).toHaveCount(4);
-			const marketLinks = page.locator('#markets a:visible');
+			const marketLinks = page.locator('#markets a:visible').filter({ has: page.locator('img') });
 			if (width < 640) {
 				await expect(marketLinks).toHaveCount(3);
 				await page.getByRole('button', { name: 'Load more' }).click();
 			}
 			await expect(marketLinks).toHaveCount(9);
+			await expect(page.getByRole('link', { name: 'Explore all markets' })).toHaveAttribute(
+				'href',
+				'/markets'
+			);
 			await marketLinks.first().scrollIntoViewIfNeeded();
 			// Enter the first tile by keyboard after using the pointer on the hero.
 			await marketLinks.nth(1).focus();
@@ -178,7 +182,7 @@ test('market photos reveal their original colors without moving the product or c
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
-	const cards = page.locator('#markets a');
+	const cards = page.locator('#markets a').filter({ has: page.locator('img') });
 	const card = cards.first();
 	await card.evaluate((node) => node.scrollIntoView({ behavior: 'instant', block: 'center' }));
 	await expect(card).toHaveAttribute('data-scroll-reveal-state', 'complete');

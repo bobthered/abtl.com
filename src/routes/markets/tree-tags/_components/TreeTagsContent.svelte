@@ -6,15 +6,14 @@
 		Container,
 		Div,
 		FlipPreview,
-		H1,
 		H2,
 		Input,
 		Label,
+		MarketLayout,
 		P,
 		ProductStudy,
 		Section
 	} from '#lib/components';
-	import { ContentLayout } from '#lib/layouts';
 	import nursery from '#lib/assets/tags/photos/green-light.webp';
 	import { onMount } from 'svelte';
 
@@ -35,35 +34,25 @@
 	});
 </script>
 
-{#snippet introduction()}
-	<P variants={['eyebrow']}>Markets / Tree Tags</P>
-	<H1 variants={['h2.variant.section']}>Tree tags for farms &amp; nurseries</H1>
-	<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-		Help shoppers spot a Fraser fir in a row of evergreens. Try your farm name and a tree number on
-		a classic tag or a custom silhouette. Ask about Polyart and Tyvek for outdoor use.
+{#snippet extra()}<P class="mt-4">
+		<A variants={['accent']} href="/markets/agriculture">Explore seed, harvest and pallet tags</A>
 	</P>
-{/snippet}
-
-{#snippet callToAction()}
-	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">Order your tree tags.</H2>
-	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
-		Share a sample, your artwork, or the shape you have in mind. We'll work through the substrate,
-		printed details, and finishing for your tree tags.
-	</P>
-	<A href="/contact#contact-inquiry" variants={['button.base', 'button.variant.large']}>
-		<ActionLabel>Plan your tree tags</ActionLabel>
-	</A>
 {/snippet}
 
 <Div data-tree-tags-ready={isReady}>
-	<ContentLayout
+	<MarketLayout
 		chapters={[
 			['tree-standard', 'Standard tree tags'],
 			['tree-die-cut', 'Custom die cuts']
 		]}
 		image={nursery}
-		{callToAction}
-		{introduction}
+		market="Tree Tags"
+		title="Tree tags for farms &amp; nurseries"
+		description="Help shoppers spot a Fraser fir in a row of evergreens. Try your farm name and a tree number on a classic tag or a custom silhouette. Ask about Polyart and Tyvek for outdoor use."
+		actionTitle="Order your tree tags."
+		actionText="Share a sample, your artwork, or the shape you have in mind. We'll work through the substrate, printed details, and finishing for your tree tags."
+		actionLabel="Plan your tree tags"
+		{extra}
 	>
 		<Section
 			id="tree-standard"
@@ -171,5 +160,5 @@
 				</Div>
 			</Container>
 		</Section>
-	</ContentLayout>
+	</MarketLayout>
 </Div>

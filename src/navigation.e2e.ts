@@ -169,7 +169,8 @@ test('mega menu pairs primary links with keyboard-accessible shortcuts and a res
 	await expect(panel).toHaveCount(0);
 	await markets.focus();
 	await markets.press('ArrowDown');
-	await expect(beverage).toBeFocused();
+	await expect(panel.getByRole('link', { name: 'Agriculture', exact: true })).toBeFocused();
+	await beverage.focus();
 	await page.keyboard.press('Tab');
 	await expect(cans).toBeFocused();
 	await page.keyboard.press('Enter');
@@ -288,16 +289,14 @@ test('navigation pages render with real links and customer sign-in', async ({ pa
 		await expect(page.locator('main h1')).toBeVisible();
 		const expectedRoute =
 			route === 'markets'
-				? '/markets/fire-suppression'
+				? '/markets'
 				: (routeSections.find((section) => section.href === `/${route}`)?.children[0]?.href ??
 					`/${route}`);
 		await expect(page).toHaveURL(expectedRoute);
 		await expect(page).toHaveTitle(
 			expectedRoute === '/capabilities/attachments'
 				? 'Attachments | Allen-Bailey Tag & Label'
-				: expectedRoute === '/markets/fire-suppression'
-					? 'Fire Suppression | Allen-Bailey Tag & Label'
-					: createPageTitle(expectedRoute)
+				: createPageTitle(expectedRoute)
 		);
 		const mainNavigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
 		await expect(
@@ -415,10 +414,13 @@ test('submenus show sorted route titles and all destinations exist', async ({ pa
 	for (const section of sections) {
 		if (section.children.length) {
 			const response = await request.get(`${section.href}?source=menu`, { maxRedirects: 0 });
-			expect(response.status()).toBe(308);
-			expect(section.children.map((child) => `${child.href}?source=menu`)).toContain(
-				response.headers().location
-			);
+			if (section.href === '/markets') expect(response.status()).toBe(200);
+			else {
+				expect(response.status()).toBe(308);
+				expect(section.children.map((child) => `${child.href}?source=menu`)).toContain(
+					response.headers().location
+				);
+			}
 			await mainNavigation.getByRole('button', { name: section.label, exact: true }).hover();
 			await expect(
 				page
@@ -577,15 +579,18 @@ test('mobile utilities live in the menu and submenus slide with matching link si
 	await expect(submenu).not.toBeVisible();
 });
 
-test('section roots redirect on the server without JavaScript', async ({ browser, baseURL }) => {
+test('section roots resolve on the server without JavaScript', async ({ browser, baseURL }) => {
 	const context = await browser.newContext({ javaScriptEnabled: false });
 	const page = await context.newPage();
 	for (const section of sections.filter((section) => section.children.length)) {
 		const response = await page.goto(`${baseURL}${section.href}?source=direct`);
 		expect(response?.status()).toBe(200);
-		expect(section.children.map((child) => `${baseURL}${child.href}?source=direct`)).toContain(
-			page.url()
-		);
+		if (section.href === '/markets')
+			await expect(page).toHaveURL(`${baseURL}/markets?source=direct`);
+		else
+			expect(section.children.map((child) => `${baseURL}${child.href}?source=direct`)).toContain(
+				page.url()
+			);
 		await expect(page.locator('main h1')).toBeVisible();
 	}
 	await context.close();

@@ -156,8 +156,8 @@
 		clearTimeout(childTimer);
 		if (!activeChild || isImmediate) activeChild = href;
 		else {
-			// Allow diagonal pointer travel to the middle column across other rows.
-			childTimer = setTimeout(() => (activeChild = href), 140);
+			// Give the pointer time to cross other rows on the way to the shortcuts.
+			childTimer = setTimeout(() => (activeChild = href), href.startsWith('/markets/') ? 260 : 140);
 		}
 	};
 	const scheduleClose = () => {
@@ -301,6 +301,7 @@
 				>
 					<Div class="relative grid overflow-x-clip">
 						{#each panels as panel (panel.id)}
+							{@const isMarkets = panel.section.href === '/markets'}
 							{@const isResources = panel.section.href === '/resources'}
 							<Div
 								data-nav-panel
@@ -318,10 +319,20 @@
 									{ x: isReducedMotion ? 0 : -direction * 96, duration: isReducedMotion ? 0 : 320 }
 								]}
 							>
-								<Container class="grid grid-cols-[4fr_1fr] gap-4 min-[1400px]:px-47 xl:px-40">
+								<Container
+									class={twMerge(
+										'grid grid-cols-[4fr_1fr] gap-4',
+										!isMarkets && 'min-[1400px]:px-47 xl:px-40'
+									)}
+								>
 									<Div>
 										<P class={headingClass}>{panel.section.label}</P>
-										<Nav class="relative" aria-labelledby={`nav-trigger-${panel.index}`}>
+										<Nav
+											class={isMarkets
+												? 'relative grid grid-flow-col grid-cols-2 grid-rows-8 gap-x-4 pr-[36%]'
+												: 'relative'}
+											aria-labelledby={`nav-trigger-${panel.index}`}
+										>
 											{#each panel.section.children as child (child.href)}
 												{@const links = quickLinks[child.href]}
 												{@const isActive = activeChild === child.href}
@@ -330,6 +341,9 @@
 													variants={['ghost']}
 													class={twMerge(
 														'flex min-h-12.5 w-2/5 items-center gap-2 pr-3 text-xl leading-tight font-medium tracking-tight text-gray-950 hover:text-primary-700 focus:text-primary-700 dark:text-white dark:hover:text-primary-300 dark:focus:text-primary-300',
+														isMarkets &&
+															'w-full justify-between rounded-sm px-3 hover:bg-gray-50 dark:hover:bg-gray-900',
+														isMarkets && isActive && 'bg-gray-50 dark:bg-gray-900',
 														isActive && 'text-primary-700 dark:text-primary-300'
 													)}
 													onpointerenter={(event) => {
@@ -355,9 +369,19 @@
 													<Div
 														role="group"
 														aria-label={child.label}
-														class="absolute inset-y-0 right-0 w-3/5 pt-1 pr-6"
+														class={twMerge(
+															'absolute inset-y-0 right-0 w-3/5 pt-1 pr-6',
+															isMarkets &&
+																'w-[34%] rounded-sm bg-gray-50 px-6 py-5 dark:bg-gray-900'
+														)}
 														onpointerenter={() => clearTimeout(childTimer)}
 													>
+														{#if isMarkets}
+															<P class={headingClass}>{child.label}</P>
+															<P class="mb-3 text-sm text-gray-600 dark:text-gray-300">
+																{child.description}
+															</P>
+														{/if}
 														{#each links as [label, href], linkIndex (href)}
 															<A
 																variants={['ghost']}
@@ -372,6 +396,24 @@
 													</Div>
 												{/if}
 											{/each}
+											{#if isMarkets}
+												{#if !activeChild}
+													<Div
+														class="absolute inset-y-0 right-0 w-[34%] rounded-sm bg-gray-50 px-6 py-5 dark:bg-gray-900"
+													>
+														<P class={headingClass}>Explore by industry</P>
+														<P class="text-sm text-gray-600 dark:text-gray-300">
+															Choose a market to explore its products, materials and printing
+															options.
+														</P>
+													</Div>
+												{/if}
+												<Div class="absolute right-6 bottom-5">
+													<A href="/markets" variants={['accent']} class="text-sm" onclick={close}>
+														Browse all markets
+													</A>
+												</Div>
+											{/if}
 										</Nav>
 									</Div>
 									<Div class="border-l border-gray-200 pl-10 dark:border-gray-700">

@@ -6,15 +6,14 @@
 		ColorSwatch,
 		Container,
 		Div,
-		H1,
 		H2,
+		MarketLayout,
 		P,
 		ProductStudy,
 		RadioChoice,
 		Section,
 		Span
 	} from '#lib/components';
-	import { ContentLayout } from '#lib/layouts';
 	import { merchandiseSizes } from './sizes';
 	import { onMount } from 'svelte';
 	import { stockColors } from '#lib/data/stockColors.js';
@@ -42,37 +41,27 @@
 	});
 </script>
 
-{#snippet introduction()}
-	<P variants={['eyebrow']}>Markets / Merchandise Tags</P>
-	<H1 variants={['h2.variant.section']}>Merchandise &amp; jewelry tags</H1>
-	<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-		From a bracelet clasp to a denim seam, find a tag that leaves room for the price. Compare nine
-		sizes, knotted string and all 21 stock colors.
+{#snippet extra()}<P class="mt-4">
+		<A variants={['accent']} href="/markets/retail">
+			Compare retail labelers, fasteners and price labels
+		</A>
 	</P>
-{/snippet}
-
-{#snippet callToAction()}
-	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-		Choose a tag for your range.
-	</H2>
-	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
-		Tell us your preferred stock color and numbered size, or send a sample of the tag you use. We'll
-		help work through the details for your merchandise.
-	</P>
-	<A href="/contact#contact-inquiry" variants={['button.base', 'button.variant.large']}>
-		<ActionLabel>Plan your merchandise tags</ActionLabel>
-	</A>
 {/snippet}
 
 <Div data-merchandise-ready={isReady}>
-	<ContentLayout
+	<MarketLayout
 		chapters={[
 			['merchandise-colors', 'Tag colors'],
 			['merchandise-sizes', 'Sizes #1 through #9']
 		]}
 		image={textile}
-		{callToAction}
-		{introduction}
+		market="Merchandise Tags"
+		title="Merchandise &amp; jewelry tags"
+		description="From a bracelet clasp to a denim seam, find a tag that leaves room for the price. Compare nine sizes, knotted string and all 21 stock colors."
+		actionTitle="Choose a tag for your range."
+		actionText="Tell us your preferred stock color and numbered size, or send a sample of the tag you use. We'll help work through the details for your merchandise."
+		actionLabel="Plan your merchandise tags"
+		{extra}
 	>
 		<Section
 			id="merchandise-colors"
@@ -188,5 +177,5 @@
 				</Div>
 			</Container>
 		</Section>
-	</ContentLayout>
+	</MarketLayout>
 </Div>

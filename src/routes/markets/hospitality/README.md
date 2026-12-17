@@ -1,6 +1,6 @@
 # Hospitality
 
-Route-owned market page using `ContentLayout` for the shared title, three alternating body sections, and centered contact invitation. Navigation sorts Hospitality between Fire Suppression and Tree Tags; the Markets root retains its Fire Suppression redirect.
+Route-owned market page using `MarketLayout` for the shared title, three alternating body sections, and centered contact invitation.
 
 Independent research of printed-product catalogs informed seven application groups: luggage claims, valet, coat checks, lost-and-found, laundry/dry-cleaning service identification, bathrobe/amenity tags, and door hangers. These are custom-project applications, not a verified stock list. Only luggage claim was explicitly named by the owner. Do not invent SKUs, availability, materials, wash resistance, dimensions, prices, or turnaround. Laundry examples organize service information; they do not claim to survive washing or dry cleaning. No electronic/RFID features are represented.
 

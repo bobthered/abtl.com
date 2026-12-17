@@ -1,6 +1,6 @@
 # Beverage
 
-Route-owned market page with ContentLayout: title, beer can labels (surfaceAlternate), growler tags (surface), wine labels (surfaceAlternate), and shared contrasting contact CTA. Beverage is alphabetized first in Markets; the existing permanent Markets root redirect remains Fire Suppression. Navigation tests distinguish a valid default destination from alphabetic menu position.
+Route-owned market page with MarketLayout: title, beer can labels (surfaceAlternate), growler tags (surface), wine labels (surfaceAlternate), and shared contrasting contact CTA.
 
 ## Product scope and artwork
 
@@ -18,4 +18,4 @@ Reviewed October 17, 2026. Research informed three independent product sections 
 
 Industry material research also highlighted application temperature, condensation, and chilled-service exposure as construction questions. These are discussion points, not evidence of this company's stock materials or label performance.
 
-Browser tests cover the concepts, elastic selection, two-sided wine messaging, keyboard access, both themes, server-rendered defaults and the Markets redirect.
+Browser tests cover the concepts, elastic selection, two-sided wine messaging, keyboard access, both themes, server-rendered defaults and the Markets directory link.

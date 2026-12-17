@@ -262,6 +262,11 @@
 			>
 				{isExpanded ? 'Show fewer markets' : 'Load more'}
 			</Button>
+			<Div class="mt-8">
+				<A href="/markets" variants={['accent']} class="inline-flex items-center gap-2">
+					Explore all markets<ArrowRight class="size-5" aria-hidden="true" />
+				</A>
+			</Div>
 		</Container>
 	</Section>
 	<Section
