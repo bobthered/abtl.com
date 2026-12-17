@@ -114,7 +114,6 @@
 						class="group/photo relative aspect-[1.38] overflow-hidden rounded-sm lg:aspect-[1.55]"
 					>
 						<EditorialPhoto
-							isInteractive
 							bind:element={images[i]}
 							loading="lazy"
 							alt={project.alt}

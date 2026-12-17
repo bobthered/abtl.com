@@ -5,19 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 4ebbf9babb35ad9cb6a3e5251078e6d63d43b4a8 -->
+<!-- pending-base: 9e41c2c12526a004fbfeac77fe893b76dd284ed2 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-fix: restore the two-color logo on light backgrounds
+feat: unify photo hover effects with 19 stock-color overlays
 
-Use Allen-Bailey blue and red in the light header, mobile menu and footer. Keep the white logo on dark surfaces and over the desktop homepage photo.
+Give EditorialPhoto a random overlay per image and an optional color override. Share a seed between server rendering and hydration so repeated photos keep the same tint. Exclude white and gray from overlays while keeping all 21 paper choices available.
 
-Add browser tests for both color schemes and update the changelog.
+Reveal full color on hover across standalone photos, linked cards, homepage banners, the press video and Work previews. Support keyboard focus and reduced motion and keep active editing tools in full color.
+
+Update browser tests, component guidance and the changelog.
 ```
 
 ## 2026-12-17
+
+- **fix: restore the two-color logo on light backgrounds** (`9e41c2c`)
+  Use company blue and red on light navigation and footer surfaces, preserve white over dark backgrounds and the desktop hero, and test both color schemes.
 
 - **fix: unify primary buttons and stock-color overlays** (`4ebbf9b`)
   Standardize white text and teal hover states on primary actions, use full-opacity multiply overlays and restore full-opacity navigation chevrons. Test button colors and wait for variable-data controls before switching formats.

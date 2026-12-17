@@ -17,13 +17,13 @@ for (const [path, selector] of [
 		const overlay = area.locator('[data-stock-overlay]').first();
 		await control.scrollIntoViewIfNeeded();
 		await page.mouse.move(1, 1);
-		await expect(overlay).toHaveCSS('opacity', '0.7');
+		await expect(overlay).toHaveCSS('opacity', '1');
 		await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
 		await control.hover();
 		await expect(overlay).toHaveCSS('opacity', '0');
 		await expect(photo).toHaveCSS('filter', /grayscale\(0\)/);
 		await page.mouse.move(1, 1);
-		await expect(overlay).toHaveCSS('opacity', '0.7');
+		await expect(overlay).toHaveCSS('opacity', '1');
 		await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
 	});
 }

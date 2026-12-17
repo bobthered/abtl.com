@@ -265,9 +265,9 @@ test('stock color preview and sample action reveal on the standalone page', asyn
 		'white'
 	);
 	await expect(preview.locator('img')).toHaveAttribute('src', /white/);
-	await expect(preview.locator('[data-stock-overlay]')).toHaveAttribute(
+	await expect(preview.locator('[data-stock-overlay]')).not.toHaveAttribute(
 		'data-stock-overlay',
-		'white'
+		/^(white|gray)$/
 	);
 	// Bring the CTA past the 20% inset, rather than merely inside the viewport.
 	await samples.evaluate((element) =>

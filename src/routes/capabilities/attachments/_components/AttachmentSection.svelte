@@ -81,11 +81,7 @@
 					</P>
 				{/if}
 			</Div>
-			<ProductStudy
-				color={option.id === 'patch' ? 'blue-light' : undefined}
-				src={photoSource}
-				alt={option.name + ' detail on a tag'}
-			/>
+			<ProductStudy src={photoSource} alt={option.name + ' detail on a tag'} />
 		</Div>
 		{#if option.id === 'string'}
 			<Div

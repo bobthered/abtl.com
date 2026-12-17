@@ -73,7 +73,6 @@
 				>
 					<BentoMedia class="h-56 w-full md:h-64 lg:h-80">
 						<EditorialPhoto
-							isInteractive
 							class="size-full"
 							imageClass={card.photo === 'tags' || card.photo === 'claim' ? 'object-[50%_12%]' : ''}
 							loading="lazy"

@@ -37,13 +37,9 @@ for (const [route, selector] of [
 		const restingClip = await media.evaluate((node) => getComputedStyle(node).clipPath);
 		expect(restingClip).toContain('4px');
 		await card.hover();
-		if (isStockGallery) {
-			await expect(media.locator('img')).toHaveCSS('filter', 'none');
-			await expect(media.locator('[data-stock-overlay]')).toHaveCount(0);
-		} else {
-			await expect(media.locator('img')).toHaveCSS('filter', 'grayscale(0)');
-			await expect(media.locator('[data-stock-overlay]')).toHaveCSS('opacity', '0');
-		}
+
+		await expect(media.locator('img')).toHaveCSS('filter', 'grayscale(0)');
+		await expect(media.locator('[data-stock-overlay]')).toHaveCSS('opacity', '0');
 		await expect
 			.poll(() => media.evaluate((node) => getComputedStyle(node).clipPath))
 			.toContain('inset(0px');

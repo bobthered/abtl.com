@@ -150,11 +150,15 @@ export type StockColorId = (typeof stockColors)[number]['id'];
 
 export const getStockColor = (id: StockColorId) => stockColors.find((color) => color.id === id)!;
 
-// A photo keeps its stock on navigation, server rendering and hydration.
-export const stockForPhoto = (src: string) => {
-	let index = 0;
-	for (const character of src) index = (index * 31 + character.charCodeAt(0)) % stockColors.length;
-	return stockColors[index].id;
+// Keep white and gray available as paper choices, but out of photographic treatments.
+export const overlayColors = stockColors.filter(({ id }) => id !== 'white' && id !== 'gray');
+
+// One random draw per page seeds a stable color for each source, including carousel copies.
+export const stockForPhoto = (src: string, seed: number, color?: StockColorId) => {
+	if (color && color !== 'white' && color !== 'gray') return color;
+	let hash = seed;
+	for (const character of src) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+	return overlayColors[(hash >>> 0) % overlayColors.length].id;
 };
 
 /** Dialog group order is independent of the decorative fan's stacking order. */

@@ -10,4 +10,6 @@ Topic pages own their content and sample pickers. BentoTopicContent selects the 
 
 SampleStories pairs a series of expandable examples with photographs. Use it on product pages where the reader is comparing options. Keep long-form guides open for reading and link directly to their chapters.
 
+Use `EditorialPhoto` for photos. Each page load assigns a random overlay from 19 stock colors to each image source. Pass `color="blue-dark"` to specify a tint. White and gray fall back to a random tint. Hover reveals the original colors. Add `group/photo` to a surrounding link or button to extend the effect to the entire control on hover or keyboard focus. Set `isRevealed` while editing a preview.
+
 ProductStudy combines EditorialPhoto with a print loupe. Supply the photo, alt text and optional stock color. Its optional children render below the photograph and announce changes to the selection. Keep swatches, machine-readable codes and enlarged originals legible. See the [image prompts](../data/product-studies.md).

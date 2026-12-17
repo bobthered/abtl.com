@@ -36,7 +36,6 @@
 					class="group group/photo grid items-center gap-4 border-t border-gray-200 py-8 text-left md:grid-cols-12 dark:border-gray-700"
 				>
 					<EditorialPhoto
-						isInteractive
 						src={post.image}
 						alt={post.alt}
 						class="aspect-video w-full md:col-span-4"

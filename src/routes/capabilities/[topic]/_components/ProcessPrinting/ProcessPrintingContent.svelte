@@ -166,7 +166,6 @@
 					<EditorialPhoto
 						src="/images/studies/print.webp"
 						alt="Botanical print on a fragrance tag"
-						isInteractive
 						bind:element={photo}
 						class="size-full"
 						loading="lazy"

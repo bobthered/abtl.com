@@ -20,9 +20,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			for (const color of stockColors) {
 				await colors.getByRole('radio', { name: `Preview ${color.name}`, exact: true }).check();
 				await expect(page.locator('[data-merchandise-color-name]')).toHaveText(color.name);
-				await expect(
-					page.locator(`[data-product-study] [data-stock-overlay="${color.id}"]`)
-				).toHaveCount(2);
+				const overlays = page.locator('[data-product-study] [data-stock-overlay]');
+				await expect(overlays).toHaveCount(2);
+				for (const overlay of await overlays.all()) {
+					if (color.id === 'white' || color.id === 'gray')
+						await expect(overlay).not.toHaveAttribute('data-stock-overlay', /^(white|gray)$/);
+					else await expect(overlay).toHaveAttribute('data-stock-overlay', color.id);
+				}
 				fills.add(
 					await page
 						.locator('[data-product-study] [data-stock-overlay]')
@@ -31,7 +35,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				);
 				await expect(colors.locator('[data-radio-check]')).toHaveCount(1);
 			}
-			expect(fills.size).toBe(21);
+			expect(fills.size).toBe(19);
 			await colors.getByRole('radio').first().focus();
 			await colors.getByRole('radio').first().press('ArrowRight');
 			await expect(colors.getByRole('radio').nth(1)).toBeChecked();

@@ -6,6 +6,7 @@
 		Canvas,
 		Container,
 		Div,
+		EditorialPhoto,
 		H2,
 		Img,
 		Input,
@@ -14,8 +15,7 @@
 		PrintLoupe,
 		RadioChoice,
 		Section,
-		Span,
-		StockColorOverlay
+		Span
 	} from '#lib/components';
 	import { ArrowLeft, ArrowRight, ArrowUpRight, FlipHorizontal2, RotateCcw } from '#lib/icons';
 	import { goto, replaceState } from '$app/navigation';
@@ -91,13 +91,12 @@
 			data-scroll-reveal
 			class="group/photo relative isolate aspect-square overflow-hidden rounded-sm bg-gray-100 md:aspect-[.88] lg:aspect-square"
 		>
-			<Div
-				class={twMerge(
-					'absolute inset-0',
-					!isEditing &&
-						!isInspecting &&
-						'grayscale group-hover/photo:grayscale-0 group-has-focus-visible/photo:grayscale-0 motion-safe:transition-[filter] motion-safe:duration-500'
-				)}
+			<EditorialPhoto
+				src="/images/campaign/ridge.webp"
+				alt=""
+				isRevealed={isEditing || isInspecting}
+				class="absolute inset-0"
+				overlayClass="w-1/5"
 			>
 				<Img
 					variants={['fullColor']}
@@ -133,11 +132,7 @@
 						' elastic'}
 					class="pointer-events-none absolute inset-0 size-full"
 				/>
-			</Div>
-			{#if !isEditing && !isInspecting}<StockColorOverlay
-					color="green-light"
-					class="left-0 w-1/5 group-hover/photo:opacity-0 group-has-focus-visible/photo:opacity-0 motion-safe:transition-opacity motion-safe:duration-500"
-				/>{/if}
+			</EditorialPhoto>
 			{#if scene && background}
 				<PrintLoupe image={background} bind:isInspecting overlay={canvas} />
 				<Button

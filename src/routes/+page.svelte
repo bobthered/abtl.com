@@ -9,13 +9,11 @@
 		EditorialPhoto,
 		H2,
 		H3,
-		Img,
 		Label,
 		Main,
 		P,
 		Section,
 		Span,
-		StockColorOverlay,
 		Textarea
 	} from '#lib/components';
 	import { ArrowLeft, ArrowRight, Mail, X } from '#lib/icons';
@@ -32,7 +30,6 @@
 		warehouse: 'studies/storage'
 	};
 	const articles = visibleNewsPosts.slice(0, 3);
-	const articleStocks = ['orange', 'fluorescent-green', 'ivory'] as const;
 	const headline =
 		'border-b border-gray-300 pb-6 text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl dark:border-gray-700 dark:text-white';
 	const intro =
@@ -58,17 +55,6 @@
 		['Tree farms', 'tree', '/markets/tree-tags', 'Tree tags for varieties, sizes and inventory'],
 		['Designers', 'colors', '/resources/artwork', 'Artwork, color and print preparation']
 	];
-	const marketStocks = [
-		'blue-light',
-		'fluorescent-pink',
-		'buff',
-		'gray',
-		'white',
-		'fluorescent-red',
-		'salmon',
-		'green-dark',
-		'fluorescent-yellow'
-	] as const;
 	const products = [
 		[
 			'Labels',
@@ -95,7 +81,6 @@
 			'Match the tie to the job, from soft cotton on a garment to a loop of elastic around a bottle neck.'
 		]
 	];
-	const productStocks = ['fluorescent-orange', 'pink', 'green-light', 'lilac'] as const;
 
 	// helpers
 	const move = (step: number) => {
@@ -165,11 +150,9 @@
 								height={640}
 								loading="lazy"
 								src={'/images/landing/' + image + '.webp'}
-								color={productStocks[index]}
-								isInteractive
 								class="grid size-full place-items-center"
 								imageClass="size-3/4 object-contain drop-shadow-xl"
-								overlayClass="w-2/5 mix-blend-multiply"
+								overlayClass="w-2/5"
 							/>
 						</A>
 						<Div
@@ -248,8 +231,6 @@
 							src={'/images/landing/' + image + '.webp'}
 							width={420}
 							height={420}
-							color={marketStocks[index]}
-							isInteractive
 							class="grid aspect-square place-items-center bg-gray-200 dark:bg-gray-800"
 							imageClass="size-3/5 object-contain drop-shadow-lg"
 							overlayClass="w-2/5"
@@ -285,18 +266,18 @@
 	</Section>
 	<Section
 		variants={['surface']}
-		class="relative isolate flex min-h-[max(36rem,85svh)] items-end overflow-hidden"
+		class="group/photo relative isolate flex min-h-[max(36rem,85svh)] items-end overflow-hidden"
 	>
-		<Img
+		<EditorialPhoto
 			src="/images/landing/proof.webp"
 			alt="A printer checking a sheet of wine labels"
 			loading="lazy"
-			class="absolute inset-0 -z-20 size-full object-cover object-[62%_center]"
+			class="absolute inset-0 -z-20 size-full rounded-none"
+			imageClass="object-[62%_center]"
+			overlayClass="left-auto right-0"
 			width={1774}
 			height={887}
 		/>
-		<StockColorOverlay color="brown" class="right-1/4 -z-10 w-1/12" />
-		<StockColorOverlay color="manila" class="right-0 -z-10 w-1/4" />
 		<Div
 			aria-hidden="true"
 			class="absolute inset-0 -z-10 bg-linear-to-tr from-black/85 via-black/30 to-transparent"
@@ -342,8 +323,6 @@
 										: post.image}
 									alt=""
 									loading="lazy"
-									color={articleStocks[i % articles.length]}
-									isInteractive
 									class="aspect-3/2 w-full"
 								/>
 								<H3

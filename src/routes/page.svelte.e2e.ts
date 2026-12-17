@@ -185,7 +185,7 @@ test('market photos reveal their original colors without moving the product or c
 	const initial = await layout();
 	const photo = card.locator('img');
 	await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
-	expect(await tintOpacity(photo)).toBe('0.7');
+	expect(await tintOpacity(photo)).toBe('1');
 	const box = (await card.boundingBox())!;
 	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 	await expect(photo).toHaveAttribute('src', '/images/landing/can.webp');
@@ -206,7 +206,7 @@ test('market photos reveal their original colors without moving the product or c
 	expect(await layout()).toEqual(initial);
 	await page.mouse.move(1, 700);
 	await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
-	await expect.poll(() => tintOpacity(photo)).toBe('0.7');
+	await expect.poll(() => tintOpacity(photo)).toBe('1');
 	expect(await layout()).toEqual(initial);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	for (const tile of await cards.all()) {
@@ -221,7 +221,7 @@ test('market photos reveal their original colors without moving the product or c
 	}
 });
 
-test('all 21 stock colors appear as rectangular overlays on monochrome photos', async ({
+test('photos use only the 19 overlay colors and support explicit carousel colors', async ({
 	page
 }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -229,6 +229,7 @@ test('all 21 stock colors appear as rectangular overlays on monochrome photos', 
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
 	const colors = new Set<string>();
 	for (const stock of ['yellow', 'blue-dark', 'red']) {
+		await page.mouse.move(1, 1);
 		const media = page.locator('#showcase :is(img,video)');
 		await expect(media).toHaveCSS('filter', 'grayscale(1)');
 		const overlay = page.locator('#showcase [data-stock-overlay]');
@@ -251,9 +252,39 @@ test('all 21 stock colors appear as rectangular overlays on monochrome photos', 
 			);
 			colors.add(id);
 		}
+		await page.mouse.move(480, 320);
+		await expect(media).toHaveCSS('filter', 'grayscale(0)');
+		await expect(overlay).toHaveCSS('opacity', '0');
 		await page.getByRole('button', { name: 'Next highlight' }).click();
 	}
-	expect(colors).toEqual(new Set(stockColors.map((stock) => stock.id)));
+	expect(colors.has('white')).toBe(false);
+	expect(colors.has('gray')).toBe(false);
+	expect(colors.size).toBeGreaterThanOrEqual(3);
+});
+
+test('standalone images and full-width photos reveal color on hover', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	for (const [path, src] of [
+		['/markets/beverage', '[data-content-title] img'],
+		['/', 'img[src="/images/landing/proof.webp"]'],
+		['/work', 'img[src="/images/products/alder.webp"]']
+	]) {
+		await page.goto(path);
+		await expect(page.locator('html')).toHaveAttribute('data-site-theme', /./);
+		const photo = page.locator(src).first();
+		await photo.evaluate((n) => n.scrollIntoView({ block: 'center' }));
+		const overlay = photo.locator('..').locator('[data-stock-overlay]');
+		const color = await overlay.getAttribute('data-stock-overlay');
+		await page.mouse.move(1, 1);
+		const box = (await photo.boundingBox())!;
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await expect(photo).toHaveCSS('filter', 'grayscale(0)');
+		await expect(overlay).toHaveCSS('opacity', '0');
+		await page.mouse.move(1, 1);
+		await expect(photo).toHaveCSS('filter', 'grayscale(1)');
+		await expect(overlay).toHaveCSS('opacity', '1');
+		await expect(overlay).toHaveAttribute('data-stock-overlay', color!);
+	}
 });
 
 test('related articles reveal color on hover and immediately on reduced-motion keyboard focus', async ({
@@ -266,14 +297,14 @@ test('related articles reveal color on hover and immediately on reduced-motion k
 	const link = links.first();
 	const overlay = link.locator('[data-stock-overlay]');
 	const photo = link.locator('img');
-	await expect(overlay).toHaveCSS('opacity', '0.7');
+	await expect(overlay).toHaveCSS('opacity', '1');
 	await expect(photo).toHaveCSS('filter', 'grayscale(1)');
 	await link.hover();
 	await expect(overlay).toHaveCSS('opacity', '0');
 	await expect(photo).toHaveCSS('filter', 'grayscale(0)');
 	await expect(overlay).toHaveCSS('transition-duration', '0.5s');
 	await page.mouse.move(0, 500);
-	await expect(overlay).toHaveCSS('opacity', '0.7');
+	await expect(overlay).toHaveCSS('opacity', '1');
 	await expect(photo).toHaveCSS('filter', 'grayscale(1)');
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await links.nth(1).focus();

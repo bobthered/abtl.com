@@ -184,7 +184,6 @@
 					)}
 				>
 					<EditorialPhoto
-						isInteractive
 						src={'/images/orbit/thumbs/' + sample.id.replace('/', '-') + '.webp'}
 						alt={sample.alt}
 						width={sample.isSquare ? 268 : 360}

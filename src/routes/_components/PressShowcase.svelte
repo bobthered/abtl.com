@@ -1,17 +1,6 @@
 <script lang="ts">
 	// Imports
-	import {
-		A,
-		Button,
-		Container,
-		Div,
-		H1,
-		Img,
-		Section,
-		Span,
-		StockColorOverlay,
-		Video
-	} from '#lib/components';
+	import { A, Button, Container, Div, EditorialPhoto, H1, Section, Span } from '#lib/components';
 	import { ArrowLeft, ArrowRight, Pause, Play } from '#lib/icons';
 	import { fade } from 'svelte/transition';
 	import { getStockColor } from '#lib/data/stockColors.js';
@@ -143,7 +132,7 @@
 	aria-label="Printing highlights"
 	aria-roledescription="carousel"
 	bind:element={stage}
-	class="relative isolate flex min-h-[max(38rem,92svh)] flex-col overflow-hidden md:-mt-(--site-header-height) md:min-h-[max(42rem,100svh)] md:pt-(--site-header-height)"
+	class="group/photo relative isolate flex min-h-[max(38rem,92svh)] flex-col overflow-hidden md:-mt-(--site-header-height) md:min-h-[max(42rem,100svh)] md:pt-(--site-header-height)"
 	ontouchstart={(event) => (touch = event.touches[0])}
 	ontouchend={swipe}
 >
@@ -165,29 +154,14 @@
 				class="absolute inset-0 isolate -z-20"
 				transition={[fade, { duration: isReduced ? 0 : 650 }]}
 			>
-				<Div class="absolute inset-0 overflow-hidden bg-gray-950">
-					{#if slide.photo === 'landing/press'}
-						<Video
-							src="/images/landing/press.webm"
-							muted
-							playsinline
-							loop
-							aria-hidden="true"
-							poster="/images/landing/press.webp"
-							class="absolute inset-0 size-full object-cover"
-						/>
-					{:else}
-						<Img
-							alt=""
-							fetchpriority="high"
-							src={'/images/' + slide.photo + '.webp'}
-							class="absolute inset-0 size-full object-cover"
-						/>
-					{/if}
-				</Div>
-				<StockColorOverlay
+				<EditorialPhoto
+					alt=""
+					src={'/images/' + slide.photo + '.webp'}
+					videoSrc={slide.photo === 'landing/press' ? '/images/landing/press.webm' : undefined}
 					color={slide.stock.id}
-					class="left-1/2 max-md:-top-[34svh] md:left-[56%] md:w-1/4 dark:max-md:opacity-40"
+					fetchpriority="high"
+					class="absolute inset-0 rounded-none bg-gray-950"
+					overlayClass="left-1/2 md:left-[56%] md:w-1/4"
 				/>
 			</Div>
 		{/key}

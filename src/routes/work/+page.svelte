@@ -6,12 +6,10 @@
 		Div,
 		EditorialPhoto,
 		H2,
-		Img,
 		Main,
 		P,
 		Section,
-		ShippingGlobe,
-		StockColorOverlay
+		ShippingGlobe
 	} from '#lib/components';
 	import { ArrowRight } from '#lib/icons';
 	import Collection from './_components/Collection.svelte';
@@ -32,14 +30,15 @@
 <Main id="main-content" tabindex={-1}>
 	<SiteHero />
 	<Collection />
-	<Section variants={['surfaceAlternate']} class="relative isolate overflow-hidden">
-		<Img
+	<Section variants={['surfaceAlternate']} class="group/photo relative isolate overflow-hidden">
+		<EditorialPhoto
 			src="/images/products/alder.webp"
 			alt="Three patched Alder hang tags with gold lettering and embossed pine branches"
 			loading="lazy"
-			class="absolute inset-0 -z-20 size-full object-cover object-bottom"
+			class="absolute inset-0 -z-20 size-full rounded-none"
+			imageClass="object-bottom"
+			overlayClass="left-[56%] w-1/4"
 		/>
-		<StockColorOverlay color="red" class="left-[56%] -z-10 w-1/4" />
 		<Div
 			class="absolute inset-0 -z-10 bg-linear-to-b from-black/70 via-black/10 to-transparent"
 			aria-hidden="true"

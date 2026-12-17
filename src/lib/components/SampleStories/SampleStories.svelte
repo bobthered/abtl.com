@@ -83,7 +83,7 @@
 				imageClass="object-[50%_15%]"
 				class={twMerge(
 					'absolute inset-0 size-full motion-safe:transition-opacity motion-safe:duration-500',
-					index === current ? 'opacity-100' : 'opacity-0'
+					index === current ? 'opacity-100' : 'pointer-events-none opacity-0'
 				)}
 			/>
 		{/each}

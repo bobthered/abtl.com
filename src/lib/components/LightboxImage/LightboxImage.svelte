@@ -83,7 +83,6 @@
 		<BentoMedia class={twMerge('h-full w-full flex-1', imageClass)}>
 			<EditorialPhoto
 				color={overlayColor}
-				isInteractive
 				{src}
 				{alt}
 				{width}

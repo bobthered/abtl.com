@@ -28,7 +28,6 @@
 	<Div class="group/photo relative isolate aspect-square overflow-hidden rounded-sm">
 		<EditorialPhoto
 			{color}
-			isInteractive
 			bind:element={image}
 			{src}
 			{alt}

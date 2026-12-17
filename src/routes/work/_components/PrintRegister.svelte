@@ -5,14 +5,14 @@
 		Canvas,
 		Container,
 		Div,
+		EditorialPhoto,
 		H2,
 		Img,
 		P,
 		RadioChoice,
 		Range,
 		Section,
-		Span,
-		StockColorOverlay
+		Span
 	} from '#lib/components';
 	import { ArrowRight, Crosshair } from '#lib/icons';
 	import { separateInks } from '#lib/separateInks.js';
@@ -126,51 +126,48 @@
 			data-scroll-reveal
 			class="rounded-sm bg-gray-100 p-4 text-gray-950 md:p-6 lg:p-8 dark:bg-gray-800 dark:text-white"
 		>
-			<Div class="group/photo relative isolate aspect-[1.5] overflow-hidden rounded-sm bg-gray-50">
+			<EditorialPhoto
+				src={'/images/products/' + design + '.webp'}
+				alt=""
+				isRevealed={isManual}
+				class="aspect-[1.5] bg-gray-50"
+				overlayClass="left-auto right-0 w-1/5"
+				imageClass="relative"
+			>
 				<Div
-					class={twMerge(
-						'absolute inset-0',
-						!isManual &&
-							'grayscale group-hover/photo:grayscale-0 motion-safe:transition-[filter] motion-safe:duration-500'
-					)}
+					aria-hidden="true"
+					class="absolute inset-3 flex flex-col justify-between text-gray-400"
 				>
-					<Div
+					{#each ['top', 'bottom'] as edge (edge)}
+						<Div class="flex justify-between">
+							<Crosshair class="size-4" /><Crosshair class="size-4" />
+						</Div>
+					{/each}
+				</Div>
+				{#key design}
+					<Img
+						variants={['fullColor']}
+						bind:element={artwork}
+						loading="lazy"
+						class={twMerge(
+							'absolute inset-0 m-auto h-[83.25%] w-auto',
+							layers.length > 0 && 'opacity-0'
+						)}
+						src={'/images/products/' + design + '.webp'}
+						alt="Printed hang tag with four ink layers"
+					/>
+				{/key}
+				{#if isEnabled}
+					<Canvas
+						bind:element={canvas}
 						aria-hidden="true"
-						class="absolute inset-3 flex flex-col justify-between text-gray-400"
-					>
-						{#each ['top', 'bottom'] as edge (edge)}
-							<Div class="flex justify-between">
-								<Crosshair class="size-4" /><Crosshair class="size-4" />
-							</Div>
-						{/each}
-					</Div>
-					{#key design}
-						<Img
-							variants={['fullColor']}
-							bind:element={artwork}
-							loading="lazy"
-							class={twMerge(
-								'absolute inset-0 m-auto h-[83.25%] w-auto',
-								layers.length > 0 && 'opacity-0'
-							)}
-							src={'/images/products/' + design + '.webp'}
-							alt="Printed hang tag with four ink layers"
-						/>
-					{/key}
-					{#if isEnabled}
-						<Canvas
-							bind:element={canvas}
-							aria-hidden="true"
-							width={1200}
-							height={800}
-							class="absolute inset-0 size-full"
-						/>
-					{/if}
-				</Div>{#if !isManual}<StockColorOverlay
-						color="orange"
-						class="right-0 w-1/5 group-hover/photo:opacity-0 motion-safe:transition-opacity motion-safe:duration-500"
-					/>{/if}
-			</Div>{#if isEnabled}
+						width={1200}
+						height={800}
+						class="absolute inset-0 size-full"
+					/>
+				{/if}
+			</EditorialPhoto>
+			{#if isEnabled}
 				<Div class="mt-4 flex items-center justify-between text-xs font-medium">
 					<Span>Separate inks</Span><Span>Align print</Span>
 				</Div>
