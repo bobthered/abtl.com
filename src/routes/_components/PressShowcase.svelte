@@ -18,6 +18,7 @@
 	import { getStockColor, type StockColorId } from '#lib/data/stockColors.js';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { onMount } from 'svelte';
+	import PosterType from './PosterType.svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { twMerge } from 'tailwind-merge';
 
@@ -33,6 +34,15 @@
 	};
 	const groupName = $props.id();
 	const isDesktop = new MediaQuery('(min-width: 48rem)', true);
+	// Fit each name to the same masked line, including the offset hatching.
+	const nameSizes: Record<string, string> = {
+		bottle: 'text-[30cqw]',
+		case: 'scale-y-125 text-[20cqw]',
+		roll: 'scale-y-150 text-[15cqw]',
+		spools: 'scale-y-125 text-[20cqw]',
+		tag: 'text-[26cqw]',
+		tree: 'text-[27cqw]'
+	};
 	// The selected product is largest, followed by progressively smaller photos.
 	const positions = [
 		'left-[74%] top-[53%] z-40 -rotate-6 md:left-[31%] md:top-[73%]',
@@ -157,28 +167,26 @@
 	id="showcase"
 	variants={['surface']}
 	aria-label="Custom tags and labels"
-	class="relative isolate overflow-clip"
+	class="relative isolate overflow-clip bg-paper dark:bg-ink"
 >
 	<Container
-		class="relative grid min-h-[calc(100svh-var(--site-header-height))] grid-cols-1 grid-rows-[auto_1fr_auto] items-center gap-4 py-9 md:grid-cols-[46%_1fr] md:grid-rows-[1fr_auto] md:py-14"
+		class="relative grid min-h-[calc(100svh-var(--site-header-height))] grid-cols-1 grid-rows-[auto_1fr_auto] items-center gap-4 py-4 md:grid-cols-[46%_1fr] md:grid-rows-[1fr_auto] md:py-7"
 	>
 		<Div
 			aria-hidden="true"
 			data-scroll-reveal="off"
-			class="pointer-events-none absolute bottom-0 left-1/2 h-[40%] w-screen -translate-x-1/2 bg-white md:inset-y-0 md:left-[65%] md:h-full md:translate-x-0"
+			class="pointer-events-none absolute bottom-0 left-1/2 h-[34%] w-screen -translate-x-1/2 bg-white md:inset-y-0 md:left-[65%] md:h-full md:translate-x-0"
 		/>
 		<StockColorOverlay
 			color={activeColor.id}
-			class="top-auto left-1/2 z-50 h-[40%] w-screen -translate-x-1/2 motion-safe:transition-colors motion-safe:duration-500 md:inset-y-0 md:left-[65%] md:h-full md:translate-x-0"
+			class="top-auto left-1/2 z-50 h-[34%] w-screen -translate-x-1/2 motion-safe:transition-colors motion-safe:duration-500 md:inset-y-0 md:left-[65%] md:h-full md:translate-x-0"
 		/>
-		<Div class="md:pt-16">
-			<H1
-				class="text-[clamp(2.25rem,11.25vw,3.5rem)] leading-[1.04] font-bold tracking-tight text-gray-950 md:text-[clamp(2.5rem,4.8vw,4.75rem)] dark:text-white"
-			>
+		<Div class="@container mx-auto w-full max-w-lg min-w-0 text-center">
+			<H1 class="text-ink dark:text-paper">
 				<Span
 					aria-live={isPaused ? 'polite' : 'off'}
 					class={twMerge(
-						'relative -mx-1 -my-[0.25em] grid overflow-clip px-1 py-[0.25em] text-shadow-[0_1px_2px_rgb(0_0_0/0.3)] dark:text-shadow-none',
+						'relative -mx-[0.12em] -my-[0.25em] grid h-[1.5em] overflow-clip px-[0.12em] py-[0.25em] text-[30cqw] leading-none',
 						'mask-[linear-gradient(to_bottom,transparent,black_0.25em,black_calc(100%-0.25em),transparent)]',
 						activeColor.className
 					)}
@@ -189,7 +197,7 @@
 						<Span
 							aria-hidden={isDeparting ? true : undefined}
 							class={twMerge(
-								'col-start-1 row-start-1 block motion-safe:transition-[translate,filter] motion-safe:duration-500 motion-safe:ease-in-out',
+								'col-start-1 row-start-1 grid min-w-0 items-center motion-safe:transition-[translate,filter] motion-safe:duration-500 motion-safe:ease-in-out',
 								isDeparting
 									? twMerge('translate-y-[140%] blur-xs', getStockColor(colors[image]).className)
 									: nameFrames.length > 1 &&
@@ -199,27 +207,41 @@
 								if (isDeparting && event.propertyName === 'translate') departingName = null;
 							}}
 						>
-							{name}
+							<PosterType
+								text={name}
+								ink="stock"
+								class={twMerge('whitespace-nowrap', nameSizes[image])}
+							/>
 						</Span>
 					{/each}
 				</Span>
-				The detail that makes it yours.
+				<Span
+					class="mt-[1cqw] mb-[3cqw] block border-y-2 border-oxide py-[2.5cqw] font-slab text-[4.1cqw] leading-tight font-extrabold tracking-wider uppercase dark:border-vermilion"
+				>
+					Allen-Bailey Tag &amp; Label &nbsp;&middot;&nbsp; Est. 1911
+				</Span>
+				<PosterType
+					text="The detail that makes it yours."
+					ink="red"
+					class="text-[16.5cqw] text-balance"
+				/>
 			</H1>
-			<P class="mt-5 max-w-md text-gray-700 lg:text-lg dark:text-gray-200">
-				From the label on a bottle to the tag on a coat, see how Allen-Bailey helps you put your
-				name on what you make.
+			<P
+				class="mx-auto mt-4 max-w-md text-sm leading-snug text-pretty text-ink md:text-base lg:text-lg dark:text-paper"
+			>
+				From the label on a bottle to the tag on a coat, put your name on what you make.
 			</P>
 			<A
 				href="#products"
 				variants={['ghost']}
-				class="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-gray-950 dark:text-white"
+				class="mt-2 inline-flex min-h-11 items-center gap-2 font-slab text-sm font-extrabold tracking-widest text-oxide uppercase hover:underline dark:text-tag-salmon"
 			>
 				Explore products <ArrowDown class="size-4" aria-hidden="true" />
 			</A>
 		</Div>
 		<Div
 			data-scroll-reveal="off"
-			class="relative h-full min-h-64 max-md:left-1/2 max-md:w-screen max-md:-translate-x-1/2 max-md:overflow-clip md:col-start-2 md:row-span-2 md:row-start-1 md:min-h-[32rem]"
+			class="relative h-full min-h-44 max-md:left-1/2 max-md:w-screen max-md:-translate-x-1/2 max-md:overflow-clip md:col-start-2 md:row-span-2 md:row-start-1 md:min-h-[32rem]"
 		>
 			{#each frames as frame (frame)}
 				{@const index = frame % products.length}
@@ -268,8 +290,13 @@
 			{/each}
 		</Div>
 		{#if isReady}
-			<Div data-scroll-reveal="off" class="relative z-[51] min-w-0 pb-10 md:pb-4">
-				<P class="mb-3 text-sm font-semibold text-gray-950 dark:text-gray-950 md:dark:text-white">
+			<Div
+				data-scroll-reveal="off"
+				class="relative z-[51] max-w-lg min-w-0 pb-14 md:justify-self-center md:pb-2"
+			>
+				<P
+					class="mb-2 text-center font-slab text-xs font-extrabold tracking-[0.16em] text-ink uppercase dark:text-ink md:dark:text-paper"
+				>
 					Choose a product
 				</P>
 				<Div
@@ -282,7 +309,7 @@
 					}}
 					aria-label="Featured product"
 					class={twMerge(
-						'flex w-full max-w-full items-center rounded-sm bg-white p-1 shadow-lg shadow-black/5 md:w-fit lg:gap-1 dark:bg-gray-900',
+						'flex w-full max-w-full items-center rounded-sm bg-vellum p-1 shadow-[-3px_3px_var(--color-ink)] inset-ring-1 inset-ring-ink/40 md:w-fit lg:gap-1 dark:bg-ink-light dark:inset-ring-paper/60',
 						activeColor.className
 					)}
 				>
@@ -345,7 +372,7 @@
 		)
 			isVisible = false;
 	}}
-	class="w-[92vw] max-w-md backdrop:bg-black/25 backdrop:backdrop-blur-sm"
+	class="w-[92vw] max-w-md bg-vellum backdrop:bg-black/25 backdrop:backdrop-blur-sm dark:bg-ink [&_h2]:font-poster [&_h2]:text-4xl [&_h2]:font-normal [&_h2]:tracking-wide"
 	transition={[fly, { x: '100%', opacity: 1, duration: prefersReducedMotion.current ? 0 : 350 }]}
 >
 	<Div

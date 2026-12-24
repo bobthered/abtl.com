@@ -73,10 +73,17 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await expect(hero.locator('a[aria-haspopup="dialog"]')).toHaveCount(width < 768 ? 3 : 4);
 			const name = heading.locator('[aria-live]');
 			await expect(name).toHaveCSS('color', 'rgb(167, 203, 226)');
-			await expect(name).toHaveCSS(
-				'text-shadow',
-				colorScheme === 'dark' ? 'none' : 'rgba(0, 0, 0, 0.3) 0px 1px 2px'
+			await expect(hero).toHaveCSS(
+				'background-color',
+				colorScheme === 'dark' ? 'rgb(16, 37, 54)' : 'rgb(250, 243, 223)'
 			);
+			await expect(heading).toContainText('Est. 1911');
+			const letters = name.locator('[data-print]');
+			await expect(letters).toHaveCSS('font-family', /Bebas Neue/);
+			await expect(letters).toHaveCSS('-webkit-text-stroke-width', /^[1-9]/);
+			expect(
+				await letters.evaluate((node) => getComputedStyle(node, '::before').backgroundImage)
+			).toContain('repeating-linear-gradient');
 			await expect(heading.locator('[aria-live] [aria-hidden]')).toHaveCount(0);
 			await hero.getByRole('link', { name: 'Explore products' }).click();
 			await expect(page.locator('#products h3')).toHaveCount(4);
@@ -362,21 +369,34 @@ test('related articles reveal color on hover and immediately on reduced-motion k
 	);
 });
 
-test('light hero names match all six stock colors', async ({ page }) => {
-	await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
-	await page.goto('/');
-	const hero = page.locator('#showcase');
-	const choices = hero.getByRole('radio');
-	await expect(choices).toHaveCount(6);
-	for (const choice of await choices.all()) {
-		await choice.check();
-		const stock = await hero
-			.locator('[data-stock-overlay]')
-			.evaluate((node) => getComputedStyle(node).backgroundColor);
-		await expect(hero.locator('h1 [aria-live]')).toHaveCSS('color', stock);
-		await expect(hero.locator('label:has(input:checked)')).toHaveCSS('background-color', stock);
-	}
-});
+for (const width of [320, 1440]) {
+	test(
+		'hero names fit the mask and match all six stock colors at ' + width + 'px',
+		async ({ page }) => {
+			await page.setViewportSize({ width, height: 850 });
+			await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+			await page.goto('/');
+			const hero = page.locator('#showcase');
+			const choices = hero.getByRole('radio');
+			await expect(choices).toHaveCount(6);
+			await page.evaluate(() => document.fonts.load('400 72px "Bebas Neue"'));
+			for (const choice of await choices.all()) {
+				await choice.check();
+				const stock = await hero
+					.locator('[data-stock-overlay]')
+					.evaluate((node) => getComputedStyle(node).backgroundColor);
+				const letters = hero.locator('h1 [aria-live] [data-print]');
+				await expect(letters).toHaveCSS('color', stock);
+				await expect
+					.poll(() =>
+						letters.evaluate((node) => node.scrollWidth - node.parentElement!.clientWidth)
+					)
+					.toBeLessThanOrEqual(0);
+				await expect(hero.locator('label:has(input:checked)')).toHaveCSS('background-color', stock);
+			}
+		}
+	);
+}
 
 test('hero names slide down through a permanent soft mask without moving the headline', async ({
 	page

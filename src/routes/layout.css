@@ -12,6 +12,15 @@
 }
 
 @theme {
+	--font-poster: 'Bebas Neue', Impact, sans-serif;
+	--font-slab: Bitter, Georgia, serif;
+	--color-paper: #faf3df;
+	--color-vellum: #fffaf0;
+	--color-ink: #102536;
+	--color-ink-light: #193448;
+	--color-vermilion: #ed593c;
+	--color-oxide: #9d281e;
+	--color-denim: #4289b6;
 	--color-attachment-black: #0a080c;
 	--color-attachment-brass: oklch(87.9% 0.169 91.605);
 	--color-attachment-brass-edge: oklch(55.5% 0.163 48.998);

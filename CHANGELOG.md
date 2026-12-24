@@ -5,23 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 302bc6148fa4055cd918d343865d352b6c54f0d7 -->
+<!-- pending-base: 2c511e74da0df8f13a43cade6a1f5da42d282d2f -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: coordinate photo overlays and add a responsive homepage product picker
+feat: give the homepage a mid-century print style
 
-Share a seeded palette across editorial photos. Use OKLab distance and stock color families to separate neighboring tints as grids reflow, preserve fixed colors and keep carousel copies consistent.
+Pair locally hosted Bebas Neue and Bitter with outlined lettering, diagonal hatch shadows and fine rules. Highlight the 1911 founding date and use cream paper in light mode and navy ink in dark mode.
 
-Show three products moving right on phones and four moving down on desktop. Enlarge the mobile heading with fluid sizing that keeps product names on one line. Slide each product name through a permanent gradient mask with extra space above and below the text so the resting letters stay clear and the headline stays still. Use the exact stock color for the product name, thumbnail and overlay in both themes. Use a 30% black text shadow in light mode with a 1px vertical offset and 2px blur. Open details in a dismissible drawer and keep direct links without JavaScript.
+Restyle the homepage header, product picker, drawer, catalogue, markets, history, articles, contact section and footer. Keep the product name matched to its stock color and the message button above the footer.
 
-Advance the hero every seven seconds and show progress under the selected thumbnail. Resume the remaining countdown after hovering, keyboard focus, an open drawer or a hidden tab. Keep rotation manual for reduced motion.
-
-Match the header theme and button text size. Start the staggered market shortcuts immediately when switching rows and keep them accessible as the pointer crosses toward the shortcut panel.
-
-Remove filters from revealed photos and retain the standalone tag videos and poster. Add palette and browser tests, update the design review and market history, and add a Codex Dev Server action for npm run dev.
+Check the poster treatment in both themes and verify all six product names fit the animated mask on phones and desktops.
 ```
+
+## 2026-12-24
+
+- **feat: coordinate photo overlays and add a responsive homepage product picker** (`2c511e7`)
+  Coordinate nearby stock tints across responsive grids and carousel copies. Add a six-product hero with animated names, a pausable seven-second timer, thumbnail progress, a detail drawer and direct links. Adjust header navigation and market shortcut timing, preserve standalone tag media, add a Codex Dev Server action and update documentation and tests.
 
 ## 2026-12-17
 

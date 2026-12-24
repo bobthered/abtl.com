@@ -1,5 +1,7 @@
 <script lang="ts">
 	// Imports
+	import '@fontsource/bebas-neue/latin-400.css';
+	import '@fontsource/bitter/latin-800.css';
 	import {
 		A,
 		Button,
@@ -19,6 +21,7 @@
 	import { ArrowLeft, ArrowRight, Mail, X } from '#lib/icons';
 	import { contactDetails } from '#lib/data/contact.js';
 	import { goto } from '$app/navigation';
+	import PosterType from './_components/PosterType.svelte';
 	import PressShowcase from './_components/PressShowcase.svelte';
 	import { twMerge } from 'tailwind-merge';
 	import { visibleNewsPosts } from '#lib/data/news.js';
@@ -31,9 +34,9 @@
 	};
 	const articles = visibleNewsPosts.slice(0, 3);
 	const headline =
-		'border-b border-gray-300 pb-6 text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl dark:border-gray-700 dark:text-white';
+		'flex items-center justify-center gap-4 text-5xl text-center before:h-0.5 before:flex-1 before:bg-oxide after:h-0.5 after:flex-1 after:bg-oxide sm:gap-8 sm:text-7xl lg:text-8xl dark:before:bg-vermilion dark:after:bg-vermilion';
 	const intro =
-		'mt-9 max-w-2xl text-xl leading-snug tracking-tight text-gray-900 md:text-2xl dark:text-gray-100';
+		'mx-auto mt-6 max-w-3xl text-center font-slab text-lg font-extrabold leading-snug text-balance text-ink md:text-2xl dark:text-paper';
 	const markets = [
 		['Beverage', 'can', '/markets/beverage', 'Can labels, bottle labels and growler tags'],
 		[
@@ -115,22 +118,24 @@
 
 <Main id="main-content" tabindex={-1}>
 	<PressShowcase {products} />
-	<Section id="products" variants={['surfaceAlternate']}>
-		<Container class="pt-16 pb-20 lg:py-32">
-			<H2 class={headline}>Our products</H2>
+	<Section id="products" variants={['surfaceAlternate']} class="bg-vellum dark:bg-ink-light">
+		<Container class="py-16 lg:py-24">
+			<H2 class={headline}><PosterType ink="red" text="Our products" /></H2>
 			<P class={intro}>
 				A bottle on ice. A coat on the rack. A part on the line. What you print matters, and so does
 				how it stays with your product.
 			</P>
-			<Div class="mt-16 space-y-16 md:mt-24 md:space-y-20">
+			<Div class="mt-14 space-y-16 md:mt-20 md:space-y-24">
 				{#each products as [title, image, href, description], index (href)}
-					<Div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-[auto_1fr]">
-						<Div class={twMerge('mb-5', index % 2 === 1 && 'md:col-start-2 md:pl-12')}>
-							<Span class="font-mono text-base font-medium text-primary-700 dark:text-primary-300">
-								0{index + 1}
+					<Div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-[auto_1fr] lg:grid-rows-2">
+						<Div class={twMerge('self-end md:pr-6', index % 2 === 1 && 'md:col-start-2 md:pl-12')}>
+							<Span
+								class="flex items-center gap-4 font-slab text-sm font-extrabold tracking-widest text-oxide uppercase after:h-px after:flex-1 after:bg-current dark:text-tag-salmon"
+							>
+								No. 0{index + 1}
 							</Span>
 							<H3
-								class="mt-2 text-4xl leading-tight font-bold tracking-tight text-gray-950 lg:text-6xl dark:text-white"
+								class="mt-4 font-poster text-5xl leading-none font-normal tracking-wide text-ink uppercase lg:text-7xl xl:text-8xl dark:text-paper"
 							>
 								{title}
 							</H3>
@@ -140,7 +145,7 @@
 							variants={['ghost']}
 							aria-label={'Explore ' + title}
 							class={twMerge(
-								'group/photo block aspect-square w-full overflow-hidden rounded-sm bg-gray-100 md:row-span-2 md:row-start-1 dark:bg-gray-800',
+								'group/photo block aspect-[5/4] w-full self-center overflow-hidden rounded-sm bg-paper shadow-[-5px_5px_var(--color-oxide)] md:row-span-2 md:row-start-1 dark:bg-ink dark:shadow-[-5px_5px_var(--color-vermilion)]',
 								index % 2 === 1 ? 'md:col-start-1' : 'md:col-start-2'
 							)}
 						>
@@ -157,18 +162,18 @@
 						</A>
 						<Div
 							class={twMerge(
-								'mt-5 flex max-w-md flex-col items-start self-end',
+								'flex max-w-md flex-col items-start',
 								index % 2 === 1 && 'md:col-start-2 md:pl-12'
 							)}
 						>
-							<P class="text-lg leading-snug text-gray-900 md:text-xl dark:text-gray-100">
+							<P class="text-lg leading-snug text-ink md:text-xl dark:text-paper">
 								{description}
 							</P>
 							<A
 								{href}
 								aria-label={'Learn more about ' + title}
 								variants={['button.base']}
-								class="mt-7"
+								class="mt-7 font-slab font-extrabold tracking-wide uppercase"
 							>
 								Learn more
 							</A>
@@ -178,21 +183,23 @@
 			</Div>
 		</Container>
 	</Section>
-	<Section variants={['surface']} class="bg-white dark:bg-gray-900">
-		<Container class="pb-16 lg:pb-32">
+	<Section variants={['surface']} class="bg-paper dark:bg-ink">
+		<Container class="py-12 lg:py-20">
 			<Div
-				class="grid gap-4 border-y border-gray-300 py-12 md:grid-cols-[2.4fr_1fr] lg:py-24 dark:border-gray-700"
+				class="grid gap-4 border-y-2 border-oxide py-10 md:grid-cols-[2.4fr_1fr] lg:py-16 dark:border-vermilion"
 			>
 				<P
-					class="max-w-4xl text-3xl leading-tight font-medium tracking-tight text-gray-950 md:pr-10 lg:text-5xl xl:text-[3.375rem] dark:text-white"
+					class="max-w-4xl font-slab text-2xl leading-tight font-extrabold text-ink md:pr-10 lg:text-4xl xl:text-5xl dark:text-paper"
 				>
 					&ldquo;Our guests hand us a suitcase and get a little slip of paper. At the end of a long
 					trip, those two numbers need to match at a glance.&rdquo;
 				</P>
 				<Div
-					class="mt-6 border-t border-gray-300 pt-6 md:mt-0 md:border-t-0 md:border-l md:pt-4 md:pl-10 dark:border-gray-700"
+					class="mt-6 border-t border-oxide pt-6 md:mt-0 md:border-t-0 md:border-l md:pt-4 md:pl-10 dark:border-vermilion"
 				>
-					<P class="text-lg font-semibold text-gray-950 dark:text-white">Port &amp; Co.</P>
+					<P class="font-poster text-4xl font-normal tracking-wide text-oxide dark:text-tag-salmon">
+						Port &amp; Co.
+					</P>
 					<P class="text-base text-gray-700 dark:text-gray-300">Illustrative hotel brief</P>
 					<A
 						href="/work"
@@ -208,20 +215,20 @@
 			</Div>
 		</Container>
 	</Section>
-	<Section variants={['surfaceAlternate']} class="bg-gray-50 dark:bg-gray-950" id="markets">
-		<Container class="py-16 lg:pb-32">
-			<H2 class={headline}>Our markets</H2>
+	<Section variants={['surfaceAlternate']} class="bg-vellum dark:bg-ink-light" id="markets">
+		<Container class="py-16 lg:py-24">
+			<H2 class={headline}><PosterType ink="blue" text="Our markets" /></H2>
 			<P class={intro}>
 				Where will your tag or label go? Explore how different industries choose materials, attach
 				tags and keep information legible through everyday use.
 			</P>
-			<Div class="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3">
+			<Div class="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
 				{#each markets as [title, image, href, description], index (title)}
 					<A
 						{href}
 						variants={['ghost']}
 						class={twMerge(
-							'group group/photo block overflow-hidden rounded-sm bg-white text-gray-950 focus-visible:outline-offset-4 dark:bg-gray-900 dark:text-white',
+							'group group/photo block overflow-hidden rounded-sm bg-paper text-ink inset-ring-1 inset-ring-ink/25 focus-visible:outline-offset-4 dark:bg-ink dark:text-paper dark:inset-ring-paper/25',
 							index >= 3 && !isExpanded && 'hidden sm:block [@media(scripting:none)]:block'
 						)}
 					>
@@ -231,13 +238,13 @@
 							src={'/images/landing/' + image + '.webp'}
 							width={420}
 							height={420}
-							class="grid aspect-square place-items-center bg-gray-200 dark:bg-gray-800"
+							class="grid aspect-[5/4] place-items-center bg-[#eee2c8] dark:bg-[#25465b]"
 							imageClass="size-3/5 object-contain drop-shadow-lg"
 							overlayClass="w-2/5"
 						/>
 						<Div class="p-5 lg:pb-6">
 							<H3
-								class="flex items-center justify-between gap-4 text-2xl font-bold tracking-tight text-gray-950 dark:text-white"
+								class="flex items-center justify-between gap-4 font-poster text-3xl font-normal tracking-wide text-ink uppercase dark:text-paper"
 							>
 								{title}
 								<ArrowRight
@@ -289,7 +296,7 @@
 		/>
 		<Container class="w-full py-16 lg:py-24">
 			<H2
-				class="max-w-xl text-4xl leading-tight font-bold tracking-tight text-balance text-white lg:text-6xl dark:text-white"
+				class="max-w-2xl font-poster text-6xl leading-none font-normal tracking-wide text-balance text-paper uppercase lg:text-8xl dark:text-paper"
 			>
 				From a nursery in 1911 to our print floor today.
 			</H2>
@@ -301,10 +308,10 @@
 			variants={['surfaceAlternate']}
 			aria-roledescription="carousel"
 			aria-label="Related articles"
-			class="overflow-hidden bg-white dark:bg-gray-900"
+			class="overflow-hidden bg-vellum dark:bg-ink-light"
 		>
 			<Container class="py-16 lg:py-24">
-				<H2 class={headline}>Related articles</H2>
+				<H2 class={headline}><PosterType ink="red" text="Related articles" /></H2>
 				<Div class="mt-10 flex flex-col gap-4">
 					<Div
 						bind:element={track}
@@ -331,7 +338,7 @@
 									class="aspect-3/2 w-full"
 								/>
 								<H3
-									class="mt-6 text-xl leading-tight font-medium tracking-tight text-gray-950 group-hover:underline group-focus-visible:underline md:text-2xl dark:text-white"
+									class="mt-5 border-t-2 border-oxide pt-4 font-slab text-xl leading-tight font-extrabold tracking-normal text-ink group-hover:underline group-focus-visible:underline md:text-2xl dark:border-vermilion dark:text-paper"
 								>
 									{post.title}
 								</H3>
@@ -383,19 +390,21 @@
 			</Container>
 		</Section>
 	{/if}
-	<Section variants={['surface']} class="bg-black dark:bg-black">
-		<Container
-			class="flex flex-col items-start justify-between gap-4 pt-16 pb-28 md:flex-row lg:pb-40"
-		>
+	<Section variants={['surface']} class="bg-paper dark:bg-ink">
+		<Container class="flex flex-col items-center gap-4 py-16 text-center lg:py-24">
 			<H2
-				class="max-w-xl text-4xl leading-tight font-bold tracking-tight text-white lg:text-6xl dark:text-white"
+				class="font-slab text-2xl font-extrabold tracking-normal text-ink md:text-4xl dark:text-paper"
 			>
-				What are you printing?<Span class="block text-secondary-500">Let's talk.</Span>
+				What are you printing?<PosterType
+					class="my-6 text-8xl md:text-9xl"
+					ink="blue"
+					text="Let's talk."
+				/>
 			</H2>
 			<A
 				href="/contact"
-				variants={['button.base', 'button.variant.neutral-outline']}
-				class="mt-5 text-white inset-ring-white/70 hover:bg-white hover:text-gray-950 focus:bg-white focus:text-gray-950 md:mt-0 dark:text-white dark:inset-ring-white/60 dark:hover:bg-white dark:hover:text-gray-950 dark:focus:bg-white dark:focus:text-gray-950"
+				variants={['button.base']}
+				class="font-slab font-extrabold tracking-wide uppercase"
 			>
 				Contact us
 			</A>
@@ -412,7 +421,7 @@
 			event.preventDefault();
 			isMessageVisible = true;
 		}}
-		class="fixed right-4 bottom-4 z-10 px-3 py-2 shadow-lg"
+		class="fixed right-4 bottom-4 z-15 px-3 py-2 shadow-lg"
 	>
 		<Mail class="size-5" aria-hidden="true" /><Span class="hidden sm:inline">
 			Leave us a message

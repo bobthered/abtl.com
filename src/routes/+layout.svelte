@@ -205,6 +205,7 @@
 			!isMenuVisible &&
 			(pointerY === null || pointerY > viewportHeight / 4)
 	);
+	const isHome = $derived(data.pathname === '/');
 	const matches = $derived.by(() => {
 		const term = query.toLowerCase().trim();
 		if (!term) return [];
@@ -303,7 +304,7 @@
 	id="site-top"
 	{@attach backgroundImages}
 	{@attach scrollReveal}
-	class="pt-(--site-header-height)"
+	class={twMerge('pt-(--site-header-height)', isHome && 'bg-paper dark:bg-ink')}
 >
 	<Div
 		aria-hidden="true"
@@ -320,6 +321,9 @@
 				: scrollY > 8
 					? 'bg-white/95 shadow-sm shadow-gray-950/5 backdrop-blur-xl dark:bg-gray-950/95'
 					: 'bg-transparent backdrop-blur-none dark:bg-transparent',
+			isHome &&
+				!isDropdownVisible &&
+				'border-b border-oxide bg-paper dark:border-vermilion dark:bg-ink',
 			isHeaderHidden &&
 				'pointer-events-none -translate-y-full shadow-none has-focus-visible:pointer-events-auto has-focus-visible:translate-y-0'
 		)}
@@ -508,7 +512,12 @@
 
 	{@render children()}
 
-	<Footer class="border-t border-gray-200 bg-gray-50 p-0 dark:border-gray-800 dark:bg-gray-950">
+	<Footer
+		class={twMerge(
+			'border-t border-gray-200 bg-gray-50 p-0 dark:border-gray-800 dark:bg-gray-950',
+			isHome && 'border-oxide bg-paper dark:border-vermilion dark:bg-ink'
+		)}
+	>
 		<Container class="pt-14 pb-14 md:pt-24">
 			<Div class="grid gap-4 md:grid-cols-[1fr_2fr_auto]">
 				<Div class="mb-8">
