@@ -13,13 +13,14 @@
 		Span,
 		StockColorOverlay
 	} from '#lib/components';
-	import { ArrowDown, ArrowRight } from '#lib/icons';
+	import { ArrowDown, ArrowRight, Sparkle } from '#lib/icons';
 	import { fly } from 'svelte/transition';
 	import { getStockColor, type StockColorId } from '#lib/data/stockColors.js';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { onMount } from 'svelte';
 	import PosterType from './PosterType.svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
+	import { printDisc } from './printTreatment.js';
 	import { twMerge } from 'tailwind-merge';
 
 	// consts
@@ -170,19 +171,13 @@
 	class="relative isolate overflow-clip bg-paper dark:bg-ink"
 >
 	<Container
-		class="relative grid min-h-[calc(100svh-var(--site-header-height))] grid-cols-1 grid-rows-[auto_1fr_auto] items-center gap-4 py-4 md:grid-cols-[46%_1fr] md:grid-rows-[1fr_auto] md:py-7"
+		class="relative grid min-h-[calc(100svh-var(--site-header-height))] grid-cols-1 grid-rows-[auto_1fr_auto] items-center gap-1 py-3 md:grid-cols-[46%_1fr] md:grid-rows-[1fr_auto] md:gap-4 md:py-7"
 	>
-		<Div
-			aria-hidden="true"
-			data-scroll-reveal="off"
-			class="pointer-events-none absolute bottom-0 left-1/2 h-[34%] w-screen -translate-x-1/2 bg-white md:inset-y-0 md:left-[65%] md:h-full md:translate-x-0"
-		/>
-		<StockColorOverlay
-			color={activeColor.id}
-			class="top-auto left-1/2 z-50 h-[34%] w-screen -translate-x-1/2 motion-safe:transition-colors motion-safe:duration-500 md:inset-y-0 md:left-[65%] md:h-full md:translate-x-0"
-		/>
-		<Div class="@container mx-auto w-full max-w-lg min-w-0 text-center">
-			<H1 class="text-ink dark:text-paper">
+		<Div class="mx-auto w-full max-w-lg min-w-0 text-center">
+			<!-- Leave room for the artwork, picker and floating message link on short phones. -->
+			<H1
+				class="@container mx-auto text-ink max-md:max-w-[clamp(15rem,100svh-27rem,32rem)] dark:text-paper"
+			>
 				<Span
 					aria-live={isPaused ? 'polite' : 'off'}
 					class={twMerge(
@@ -227,22 +222,46 @@
 				/>
 			</H1>
 			<P
-				class="mx-auto mt-4 max-w-md text-sm leading-snug text-pretty text-ink md:text-base lg:text-lg dark:text-paper"
+				class="mx-auto mt-4 max-w-md text-sm leading-snug text-pretty text-ink max-md:mt-2 md:text-base lg:text-lg dark:text-paper"
 			>
 				From the label on a bottle to the tag on a coat, put your name on what you make.
 			</P>
 			<A
 				href="#products"
 				variants={['ghost']}
-				class="mt-2 inline-flex min-h-11 items-center gap-2 font-slab text-sm font-extrabold tracking-widest text-oxide uppercase hover:underline dark:text-tag-salmon"
+				class="mt-2 inline-flex min-h-11 items-center gap-2 font-slab text-sm font-extrabold tracking-widest text-oxide uppercase hover:underline max-md:mt-0 dark:text-tag-salmon"
 			>
 				Explore products <ArrowDown class="size-4" aria-hidden="true" />
 			</A>
 		</Div>
 		<Div
 			data-scroll-reveal="off"
-			class="relative h-full min-h-44 max-md:left-1/2 max-md:w-screen max-md:-translate-x-1/2 max-md:overflow-clip md:col-start-2 md:row-span-2 md:row-start-1 md:min-h-[32rem]"
+			class="relative isolate h-full min-h-36 max-md:left-1/2 max-md:w-screen max-md:-translate-x-1/2 max-md:overflow-clip md:col-start-2 md:row-span-2 md:row-start-1 md:min-h-[32rem]"
 		>
+			<StockColorOverlay
+				color={activeColor.id}
+				class={twMerge(
+					printDisc,
+					'h-[min(85%,48vw)] w-auto motion-safe:transition-colors motion-safe:duration-500 max-md:left-[72%] md:h-auto md:w-[min(88%,70svh)] md:bg-size-[5px_5px] md:after:ring-2'
+				)}
+			/>
+			<Div
+				aria-hidden="true"
+				class="pointer-events-none absolute inset-0 -z-10 text-oxide dark:text-vermilion"
+			>
+				<Sparkle
+					class="absolute top-[5%] left-[25%] size-5 fill-current md:top-[12%] md:left-[9%] md:size-12"
+					strokeWidth={1}
+				/>
+				<Sparkle
+					class="absolute top-[12%] left-[21%] size-3 fill-current md:top-[19%] md:left-[6%] md:size-5"
+					strokeWidth={1}
+				/>
+				<Sparkle
+					class="absolute right-[5%] bottom-[10%] size-5 fill-current md:right-[9%] md:bottom-[12%] md:size-10"
+					strokeWidth={1}
+				/>
+			</Div>
 			{#each frames as frame (frame)}
 				{@const index = frame % products.length}
 				{@const [title, image, href] = products[index]}
@@ -280,7 +299,7 @@
 					}}
 				>
 					<Img
-						class="pointer-events-none size-[142.857%] max-w-none shrink-0 object-contain drop-shadow-xl motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
+						class="pointer-events-none size-[142.857%] max-w-none shrink-0 object-contain drop-shadow-[-2px_3px_0_var(--color-vellum)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105 md:drop-shadow-[-4px_5px_0_var(--color-vellum)]"
 						alt=""
 						src={photo(image)}
 						draggable={false}
@@ -292,10 +311,10 @@
 		{#if isReady}
 			<Div
 				data-scroll-reveal="off"
-				class="relative z-[51] max-w-lg min-w-0 pb-14 md:justify-self-center md:pb-2"
+				class="relative max-w-lg min-w-0 pb-14 md:justify-self-center md:pb-2"
 			>
 				<P
-					class="mb-2 text-center font-slab text-xs font-extrabold tracking-[0.16em] text-ink uppercase dark:text-ink md:dark:text-paper"
+					class="mb-2 text-center font-slab text-xs font-extrabold tracking-[0.16em] text-ink uppercase dark:text-paper"
 				>
 					Choose a product
 				</P>
@@ -376,14 +395,17 @@
 	transition={[fly, { x: '100%', opacity: 1, duration: prefersReducedMotion.current ? 0 : 350 }]}
 >
 	<Div
-		class="relative isolate grid h-[42dvh] place-items-center overflow-hidden rounded-sm bg-white"
+		class="relative isolate grid h-[42dvh] place-items-center overflow-hidden rounded-sm bg-paper dark:bg-ink-light"
 	>
 		<Img
 			src={photo(products[detail][1])}
 			class="size-full min-h-0 object-contain p-6 drop-shadow-xl"
 			alt=""
 		/>
-		<StockColorOverlay color={colors[products[detail][1]]} class="right-0" />
+		<StockColorOverlay
+			color={colors[products[detail][1]]}
+			class={twMerge(printDisc, 'w-[min(70%,33dvh)]')}
+		/>
 	</Div>
 	<P class="my-6 text-lg">{products[detail][3]}</P>
 	<A variants={['button.base']} href={products[detail][2]} class="w-full">

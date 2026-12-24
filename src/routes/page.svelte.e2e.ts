@@ -1,5 +1,4 @@
 import { expect, type Locator, test } from '@playwright/test';
-import { stockColors } from '../lib/data/stockColors';
 
 // Resolve the computed colors through the browser, including OKLCH and translucent layers.
 const contrast = (control: Locator) =>
@@ -71,6 +70,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			const hero = page.locator('#showcase');
 			await expect(hero.getByRole('radio', { name: 'Labels' })).toBeChecked();
 			await expect(hero.locator('a[aria-haspopup="dialog"]')).toHaveCount(width < 768 ? 3 : 4);
+			const disc = hero.locator('[data-stock-overlay]');
+			await expect(disc).toHaveCSS('mix-blend-mode', 'normal');
+			await expect(disc).toHaveCSS('background-image', /radial-gradient/);
+			const bounds = await disc.boundingBox();
+			expect(bounds!.height).toBeCloseTo(bounds!.width, 0);
 			const name = heading.locator('[aria-live]');
 			await expect(name).toHaveCSS('color', 'rgb(167, 203, 226)');
 			await expect(hero).toHaveCSS(
@@ -250,30 +254,33 @@ test('market photos reveal their original colors without moving the product or c
 	}
 });
 
-test('editorial photos below the hero use the stock overlay palette', async ({ page }) => {
+test('homepage cutouts sit in front of ink discs and full photographs have a fine screen', async ({
+	page
+}) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
-	const colors = new Set<string>();
-	await expect(page.locator('#showcase [data-stock-overlay]')).toHaveCSS(
-		'mix-blend-mode',
-		'multiply'
-	);
-	await expect(page.locator('main [data-stock-overlay] svg')).toHaveCount(0);
-	for (const { id, className } of await page
-		.locator('main [data-stock-overlay]')
-		.evaluateAll((nodes) =>
-			nodes.map((node) => ({
-				id: node.getAttribute('data-stock-overlay')!,
-				className: node.getAttribute('class')!
-			}))
-		)) {
-		expect(className.split(' ')).toContain(stockColors.find((color) => color.id === id)?.className);
-		colors.add(id);
+	const discs = page.locator('#products [data-stock-overlay], #markets [data-stock-overlay]');
+	await expect(discs).toHaveCount(13);
+	for (const disc of await discs.all()) {
+		await expect(disc).toHaveAttribute(
+			'data-stock-overlay',
+			/^(blue-light|salmon|buff|green-light)$/
+		);
+		await expect(disc).toHaveCSS('mix-blend-mode', 'normal');
+		await expect(disc).toHaveCSS('z-index', '-10');
+		await expect(disc).toHaveCSS('background-image', /radial-gradient/);
 	}
-	expect(colors.has('white')).toBe(false);
-	expect(colors.has('gray')).toBe(false);
-	expect(colors.size).toBeGreaterThanOrEqual(3);
+	const screens = page.locator(
+		'main section:has(img[src="/images/landing/proof.webp"]) [data-stock-overlay], [aria-label="Related articles"] [data-stock-overlay]'
+	);
+	await expect(screens).toHaveCount(5);
+	for (const screen of await screens.all()) {
+		await expect(screen).toHaveCSS('background-image', /radial-gradient/);
+		await expect(screen).toHaveCSS('mix-blend-mode', 'multiply');
+		expect(
+			await screen.evaluate((node) => node.clientWidth === node.parentElement!.clientWidth)
+		).toBe(true);
+	}
 });
 
 test('market neighbors stay distinct across responsive grids and article copies match', async ({
@@ -397,6 +404,24 @@ for (const width of [320, 1440]) {
 		}
 	);
 }
+
+test('the mobile picker clears the message button on short phones', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	const picker = page.getByRole('radiogroup', { name: 'Featured product' });
+	await expect(picker).toBeVisible();
+	await page.evaluate(() => document.fonts.ready);
+	for (const [width, height] of [
+		[320, 700],
+		[375, 667],
+		[390, 844]
+	]) {
+		await page.setViewportSize({ width, height });
+		const box = await picker.boundingBox();
+		const message = await page.getByRole('link', { name: 'Leave us a message' }).boundingBox();
+		expect(box!.y + box!.height).toBeLessThan(message!.y);
+	}
+});
 
 test('hero names slide down through a permanent soft mask without moving the headline', async ({
 	page

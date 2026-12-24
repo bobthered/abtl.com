@@ -5,22 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 2c511e74da0df8f13a43cade6a1f5da42d282d2f -->
+<!-- pending-base: b45dc9d1b14feaba2a1313f3a87789402f87a95e -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: give the homepage a mid-century print style
+feat: replace homepage color bands with halftone printing
 
-Pair locally hosted Bebas Neue and Bitter with outlined lettering, diagonal hatch shadows and fine rules. Highlight the 1911 founding date and use cream paper in light mode and navy ink in dark mode.
+Set product cutouts against dotted circles with offset outlines. Match the hero and drawer to the selected stock color and use four muted inks across the catalogue and market cards.
 
-Restyle the homepage header, product picker, drawer, catalogue, markets, history, articles, contact section and footer. Keep the product name matched to its stock color and the message button above the footer.
+Apply a fine tint across the print floor and article photos. Restore the original colors on hover or keyboard focus.
 
-Check the poster treatment in both themes and verify all six product names fit the animated mask on phones and desktops.
+Tighten the hero on short phones to keep the picker clear of the message button. Update the homepage review guide and browser tests.
 ```
 
 ## 2026-12-24
 
+- **feat: give the homepage a mid-century print style** (`b45dc9d`)
+  Pair Bebas Neue and Bitter with outlined lettering, hatched shadows, fine rules and the 1911 founding date. Restyle the homepage in cream and navy, adjust the floating message link and check the animated product names at mobile and desktop widths.
 - **feat: coordinate photo overlays and add a responsive homepage product picker** (`2c511e7`)
   Coordinate nearby stock tints across responsive grids and carousel copies. Add a six-product hero with animated names, a pausable seven-second timer, thumbnail progress, a detail drawer and direct links. Adjust header navigation and market shortcut timing, preserve standalone tag media, add a Codex Dev Server action and update documentation and tests.
 

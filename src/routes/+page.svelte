@@ -23,6 +23,7 @@
 	import { goto } from '$app/navigation';
 	import PosterType from './_components/PosterType.svelte';
 	import PressShowcase from './_components/PressShowcase.svelte';
+	import { printDisc, printInks, printScreen } from './_components/printTreatment.js';
 	import { twMerge } from 'tailwind-merge';
 	import { visibleNewsPosts } from '#lib/data/news.js';
 
@@ -156,8 +157,9 @@
 								loading="lazy"
 								src={'/images/landing/' + image + '.webp'}
 								class="grid size-full place-items-center"
-								imageClass="size-3/4 object-contain drop-shadow-xl"
-								overlayClass="w-2/5"
+								imageClass="size-4/5 object-contain drop-shadow-md"
+								color={printInks[index % printInks.length]}
+								overlayClass={printDisc}
 							/>
 						</A>
 						<Div
@@ -238,11 +240,12 @@
 							src={'/images/landing/' + image + '.webp'}
 							width={420}
 							height={420}
-							class="grid aspect-[5/4] place-items-center bg-[#eee2c8] dark:bg-[#25465b]"
-							imageClass="size-3/5 object-contain drop-shadow-lg"
-							overlayClass="w-2/5"
+							class="grid aspect-[5/4] place-items-center"
+							imageClass="size-2/3 object-contain drop-shadow-md"
+							color={printInks[index % printInks.length]}
+							overlayClass={twMerge(printDisc, 'w-3/5')}
 						/>
-						<Div class="p-5 lg:pb-6">
+						<Div class="mx-5 border-t border-oxide/40 py-5 lg:pb-6 dark:border-vermilion/60">
 							<H3
 								class="flex items-center justify-between gap-4 font-poster text-3xl font-normal tracking-wide text-ink uppercase dark:text-paper"
 							>
@@ -286,7 +289,8 @@
 			loading="lazy"
 			class="absolute inset-0 -z-20 size-full rounded-none"
 			imageClass="object-[62%_center]"
-			overlayClass="left-auto right-0"
+			color="manila"
+			overlayClass={printScreen}
 			width={1774}
 			height={887}
 		/>
@@ -336,6 +340,8 @@
 									alt=""
 									loading="lazy"
 									class="aspect-3/2 w-full"
+									color={printInks[i % articles.length]}
+									overlayClass={printScreen}
 								/>
 								<H3
 									class="mt-5 border-t-2 border-oxide pt-4 font-slab text-xl leading-tight font-extrabold tracking-normal text-ink group-hover:underline group-focus-visible:underline md:text-2xl dark:border-vermilion dark:text-paper"
