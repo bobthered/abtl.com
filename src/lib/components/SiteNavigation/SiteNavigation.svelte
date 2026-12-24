@@ -99,6 +99,7 @@
 		cancelClose();
 		clearTimeout(childTimer);
 		activeChild = '';
+		marketPointerX = undefined;
 		activeIndex = -1;
 		for (const panel of panels) panel.isVisible = false;
 	};
@@ -125,12 +126,29 @@
 			else close();
 		}
 	};
+	const hoverChild = (event: PointerEvent, href: string, isMarkets: boolean) => {
+		if (event.type === 'pointermove' && activeChild === href) {
+			marketPointerX = event.clientX;
+			return;
+		}
+		if (event.pointerType !== 'mouse' || root?.querySelector('[role="group"] :focus-visible'))
+			return;
+		if (!isMarkets) {
+			revealChild(href, 140);
+			return;
+		}
+		// Only defer while crossing rows toward the shortcuts on the right.
+		const isMovingRight = marketPointerX !== undefined && event.clientX > marketPointerX + 3;
+		if (event.type === 'pointermove') marketPointerX = event.clientX;
+		revealChild(href, isMovingRight ? 70 : 0);
+	};
 	const open = async (index: number) => {
 		cancelClose();
 		if (index === activeIndex) return;
 		direction = activeIndex < 0 || index > activeIndex ? 1 : -1;
 		clearTimeout(childTimer);
 		activeChild = '';
+		marketPointerX = undefined;
 		activeIndex = index;
 		const departingIds = new Set(panels.map((panel) => panel.id));
 		for (const panel of panels) panel.isVisible = false;
@@ -152,13 +170,11 @@
 		cleanupTimers.add(timer);
 	};
 
-	const revealChild = (href: string, isImmediate = false) => {
+	const revealChild = (href: string, delay = 0) => {
 		clearTimeout(childTimer);
-		if (!activeChild || isImmediate) activeChild = href;
-		else {
-			// Give the pointer time to cross other rows on the way to the shortcuts.
-			childTimer = setTimeout(() => (activeChild = href), href.startsWith('/markets/') ? 260 : 140);
-		}
+		if (activeChild === href) return;
+		if (!activeChild || !delay) activeChild = href;
+		else childTimer = setTimeout(() => (activeChild = href), delay);
 	};
 	const scheduleClose = () => {
 		cancelClose();
@@ -184,11 +200,9 @@
 
 	// $props()
 	let {
-		isOverImage = false,
 		isReducedMotion = false,
 		onVisibilityChange
 	}: {
-		isOverImage?: boolean;
 		isReducedMotion?: boolean;
 		onVisibilityChange?: (isVisible: boolean) => void;
 	} = $props();
@@ -200,6 +214,7 @@
 	let closeTimer = $state<ReturnType<typeof setTimeout> | undefined>();
 	let direction = $state(1);
 	let isMenuScrollable = $state(false);
+	let marketPointerX = $state<number | undefined>();
 	let panelId = $state(0);
 	let panels = $state<SubmenuPanel[]>([]);
 	let root = $state<HTMLDivElement | null>(null);
@@ -239,10 +254,8 @@
 					data-nav-trigger={index}
 					variants={['ghost']}
 					class={twMerge(
-						'gap-1 px-1.5 text-base font-medium text-gray-950 hover:text-primary-600 focus:text-primary-600 min-[85rem]:px-2 dark:text-white dark:hover:text-primary-300 dark:focus:text-primary-300',
-						activeIndex === index && 'text-primary-600 dark:text-primary-300',
-						isOverImage &&
-							'text-white hover:bg-white/15 hover:text-white focus:bg-white/15 focus:text-white focus-visible:outline-white dark:text-white dark:hover:bg-white/15 dark:hover:text-white dark:focus:bg-white/15 dark:focus:text-white'
+						'gap-1 px-1.5 text-sm font-medium text-gray-950 hover:text-primary-600 focus:text-primary-600 min-[85rem]:px-2 dark:text-white dark:hover:text-primary-300 dark:focus:text-primary-300',
+						activeIndex === index && 'text-primary-600 dark:text-primary-300'
 					)}
 					aria-expanded={activeIndex === index}
 					aria-controls={activeIndex === index ? 'desktop-subnavigation' : undefined}
@@ -265,11 +278,7 @@
 					href={item.href}
 					data-nav-trigger={index}
 					variants={['ghost', 'navigation']}
-					class={twMerge(
-						'px-1.5 text-base text-gray-950 hover:text-primary-600 min-[85rem]:px-2 dark:text-white dark:hover:text-primary-300',
-						isOverImage &&
-							'text-white hover:text-white hover:underline focus-visible:outline-white dark:hover:text-white'
-					)}
+					class="px-1.5 text-sm text-gray-950 hover:text-primary-600 min-[85rem]:px-2 dark:text-white dark:hover:text-primary-300"
 					onpointerenter={close}
 					onfocus={close}
 					onkeydown={(event) => handleKey(event, index)}
@@ -346,14 +355,11 @@
 														isMarkets && isActive && 'bg-gray-50 dark:bg-gray-900',
 														isActive && 'text-primary-700 dark:text-primary-300'
 													)}
-													onpointerenter={(event) => {
-														if (
-															event.pointerType === 'mouse' &&
-															!root?.querySelector('[role="group"] :focus-visible')
-														)
-															revealChild(child.href);
-													}}
-													onfocus={() => revealChild(child.href, true)}
+													onpointerenter={(event) => hoverChild(event, child.href, isMarkets)}
+													onpointermove={isMarkets
+														? (event) => hoverChild(event, child.href, true)
+														: undefined}
+													onfocus={() => revealChild(child.href)}
 													onclick={close}
 												>
 													{child.label}

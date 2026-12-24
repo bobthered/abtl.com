@@ -114,7 +114,7 @@
 </svelte:head>
 
 <Main id="main-content" tabindex={-1}>
-	<PressShowcase />
+	<PressShowcase {products} />
 	<Section id="products" variants={['surfaceAlternate']}>
 		<Container class="pt-16 pb-20 lg:py-32">
 			<H2 class={headline}>Our products</H2>

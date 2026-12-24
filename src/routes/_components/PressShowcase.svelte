@@ -1,243 +1,365 @@
 <script lang="ts">
 	// Imports
-	import { A, Button, Container, Div, EditorialPhoto, H1, Section, Span } from '#lib/components';
-	import { ArrowLeft, ArrowRight, Pause, Play } from '#lib/icons';
-	import { fade } from 'svelte/transition';
-	import { getStockColor } from '#lib/data/stockColors.js';
+	import {
+		A,
+		Container,
+		Div,
+		Drawer,
+		H1,
+		Img,
+		P,
+		RadioChoice,
+		Section,
+		Span,
+		StockColorOverlay
+	} from '#lib/components';
+	import { ArrowDown, ArrowRight } from '#lib/icons';
+	import { fly } from 'svelte/transition';
+	import { getStockColor, type StockColorId } from '#lib/data/stockColors.js';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { onMount } from 'svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import { twMerge } from 'tailwind-merge';
 
 	// consts
-	const control =
-		'bg-transparent text-white hover:bg-white hover:text-gray-950 focus:bg-white focus:text-gray-950 focus-visible:outline-white dark:bg-transparent dark:text-white dark:hover:bg-white dark:hover:text-gray-950 dark:focus:bg-white dark:focus:text-gray-950';
-	const duration = 8000;
-	const slides = [
-		{
-			stock: getStockColor('yellow'),
-			title: 'The detail that makes it yours.',
-			name: 'Tags and labels',
-			href: '#products',
-			photo: 'products/press'
-		},
-		{
-			stock: getStockColor('blue-dark'),
-			title: 'From the first proof to the final cut.',
-			name: 'Inside the press',
-			href: '/capabilities/full-color-printing',
-			photo: 'landing/press'
-		},
-		{
-			stock: getStockColor('red'),
-			title: 'A signature you can feel.',
-			name: 'Papers and finishes',
-			href: '/capabilities/finishing',
-			photo: 'products/alder'
-		}
+	const advanceDelay = 7000;
+	const colors: Record<string, StockColorId> = {
+		bottle: 'blue-light',
+		case: 'lilac',
+		roll: 'salmon',
+		spools: 'pink',
+		tag: 'yellow',
+		tree: 'green-light'
+	};
+	const groupName = $props.id();
+	const isDesktop = new MediaQuery('(min-width: 48rem)', true);
+	// The selected product is largest, followed by progressively smaller photos.
+	const positions = [
+		'left-[74%] top-[53%] z-40 -rotate-6 md:left-[31%] md:top-[73%]',
+		'left-[45%] top-1/2 z-30 scale-[0.82] rotate-12 md:left-[62%] md:top-[51%] md:-rotate-12',
+		'left-[18%] top-[47%] z-20 scale-[0.66] -rotate-12 md:left-[41%] md:top-[29%] md:rotate-12',
+		'left-1/2 top-1/2 z-10 scale-50 rotate-6 max-md:hidden md:left-[65%] md:top-[9%] md:-rotate-6'
 	];
+	// Advance through the loop even on a backwards thumbnail jump. Each occurrence
+	// has a unique key so the same product can leave on one side and enter on the other.
+	const selection = {
+		get index() {
+			return active;
+		},
+		set index(index: number) {
+			if (index === active) return;
+			departingName = prefersReducedMotion.current ? null : cursor;
+			previous = cursor;
+			cursor += (index - active + products.length) % products.length;
+		}
+	};
 
 	// helpers
-	const change = (step: number) => {
-		index = (index + step + slides.length) % slides.length;
+	const handleFocus = (event: FocusEvent) => {
+		isKeyboardFocused =
+			event.target instanceof HTMLElement && event.target.matches(':focus-visible');
 	};
-	const swipe = (event: TouchEvent) => {
-		if (!touch) return;
-		const dx = event.changedTouches[0].clientX - touch.clientX;
-		const dy = event.changedTouches[0].clientY - touch.clientY;
-		if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) change(dx < 0 ? 1 : -1);
-		touch = undefined;
+	const handleHover = (event: PointerEvent) => {
+		if (event.pointerType === 'mouse') isHovered = event.type === 'pointerenter';
 	};
+	const handleVisibility = () => {
+		isHidden = document.hidden;
+	};
+	const photo = (image: string) => '/images/landing/' + image + '.webp';
+	// Only the selected thumbnail mounts this attachment. Its countdown survives hover changes.
+	const runCountdown = (node: HTMLElement) => {
+		const progress = node.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
+			duration: advanceDelay,
+			fill: 'both'
+		});
+		progress.pause();
+		let remaining = advanceDelay;
+		$effect(() => {
+			if (isPaused) return;
+			const started = performance.now();
+			progress.play();
+			const timer = setTimeout(() => {
+				selection.index = (active + 1) % products.length;
+			}, remaining);
+			return () => {
+				clearTimeout(timer);
+				remaining = Math.max(0, remaining - (performance.now() - started));
+				progress.pause();
+				progress.currentTime = advanceDelay - remaining;
+			};
+		});
+		return () => progress.cancel();
+	};
+
+	// $props()
+	let { products: coreProducts }: { products: string[][] } = $props();
 
 	// $state
-	let animation = $state.raw<{
-		clock: Animation;
-		pan?: Animation;
-		film: HTMLVideoElement | null;
-	}>();
-	let index = $state(0);
-	let isFocused = $state(false);
-	let isInView = $state(false);
-	let isPaused = $state(false);
-	let isReduced = $state(true);
-	let isVisible = $state(true);
-	let media = $state<HTMLDivElement | null>(null);
-	let progress = $state<HTMLSpanElement | null>(null);
-	let stage = $state<HTMLElement | null>(null);
-	let touch: Touch | undefined;
+	let cursor = $state(0);
+	let departingName = $state<number | null>(null);
+	let detail = $state(0);
+	let isHidden = $state(false);
+	let isHovered = $state(false);
+	let isKeyboardFocused = $state(false);
+	let isReady = $state(false);
+	let isVisible = $state(false);
+	let previous = $state(0);
 
 	// $derived
-	const isPlaying = $derived(isInView && isVisible && !isReduced && !isPaused && !isFocused);
-	const slide = $derived(slides[index]);
+	// The selected index and frame range depend on the product count.
+	const products = $derived([
+		...coreProducts,
+		[
+			'Luggage tags',
+			'case',
+			'/markets/hospitality',
+			'Pair a bag with its claim ticket so guests and staff can match the right luggage at pickup.'
+		],
+		[
+			'Tree tags',
+			'tree',
+			'/markets/tree-tags',
+			'Mark each tree with its variety, size or inventory number. Compare standard and custom die-cut shapes.'
+		]
+	]);
+	const active = $derived(cursor % products.length);
+	const activeColor = $derived(getStockColor(colors[products[active][1]]));
+	const isPaused = $derived(
+		isHidden || isHovered || isKeyboardFocused || isVisible || prefersReducedMotion.current
+	);
+	// The photo frames depend on the responsive slot count.
+	const visibleCount = $derived(isDesktop.current ? 4 : 3);
+	const frames = $derived.by(() => {
+		const outgoingCount = Math.min(cursor - previous, visibleCount);
+		// Keep only the last set of outgoing photos, skipping any unshown products.
+		const outgoing = Array.from({ length: outgoingCount }, (_, i) => previous + i);
+		const incoming = Array.from({ length: visibleCount }, (_, i) => cursor + i);
+		return [...outgoing, ...incoming];
+	});
+
+	const nameFrames = $derived(departingName === null ? [cursor] : [departingName, cursor]);
 
 	// $effects
+	// A motion preference change can cancel the slide before transitionend fires.
+	$effect(() => {
+		if (prefersReducedMotion.current) departingName = null;
+	});
+
 	onMount(() => {
-		const preference = matchMedia('(prefers-reduced-motion: reduce)');
-		const refresh = () => {
-			isReduced = preference.matches;
-			isVisible = !document.hidden;
-		};
-		const observer = new IntersectionObserver(([entry]) => (isInView = entry.isIntersecting));
-		if (stage) observer.observe(stage);
-		preference.addEventListener('change', refresh);
-		document.addEventListener('visibilitychange', refresh);
-		refresh();
-		return () => {
-			preference.removeEventListener('change', refresh);
-			document.removeEventListener('visibilitychange', refresh);
-			observer.disconnect();
-		};
-	});
-	$effect(() => {
-		if (isReduced || !progress || !media) return;
-		const track = progress.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
-			duration,
-			fill: 'forwards'
-		});
-		const film = media.querySelector('video');
-		const pan = media
-			.querySelector('img')
-			?.animate([{ transform: 'scale(1.02)' }, { transform: 'scale(1.12)' }], {
-				duration: duration + 800,
-				fill: 'forwards'
-			});
-		animation = { clock: track, pan, film };
-		track.onfinish = () => change(1);
-		return () => {
-			track.cancel();
-			pan?.cancel();
-			film?.pause();
-			animation = undefined;
-		};
-	});
-	$effect(() => {
-		if (!animation) return;
-		const { clock, pan, film } = animation;
-		if (isPlaying) {
-			clock.play();
-			pan?.play();
-			if (film)
-				void film.play().catch(() => {
-					/* Keep the poster on browsers that block autoplay. */
-				});
-		} else {
-			clock.pause();
-			pan?.pause();
-			film?.pause();
-		}
+		handleVisibility();
+		isReady = true;
+		document.addEventListener('visibilitychange', handleVisibility);
+		return () => document.removeEventListener('visibilitychange', handleVisibility);
 	});
 </script>
 
 <Section
 	id="showcase"
 	variants={['surface']}
-	aria-label="Printing highlights"
-	aria-roledescription="carousel"
-	bind:element={stage}
-	class="group/photo relative isolate flex min-h-[max(38rem,92svh)] flex-col overflow-hidden md:-mt-(--site-header-height) md:min-h-[max(42rem,100svh)] md:pt-(--site-header-height)"
-	ontouchstart={(event) => (touch = event.touches[0])}
-	ontouchend={swipe}
+	aria-label="Custom tags and labels"
+	class="relative isolate overflow-clip"
 >
-	<Container class="flex w-full flex-1 items-center pt-16 pb-14 md:pt-28 md:pb-12">
-		<Div data-scroll-reveal class="max-w-2xl" aria-live={isPlaying ? 'off' : 'polite'}>
+	<Container
+		class="relative grid min-h-[calc(100svh-var(--site-header-height))] grid-cols-1 grid-rows-[auto_1fr_auto] items-center gap-4 py-9 md:grid-cols-[46%_1fr] md:grid-rows-[1fr_auto] md:py-14"
+	>
+		<Div
+			aria-hidden="true"
+			data-scroll-reveal="off"
+			class="pointer-events-none absolute bottom-0 left-1/2 h-[40%] w-screen -translate-x-1/2 bg-white md:inset-y-0 md:left-[65%] md:h-full md:translate-x-0"
+		/>
+		<StockColorOverlay
+			color={activeColor.id}
+			class="top-auto left-1/2 z-50 h-[40%] w-screen -translate-x-1/2 motion-safe:transition-colors motion-safe:duration-500 md:inset-y-0 md:left-[65%] md:h-full md:translate-x-0"
+		/>
+		<Div class="md:pt-16">
 			<H1
-				class="text-5xl leading-none font-bold tracking-[-0.06em] text-balance text-gray-950 md:text-[clamp(2.5rem,5.7vw,5.75rem)] md:text-white dark:text-white"
+				class="text-[clamp(2.25rem,11.25vw,3.5rem)] leading-[1.04] font-bold tracking-tight text-gray-950 md:text-[clamp(2.5rem,4.8vw,4.75rem)] dark:text-white"
 			>
-				{#key slide}<Span inTransition={[fade, { duration: isReduced ? 0 : 500 }]}>
-						{slide.title}
-					</Span>{/key}
-			</H1>
-		</Div>
-	</Container>
-	<Div class="relative flex min-h-[51svh] items-end md:static md:min-h-0" data-scroll-reveal="off">
-		{#key slide}
-			<Div
-				bind:element={media}
-				class="absolute inset-0 isolate -z-20"
-				transition={[fade, { duration: isReduced ? 0 : 650 }]}
-			>
-				<EditorialPhoto
-					alt=""
-					src={'/images/' + slide.photo + '.webp'}
-					videoSrc={slide.photo === 'landing/press' ? '/images/landing/press.webm' : undefined}
-					color={slide.stock.id}
-					fetchpriority="high"
-					class="absolute inset-0 rounded-none bg-gray-950"
-					overlayClass="left-1/2 md:left-[56%] md:w-1/4"
-				/>
-			</Div>
-		{/key}
-		<Div
-			class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/65 via-black/5 to-transparent md:bg-linear-to-r md:from-black/80 md:via-black/55 md:via-50% md:to-transparent md:to-75%"
-		/>
-		<Div
-			class="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-56 bg-linear-to-b from-black/75 to-transparent md:block"
-		/>
-		<Div class="w-full bg-black/50 pt-5 pb-9 md:pt-6">
-			<Container>
-				<Div class="flex items-center justify-between gap-1 md:gap-4">
-					<A
-						href={slide.href}
-						variants={['ghost']}
-						class="group flex min-h-11 items-center gap-2 text-base font-medium text-white hover:text-primary-200 focus:text-primary-200 md:text-lg dark:text-white dark:hover:text-primary-200 dark:focus:text-primary-200"
-						onfocus={() => (isFocused = true)}
-						onblur={() => (isFocused = false)}
-					>
-						{slide.name}<ArrowRight
-							class="size-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
-							aria-hidden="true"
-						/>
-					</A>
-					<Div class="flex shrink-0 [@media(scripting:none)]:hidden">
-						<Button
-							aria-label="Previous highlight"
-							class={control}
-							variants={['ghost', 'icon']}
-							onclick={() => change(-1)}
-						>
-							<ArrowLeft class="size-5" aria-hidden="true" />
-						</Button>
-						{#if !isReduced}
-							<Button
-								aria-label={isPaused ? 'Play highlights' : 'Pause highlights'}
-								class={control}
-								variants={['ghost', 'icon']}
-								onclick={() => (isPaused = !isPaused)}
-							>
-								{#if isPaused}<Play class="size-4" aria-hidden="true" />{:else}<Pause
-										class="size-4"
-										aria-hidden="true"
-									/>{/if}
-							</Button>
-						{/if}
-						<Button
-							aria-label="Next highlight"
-							class={control}
-							variants={['ghost', 'icon']}
-							onclick={() => change(1)}
-						>
-							<ArrowRight class="size-5" aria-hidden="true" />
-						</Button>
-					</Div>
-				</Div>
-				<Div class="mt-4 grid h-0.5 grid-cols-3 bg-white/50" aria-hidden="true">
-					{#each slides as item, i (item.name)}
+				<Span
+					aria-live={isPaused ? 'polite' : 'off'}
+					class={twMerge(
+						'relative -mx-1 -my-[0.25em] grid overflow-clip px-1 py-[0.25em] text-shadow-[0_1px_2px_rgb(0_0_0/0.3)] dark:text-shadow-none',
+						'mask-[linear-gradient(to_bottom,transparent,black_0.25em,black_calc(100%-0.25em),transparent)]',
+						activeColor.className
+					)}
+				>
+					{#each nameFrames as frame (frame)}
+						{@const [name, image] = products[frame % products.length]}
+						{@const isDeparting = frame !== cursor}
 						<Span
+							aria-hidden={isDeparting ? true : undefined}
 							class={twMerge(
-								'block',
-								item.stock.className,
-								(i < index || (isReduced && i === index)) && 'bg-current'
+								'col-start-1 row-start-1 block motion-safe:transition-[translate,filter] motion-safe:duration-500 motion-safe:ease-in-out',
+								isDeparting
+									? twMerge('translate-y-[140%] blur-xs', getStockColor(colors[image]).className)
+									: nameFrames.length > 1 &&
+											'motion-safe:starting:-translate-y-[140%] motion-safe:starting:blur-xs'
 							)}
+							ontransitionend={(event) => {
+								if (isDeparting && event.propertyName === 'translate') departingName = null;
+							}}
 						>
-							{#if index === i}<Span
-									bind:element={progress}
-									class="block h-full origin-left bg-current"
-								/>{/if}
+							{name}
 						</Span>
 					{/each}
-				</Div>
-				<Span class="mt-4 block font-mono text-sm font-medium text-white">
-					{'0' + (index + 1)} &nbsp;|&nbsp; 03
 				</Span>
-			</Container>
+				The detail that makes it yours.
+			</H1>
+			<P class="mt-5 max-w-md text-gray-700 lg:text-lg dark:text-gray-200">
+				From the label on a bottle to the tag on a coat, see how Allen-Bailey helps you put your
+				name on what you make.
+			</P>
+			<A
+				href="#products"
+				variants={['ghost']}
+				class="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-gray-950 dark:text-white"
+			>
+				Explore products <ArrowDown class="size-4" aria-hidden="true" />
+			</A>
 		</Div>
-	</Div>
+		<Div
+			data-scroll-reveal="off"
+			class="relative h-full min-h-64 max-md:left-1/2 max-md:w-screen max-md:-translate-x-1/2 max-md:overflow-clip md:col-start-2 md:row-span-2 md:row-start-1 md:min-h-[32rem]"
+		>
+			{#each frames as frame (frame)}
+				{@const index = frame % products.length}
+				{@const [title, image, href] = products[index]}
+				{@const offset = frame - cursor}
+				{@const isVisibleProduct = offset >= 0}
+				<A
+					{href}
+					aria-label={'View ' + title + ' details'}
+					aria-haspopup={isReady && isVisibleProduct ? 'dialog' : undefined}
+					inert={!isVisibleProduct}
+					onpointerenter={handleHover}
+					onpointerleave={handleHover}
+					onfocusin={handleFocus}
+					onfocusout={() => {
+						isKeyboardFocused = false;
+					}}
+					aria-hidden={!isVisibleProduct}
+					variants={['ghost']}
+					class={twMerge(
+						// Keep the hit area within the photo, excluding transparent margins.
+						'group absolute flex h-[57.4%] w-[35.7%] -translate-1/2 cursor-pointer items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600 motion-safe:duration-700 motion-safe:ease-in-out md:h-[47.6%] md:w-[43.4%]',
+						isVisibleProduct
+							? positions[offset]
+							: 'top-1/2 left-[145%] z-40 scale-115 -rotate-12 md:top-[165%] md:left-[24%]',
+						isVisibleProduct &&
+							'motion-safe:starting:scale-35 max-md:motion-safe:starting:-left-[40%] md:motion-safe:starting:-top-[60%]',
+						'motion-safe:transition-[left,top,scale,rotate]',
+						!isVisibleProduct && 'pointer-events-none'
+					)}
+					onclick={(event) => {
+						if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+						event.preventDefault();
+						detail = index;
+						isVisible = true;
+					}}
+				>
+					<Img
+						class="pointer-events-none size-[142.857%] max-w-none shrink-0 object-contain drop-shadow-xl motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
+						alt=""
+						src={photo(image)}
+						draggable={false}
+						fetchpriority={index === 0 ? 'high' : 'auto'}
+					/>
+				</A>
+			{/each}
+		</Div>
+		{#if isReady}
+			<Div data-scroll-reveal="off" class="relative z-[51] min-w-0 pb-10 md:pb-4">
+				<P class="mb-3 text-sm font-semibold text-gray-950 dark:text-gray-950 md:dark:text-white">
+					Choose a product
+				</P>
+				<Div
+					role="radiogroup"
+					onpointerenter={handleHover}
+					onpointerleave={handleHover}
+					onfocusin={handleFocus}
+					onfocusout={() => {
+						isKeyboardFocused = false;
+					}}
+					aria-label="Featured product"
+					class={twMerge(
+						'flex w-full max-w-full items-center rounded-sm bg-white p-1 shadow-lg shadow-black/5 md:w-fit lg:gap-1 dark:bg-gray-900',
+						activeColor.className
+					)}
+				>
+					{#each products as [title, image], index (image)}
+						<RadioChoice
+							name={groupName}
+							value={index}
+							bind:group={selection.index}
+							aria-label={title}
+							isIndicatorVisible={false}
+							isSurfaceVisible={false}
+							class={twMerge(
+								'min-w-0 rounded-sm p-0.5 motion-safe:transition-colors motion-safe:duration-500 max-md:flex-1 lg:p-1.5',
+								active === index
+									? 'bg-current text-inherit dark:text-inherit'
+									: 'hover:bg-gray-100 dark:hover:bg-gray-800'
+							)}
+							contentClass="flex-nowrap justify-center gap-0"
+						>
+							<Img
+								alt=""
+								src={photo(image)}
+								class={twMerge(
+									'size-8 min-w-0 object-contain motion-safe:transition-[scale,filter] motion-safe:duration-400 motion-safe:ease-in-out lg:size-10',
+									active === index ? 'scale-105' : 'scale-80 dark:invert'
+								)}
+							/>
+							<Span
+								class={twMerge(
+									'hidden shrink-0 overflow-hidden text-center text-sm whitespace-nowrap text-gray-950 motion-safe:transition-[width,opacity] motion-safe:duration-400 motion-safe:ease-in-out xl:block',
+									active === index ? 'w-32 opacity-100' : 'w-0 opacity-0'
+								)}
+							>
+								{title}
+							</Span>
+							{#if active === index}
+								<Span
+									aria-hidden="true"
+									class="absolute inset-x-1 bottom-0.5 h-0.5 overflow-hidden rounded-full bg-gray-950/15 motion-reduce:hidden"
+								>
+									<Span {@attach runCountdown} class="block size-full origin-left bg-gray-950/80" />
+								</Span>
+							{/if}
+						</RadioChoice>
+					{/each}
+				</Div>
+			</Div>
+		{/if}
+	</Container>
 </Section>
+<Drawer
+	bind:isVisible
+	position="right"
+	title={products[detail][0]}
+	data-scroll-reveal="off"
+	onclick={(event) => {
+		if (
+			event.target === event.currentTarget &&
+			event.clientX < event.currentTarget.getBoundingClientRect().left
+		)
+			isVisible = false;
+	}}
+	class="w-[92vw] max-w-md backdrop:bg-black/25 backdrop:backdrop-blur-sm"
+	transition={[fly, { x: '100%', opacity: 1, duration: prefersReducedMotion.current ? 0 : 350 }]}
+>
+	<Div
+		class="relative isolate grid h-[42dvh] place-items-center overflow-hidden rounded-sm bg-white"
+	>
+		<Img
+			src={photo(products[detail][1])}
+			class="size-full min-h-0 object-contain p-6 drop-shadow-xl"
+			alt=""
+		/>
+		<StockColorOverlay color={colors[products[detail][1]]} class="right-0" />
+	</Div>
+	<P class="my-6 text-lg">{products[detail][3]}</P>
+	<A variants={['button.base']} href={products[detail][2]} class="w-full">
+		Explore {products[detail][0]}<ArrowRight aria-hidden="true" class="size-4" />
+	</A>
+</Drawer>

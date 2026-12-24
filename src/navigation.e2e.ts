@@ -15,7 +15,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				.evaluateAll((paths) => [...new Set(paths.map((path) => getComputedStyle(path).fill))]);
 		const white = ['rgb(255, 255, 255)'];
 		const surface = colorScheme === 'light' ? ['rgb(40, 45, 91)', 'rgb(138, 24, 29)'] : white;
-		await expect.poll(() => fills('header')).toEqual(white);
+		await expect.poll(() => fills('header')).toEqual(surface);
 		await expect.poll(() => fills('footer')).toEqual(surface);
 		await page.getByRole('banner').getByRole('button', { name: 'Products', exact: true }).hover();
 		await expect.poll(() => fills('header')).toEqual(surface);
@@ -144,6 +144,37 @@ test('related shortcuts enter in order and skip movement with reduced motion', a
 			.locator('[role="group"] a')
 			.evaluateAll((nodes) => nodes.flatMap((node) => node.getAnimations()).length)
 	).toBe(0);
+});
+
+test('market shortcuts switch immediately down a column and stay available across the next', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+	await page.getByRole('banner').getByRole('button', { name: 'Markets' }).hover();
+	const panel = page.locator('[data-nav-panel]:not([inert])');
+	const agriculture = panel.getByRole('link', { name: 'Agriculture', exact: true });
+	const beverage = panel.getByRole('link', { name: 'Beverage', exact: true });
+	await agriculture.hover();
+	await expect(panel.getByRole('group', { name: 'Agriculture' })).toBeVisible();
+	await beverage.hover();
+	const links = panel.getByRole('group', { name: 'Beverage' });
+	expect(await links.isVisible()).toBe(true);
+	const delays = await links.locator('a').evaluateAll((nodes) =>
+		nodes.flatMap((node) =>
+			node
+				.getAnimations()
+				.filter((animation) => animation.effect?.getTiming().duration === 240)
+				.map((animation) => animation.effect!.getTiming().delay)
+		)
+	);
+	expect(delays).toEqual([0, 38, 76]);
+	const target = await links.getByRole('link', { name: 'Can labels' }).boundingBox();
+	await page.mouse.move(target!.x + target!.width / 2, target!.y + target!.height / 2, {
+		steps: 24
+	});
+	await expect(links.locator('a:hover')).toHaveText('Can labels');
 });
 
 test('mega menu pairs primary links with keyboard-accessible shortcuts and a resource column', async ({

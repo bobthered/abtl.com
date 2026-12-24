@@ -2,8 +2,8 @@
 	// Imports
 	import type { ComponentProps, Snippet } from 'svelte';
 	import { Div, Img, StockColorOverlay, Video } from '#lib/components';
-	import { page } from '$app/state';
-	import { type StockColorId, stockForPhoto } from '#lib/data/stockColors.js';
+	import { getPhotoPalette } from './photoPalette.js';
+	import type { StockColorId } from '#lib/data/stockColors.js';
 	import { twMerge } from 'tailwind-merge';
 
 	// Types
@@ -16,12 +16,15 @@
 		class?: string;
 		color?: StockColorId;
 		imageClass?: string;
-		/** Keep active editing surfaces in their original colors. */
+		/** Show the original media without a filter or stock overlay. */
 		isRevealed?: boolean;
 		overlayClass?: string;
 		src: string;
 		videoSrc?: string;
 	};
+
+	// consts
+	const palette = getPhotoPalette();
 
 	// $props()
 	let {
@@ -38,20 +41,38 @@
 		...attributes
 	}: Props = $props();
 
+	// $state
+	let wrapper = $state<HTMLDivElement | null>(null);
+
 	// $derived
 	const mediaClass = $derived(
 		twMerge(
 			'block size-full object-cover',
 			isRevealed
-				? 'grayscale-0'
+				? 'filter-none'
 				: 'grayscale group-hover/photo:grayscale-0 group-focus-visible/photo:grayscale-0 group-has-focus-visible/photo:grayscale-0 group-has-aria-pressed/photo:grayscale-0 motion-safe:transition-[filter] motion-safe:duration-500 motion-safe:ease-out',
 			imageClass
 		)
 	);
-	const overlay = $derived(stockForPhoto(src, page.data.overlaySeed ?? 0, color));
+	let overlay = $derived(isRevealed ? undefined : palette().assign(src, color));
+
+	// $effects
+	$effect(() => {
+		if (!wrapper || isRevealed) return;
+		return palette().register(wrapper, {
+			src,
+			color,
+			update: (tint) => {
+				overlay = tint;
+			}
+		});
+	});
 </script>
 
-<Div class={twMerge('group/photo relative isolate overflow-hidden rounded-sm', className)}>
+<Div
+	bind:element={wrapper}
+	class={twMerge('group/photo relative isolate overflow-hidden rounded-sm', className)}
+>
 	{#if children}
 		<Div class={mediaClass}>{@render children()}</Div>
 	{:else if videoSrc}
@@ -67,7 +88,7 @@
 	{:else}
 		<Img {...attributes} {alt} {src} bind:element class={mediaClass} />
 	{/if}
-	{#if !isRevealed}
+	{#if overlay}
 		<StockColorOverlay
 			color={overlay}
 			class={twMerge(

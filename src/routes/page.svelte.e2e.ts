@@ -61,18 +61,24 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
 			const banner = page.getByRole('banner');
 			const heading = page.getByRole('heading', { level: 1 });
-			await expect(heading).toHaveText('The detail that makes it yours.');
+			await expect(heading).toContainText('The detail that makes it yours.');
 			await expect(banner).toHaveCSS('position', 'fixed');
 			if (width >= 1280) {
 				const work = await banner.getByRole('link', { name: 'Work', exact: true }).boundingBox();
 				const signIn = await banner.getByRole('link', { name: 'Sign in' }).boundingBox();
 				expect(work!.x + work!.width).toBeLessThan(signIn!.x);
 			}
-			await expect(page.getByRole('button', { name: 'Pause highlights' })).toHaveCount(0);
-			await page.getByRole('button', { name: 'Previous highlight' }).click();
-			await expect(heading).toHaveText('A signature you can feel.');
-			await page.getByRole('button', { name: 'Next highlight' }).click();
-			await page.locator('#showcase a').click();
+			const hero = page.locator('#showcase');
+			await expect(hero.getByRole('radio', { name: 'Labels' })).toBeChecked();
+			await expect(hero.locator('a[aria-haspopup="dialog"]')).toHaveCount(width < 768 ? 3 : 4);
+			const name = heading.locator('[aria-live]');
+			await expect(name).toHaveCSS('color', 'rgb(167, 203, 226)');
+			await expect(name).toHaveCSS(
+				'text-shadow',
+				colorScheme === 'dark' ? 'none' : 'rgba(0, 0, 0, 0.3) 0px 1px 2px'
+			);
+			await expect(heading.locator('[aria-live] [aria-hidden]')).toHaveCount(0);
+			await hero.getByRole('link', { name: 'Explore products' }).click();
 			await expect(page.locator('#products h3')).toHaveCount(4);
 			const marketLinks = page.locator('#markets a:visible').filter({ has: page.locator('img') });
 			if (width < 640) {
@@ -237,45 +243,66 @@ test('market photos reveal their original colors without moving the product or c
 	}
 });
 
-test('photos use only the 19 overlay colors and support explicit carousel colors', async ({
+test('editorial photos below the hero use the stock overlay palette', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+	const colors = new Set<string>();
+	await expect(page.locator('#showcase [data-stock-overlay]')).toHaveCSS(
+		'mix-blend-mode',
+		'multiply'
+	);
+	await expect(page.locator('main [data-stock-overlay] svg')).toHaveCount(0);
+	for (const { id, className } of await page
+		.locator('main [data-stock-overlay]')
+		.evaluateAll((nodes) =>
+			nodes.map((node) => ({
+				id: node.getAttribute('data-stock-overlay')!,
+				className: node.getAttribute('class')!
+			}))
+		)) {
+		expect(className.split(' ')).toContain(stockColors.find((color) => color.id === id)?.className);
+		colors.add(id);
+	}
+	expect(colors.has('white')).toBe(false);
+	expect(colors.has('gray')).toBe(false);
+	expect(colors.size).toBeGreaterThanOrEqual(3);
+});
+
+test('market neighbors stay distinct across responsive grids and article copies match', async ({
 	page
 }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
-	const colors = new Set<string>();
-	for (const stock of ['yellow', 'blue-dark', 'red']) {
-		await page.mouse.move(1, 1);
-		const media = page.locator('#showcase :is(img,video)');
-		await expect(media).toHaveCSS('filter', 'grayscale(1)');
-		const overlay = page.locator('#showcase [data-stock-overlay]');
-		await expect(overlay).toHaveAttribute('data-stock-overlay', stock);
-		await expect(overlay).toHaveCSS(
-			'height',
-			await media.evaluate((node) => getComputedStyle(node).height)
-		);
-		await expect(page.locator('main [data-stock-overlay] svg')).toHaveCount(0);
-		for (const { id, className } of await page
-			.locator('main [data-stock-overlay]')
-			.evaluateAll((nodes) =>
-				nodes.map((node) => ({
-					id: node.getAttribute('data-stock-overlay')!,
-					className: node.getAttribute('class')!
-				}))
-			)) {
-			expect(className.split(' ')).toContain(
-				stockColors.find((color) => color.id === id)?.className
-			);
-			colors.add(id);
-		}
-		await page.mouse.move(480, 320);
-		await expect(media).toHaveCSS('filter', 'grayscale(0)');
-		await expect(overlay).toHaveCSS('opacity', '0');
-		await page.getByRole('button', { name: 'Next highlight' }).click();
+	const overlays = page.locator('#markets [data-stock-overlay]:visible');
+	for (const [width, columns] of [
+		[1280, 3],
+		[800, 2],
+		[390, 1]
+	]) {
+		await page.setViewportSize({ width, height: 850 });
+		await expect(overlays).toHaveCount(columns === 1 ? 3 : 9);
+		await expect
+			.poll(async () => {
+				const families = await overlays.evaluateAll((nodes) =>
+					nodes.map((node) =>
+						node
+							.getAttribute('data-stock-overlay')!
+							.replace('fluorescent-', '')
+							.replace(/-(light|dark)$/, '')
+					)
+				);
+				return families.every(
+					(family, i) =>
+						(i % columns === 0 || families[i - 1] !== family) && families[i - columns] !== family
+				);
+			})
+			.toBe(true);
 	}
-	expect(colors.has('white')).toBe(false);
-	expect(colors.has('gray')).toBe(false);
-	expect(colors.size).toBeGreaterThanOrEqual(3);
+	const copies = page.locator('[aria-label="Related articles"] [data-stock-overlay]');
+	const first = await copies.first().getAttribute('data-stock-overlay');
+	await expect(copies.last()).toHaveAttribute('data-stock-overlay', first!);
 });
 
 test('standalone images and full-width photos reveal color on hover', async ({ page }) => {
@@ -335,20 +362,252 @@ test('related articles reveal color on hover and immediately on reduced-motion k
 	);
 });
 
-test('the press video and progress pause and resume together', async ({ page }) => {
+test('light hero names match all six stock colors', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
 	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
-	await page.getByRole('button', { name: 'Next highlight' }).click();
-	const film = page.locator('#showcase video');
-	await expect
-		.poll(() => film.evaluate((node) => (node as HTMLVideoElement).currentTime))
-		.toBeGreaterThan(0);
-	await page.getByRole('button', { name: 'Pause highlights' }).click();
-	await expect(film).toHaveJSProperty('paused', true);
-	await page.getByRole('button', { name: 'Play highlights' }).click();
-	await expect(film).toHaveJSProperty('paused', false);
+	const hero = page.locator('#showcase');
+	const choices = hero.getByRole('radio');
+	await expect(choices).toHaveCount(6);
+	for (const choice of await choices.all()) {
+		await choice.check();
+		const stock = await hero
+			.locator('[data-stock-overlay]')
+			.evaluate((node) => getComputedStyle(node).backgroundColor);
+		await expect(hero.locator('h1 [aria-live]')).toHaveCSS('color', stock);
+		await expect(hero.locator('label:has(input:checked)')).toHaveCSS('background-color', stock);
+	}
+});
+
+test('hero names slide down through a permanent soft mask without moving the headline', async ({
+	page
+}) => {
+	await page.goto('/');
+	const hero = page.locator('#showcase');
+	const name = hero.locator('h1 [aria-live]');
+	const picker = hero.getByRole('radiogroup');
+	await picker.hover();
+	const restingMask = await name.evaluate((node) => {
+		const style = getComputedStyle(node);
+		return {
+			image: style.maskImage,
+			height: node.getBoundingClientRect().height,
+			line: parseFloat(style.lineHeight)
+		};
+	});
+	expect(restingMask.image).toContain('linear-gradient');
+	expect(restingMask.height).toBeGreaterThan(restingMask.line * 1.4);
+	const height = await hero.locator('h1').evaluate((node) => node.getBoundingClientRect().height);
+	await picker.getByRole('radio', { name: 'Hang tags' }).check();
+	const motion = await name.evaluate((node) => {
+		const animations = node.getAnimations({ subtree: true });
+		for (const animation of animations) {
+			animation.pause();
+			animation.currentTime = 200;
+		}
+		const center = node.getBoundingClientRect().top + node.getBoundingClientRect().height / 2;
+		return {
+			mask: getComputedStyle(node).maskImage,
+			positions: Array.from(node.children, (child) => {
+				const rect = child.getBoundingClientRect();
+				return {
+					delta: rect.top + rect.height / 2 - center,
+					filter: getComputedStyle(child).filter
+				};
+			})
+		};
+	});
+	expect(motion.mask).toBe(restingMask.image);
+	expect(motion.positions[0].delta).toBeGreaterThan(0);
+	expect(motion.positions[1].delta).toBeLessThan(0);
+	for (const position of motion.positions) expect(position.filter).toContain('blur');
+	await expect(name.locator('[aria-hidden="true"]')).toHaveText('Labels');
+	await name.evaluate((node) =>
+		node.getAnimations({ subtree: true }).forEach((animation) => animation.play())
+	);
+	await picker.getByRole('radio', { name: 'Variable printing' }).check();
+	await picker.getByRole('radio', { name: 'Tree tags' }).check();
+	await expect(name).toHaveText('Tree tags');
+	await expect(name).toHaveCSS('mask-image', restingMask.image);
+	expect(
+		await hero.locator('h1').evaluate((node) => node.getBoundingClientRect().height)
+	).toBeCloseTo(height, 2);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await expect(film).toHaveJSProperty('paused', true);
+	await picker.getByRole('radio', { name: 'Labels' }).check();
+	await expect(name).toHaveText('Labels');
+	expect(await name.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
+});
+
+test('hero preserves the seven-second countdown across photo and picker hovers', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 850 });
+	await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+	await page.goto('/');
+	const hero = page.locator('#showcase');
+	const picker = hero.getByRole('radiogroup');
+	await picker.hover();
+	await page.clock.pauseAt(new Date('2026-01-01T00:05:00Z'));
+	const tags = picker.getByRole('radio', { name: 'Hang tags' });
+	await tags.check();
+	const progress = () =>
+		picker.evaluate((node) =>
+			node
+				.getAnimations({ subtree: true })
+				.filter((animation) => animation.effect?.getTiming().duration === 7000)
+				.map((animation) => [animation.playState, animation.currentTime])
+		);
+	await page.mouse.move(10, 300);
+	await page.clock.fastForward(3000);
+	await hero.getByRole('link', { name: 'View Hang tags details' }).hover();
+	await page.clock.fastForward(10000);
+	expect(await progress()).toEqual([['paused', 3000]]);
+	await expect(tags).toBeChecked();
+	await page.mouse.move(10, 300);
+	await page.clock.fastForward(2000);
+	await picker.hover();
+	await page.clock.fastForward(10000);
+	expect(await progress()).toEqual([['paused', 5000]]);
+	await expect(tags).toBeChecked();
+	await page.mouse.move(10, 300);
+	await page.clock.fastForward(1999);
+	await expect(tags).toBeChecked();
+	await page.clock.fastForward(1);
+	await expect(picker.getByRole('radio', { name: 'Variable printing' })).toBeChecked();
+	await page.clock.fastForward(7000);
+	await expect(picker.getByRole('radio', { name: 'Attachments' })).toBeChecked();
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await expect(hero.locator('h1 [aria-live]')).toHaveAttribute('aria-live', 'polite');
+	await page.clock.fastForward(14000);
+	await expect(picker.getByRole('radio', { name: 'Attachments' })).toBeChecked();
+});
+
+for (const width of [390, 1440]) {
+	test('hero product picker and drawer at ' + width + 'px', async ({ page }) => {
+		await page.setViewportSize({ width, height: 850 });
+		await page.goto('/');
+		const hero = page.locator('#showcase');
+		const picker = hero.getByRole('radiogroup');
+		await expect(picker.getByRole('radio')).toHaveCount(6);
+		await expect(hero.getByRole('button')).toHaveCount(0);
+		await expect(hero.locator('a[aria-haspopup]')).toHaveCount(width < 768 ? 3 : 4);
+		if (width < 768) {
+			const box = await picker.boundingBox();
+			expect(box!.width).toBe(width - 2 * box!.x);
+		}
+		const hangTags = picker.getByRole('radio', { name: 'Hang tags' });
+		await hangTags.check();
+		await expect(hangTags).toBeChecked();
+		await expect(hero.getByRole('heading')).toContainText('Hang tags');
+		const overlay = hero.locator('[data-stock-overlay]');
+		await expect(overlay).toHaveAttribute('data-stock-overlay', 'yellow');
+		const yellow = 'rgb(255, 222, 59)';
+		await expect(overlay).toHaveCSS('background-color', yellow);
+		await expect(hero.locator('h1 [aria-live]')).toHaveCSS('color', yellow);
+		await expect(picker.locator('label:has(input:checked)')).toHaveCSS('background-color', yellow);
+		const luggage = picker.getByRole('radio', { name: 'Luggage tags' });
+		await luggage.check();
+		await expect(hero.getByRole('heading')).toContainText('Luggage tags');
+		await luggage.press('ArrowRight');
+		await expect(hero.getByRole('heading')).toContainText('Tree tags');
+		await page.keyboard.press('ArrowRight');
+		await expect(hero.getByRole('heading')).toContainText('Labels');
+		await page.keyboard.press('ArrowLeft');
+		await expect(hero.getByRole('heading')).toContainText('Tree tags');
+		const product = hero.getByRole('link', { name: 'View Hang tags details' });
+		// Let the photo finish sliding into its hit area after the rapid keyboard changes.
+		await product.evaluate((node) =>
+			Promise.all(node.getAnimations().map((animation) => animation.finished))
+		);
+		await product.click();
+		const panel = page.getByRole('dialog', { name: 'Hang tags' });
+		await expect(panel.getByRole('link', { name: 'Explore Hang tags' })).toHaveAttribute(
+			'href',
+			'/products/tags'
+		);
+		await expect
+			.poll(() => panel.evaluate((node) => Math.round(node.getBoundingClientRect().right)))
+			.toBe(width);
+		await panel.getByRole('heading').click();
+		await expect(panel).toBeVisible();
+		await page.mouse.click(8, 400);
+		await expect(panel).toBeHidden();
+		await expect(product).toBeFocused();
+		await product.press('Enter');
+		await expect(panel).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect(panel).toBeHidden();
+		await expect(product).toBeFocused();
+		await product.press('Enter');
+		await panel.getByRole('button', { name: 'Close panel' }).click();
+		await expect(panel).toBeHidden();
+	});
+}
+for (const width of [390, 1440]) {
+	test(
+		'hero photos grow and travel ' + (width < 768 ? 'right' : 'down') + ' at ' + width + 'px',
+		async ({ page }) => {
+			await page.setViewportSize({ width, height: 850 });
+			await page.goto('/');
+			const hero = page.locator('#showcase');
+			const photos = hero.locator('a[aria-label]');
+			const next = hero.getByRole('radio', { name: 'Hang tags' });
+			await expect(next).toBeVisible();
+			const count = width < 768 ? 3 : 4;
+			const geometry = () =>
+				photos.evaluateAll(
+					(nodes, isMobile) =>
+						nodes.map((node) => {
+							const { left, top, right, bottom, width } = node
+								.querySelector('img')!
+								.getBoundingClientRect();
+							return { start: isMobile ? left : top, end: isMobile ? right : bottom, width };
+						}),
+					width < 768
+				);
+			const bounds = await hero.boundingBox();
+			const edge = width < 768 ? width : bounds!.y + bounds!.height;
+			const settled = () =>
+				expect
+					.poll(() =>
+						photos.evaluateAll((nodes) => nodes.flatMap((node) => node.getAnimations()).length)
+					)
+					.toBe(0);
+			await settled();
+			const before = await geometry();
+			expect(before).toHaveLength(count);
+			for (let i = 1; i < count; i++) {
+				expect(before[i].width).toBeLessThan(before[i - 1].width);
+				expect(before[i].start).toBeLessThan(before[i - 1].start);
+				expect(before[i].end).toBeGreaterThan(before[i - 1].start);
+			}
+			await next.check();
+			await expect(photos).toHaveCount(count + 1);
+			await settled();
+			const after = await geometry();
+			expect(after[0].start).toBeGreaterThan(edge);
+			for (let i = 1; i < count; i++) {
+				expect(after[i].start).toBeGreaterThan(before[i].start);
+				expect(after[i].width).toBeGreaterThan(before[i].width);
+			}
+			expect(after[count].end).toBeGreaterThan(0);
+			expect(after[count].start).toBeLessThan(after[count - 1].start);
+		}
+	);
+}
+
+test.describe('static hero', () => {
+	test.use({ javaScriptEnabled: false });
+	test('hero links work without JavaScript', async ({ page }) => {
+		await page.goto('/');
+		const hero = page.locator('#showcase');
+		await expect(hero.locator('button,input')).toHaveCount(0);
+		await expect(hero.getByRole('link', { name: 'View Hang tags details' })).toHaveAttribute(
+			'href',
+			'/products/tags'
+		);
+		await hero.getByRole('link', { name: 'Explore products' }).click();
+		await expect(page).toHaveURL(/#products$/);
+	});
 });
 
 test('a message draft follows the visitor to contact without exposing the text in the URL', async ({

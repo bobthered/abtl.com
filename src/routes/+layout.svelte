@@ -31,6 +31,10 @@
 	import type { ComponentProps } from 'svelte';
 	import { contactDetails } from '#lib/data/contact.js';
 	import { createPageTitle } from '#lib/pageTitle.js';
+	import {
+		createPhotoPalette,
+		providePhotoPalette
+	} from '#lib/components/EditorialPhoto/photoPalette.js';
 	import { fade, slide } from 'svelte/transition';
 	import favicon from '#lib/assets/favicon.svg';
 	import faviconDark from '#lib/assets/favicon-dark.svg';
@@ -201,7 +205,6 @@
 			!isMenuVisible &&
 			(pointerY === null || pointerY > viewportHeight / 4)
 	);
-	const isOverImage = $derived(page.url.pathname === '/' && scrollY <= 8 && !isDropdownVisible);
 	const matches = $derived.by(() => {
 		const term = query.toLowerCase().trim();
 		if (!term) return [];
@@ -219,7 +222,10 @@
 		createPageTitle(browser ? (page.shallow?.url ?? page.url).pathname : data.pathname)
 	);
 
+	const photoPalette = $derived(createPhotoPalette(data.overlaySeed));
+
 	// $effects
+	providePhotoPalette(() => photoPalette);
 	onNavigate(() => {
 		setScrollRevealNavigation(true);
 		setBackgroundImagesNavigation(true);
@@ -325,17 +331,10 @@
 				variants={['ghost']}
 				class="justify-self-start"
 			>
-				<Logo
-					variants={['site', 'onSurface']}
-					class={twMerge(
-						'w-14 min-[360px]:w-17 sm:w-20 xl:w-28',
-						isOverImage && 'md:[&_path]:fill-white'
-					)}
-				/>
+				<Logo variants={['site', 'onSurface']} class="w-14 min-[360px]:w-17 sm:w-20 xl:w-28" />
 			</A>
 			<SiteNavigation
 				bind:this={siteNavigation}
-				{isOverImage}
 				{isReducedMotion}
 				onVisibilityChange={(isVisible) => {
 					isMegaVisible = isVisible;
@@ -348,11 +347,7 @@
 						<A
 							variants={['ghost']}
 							href="/sign-in"
-							class={twMerge(
-								'group inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-gray-950 hover:text-primary-700 dark:text-white dark:hover:text-primary-200',
-								isOverImage &&
-									'text-white hover:text-primary-100 hover:underline focus-visible:outline-white'
-							)}
+							class="group inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-gray-950 hover:text-primary-700 dark:text-white dark:hover:text-primary-200"
 						>
 							Sign in <ArrowRight
 								aria-hidden="true"
@@ -610,10 +605,7 @@
 		inert={isOpener && isMenuVisible}
 		aria-label={isMenuVisible ? 'Close navigation menu' : 'Open navigation menu'}
 		variants={['ghost', 'icon']}
-		class={twMerge(
-			'text-gray-950 hover:text-primary-600 dark:text-white dark:hover:text-primary-200',
-			isOverImage && isOpener && 'md:text-white md:hover:text-primary-100'
-		)}
+		class="text-gray-950 hover:text-primary-600 dark:text-white dark:hover:text-primary-200"
 	>
 		{#if isMenuVisible}
 			<X aria-hidden="true" strokeWidth={1.6} class="size-6" />

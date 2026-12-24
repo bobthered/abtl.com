@@ -5,21 +5,28 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 3ed636f77f86f282811c00876da2fc194806a956 -->
+<!-- pending-base: 302bc6148fa4055cd918d343865d352b6c54f0d7 -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: expand markets and standardize industry pages
+feat: coordinate photo overlays and add a responsive homepage product picker
 
-Add a directory for 16 markets, eight new industry pages and two shellfish guides. Expand existing product information, connect the homepage and search, and preserve 14 published URLs with query-aware redirects.
+Share a seeded palette across editorial photos. Use OKLab distance and stock color families to separate neighboring tints as grids reflow, preserve fixed colors and keep carousel copies consistent.
 
-Group market links in adjacent columns with a separate panel for shortcuts. Use MarketLayout for split introductions, chapter navigation and quote invitations across all markets and guides.
+Show three products moving right on phones and four moving down on desktop. Enlarge the mobile heading with fluid sizing that keeps product names on one line. Slide each product name through a permanent gradient mask with extra space above and below the text so the resting letters stay clear and the headline stays still. Use the exact stock color for the product name, thumbnail and overlay in both themes. Use a 30% black text shadow in light mode with a 1px vertical offset and 2px blur. Open details in a dismissible drawer and keep direct links without JavaScript.
 
-Add 29 high-resolution WebP images, print inspection and interactive application choices. Preserve existing product previews and update browser coverage, documentation and the changelog.
+Advance the hero every seven seconds and show progress under the selected thumbnail. Resume the remaining countdown after hovering, keyboard focus, an open drawer or a hidden tab. Keep rotation manual for reduced motion.
+
+Match the header theme and button text size. Start the staggered market shortcuts immediately when switching rows and keep them accessible as the pointer crosses toward the shortcut panel.
+
+Remove filters from revealed photos and retain the standalone tag videos and poster. Add palette and browser tests, update the design review and market history, and add a Codex Dev Server action for npm run dev.
 ```
 
 ## 2026-12-17
+
+- **feat: expand markets and standardize industry pages** (`302bc61`)
+  Add a directory for 16 markets, eight industry pages and two shellfish guides. Introduce MarketLayout, a grouped menu, legacy redirects, 29 new images, interactive examples and browser tests.
 
 - **fix: share the message button highlight across filled buttons** (`3ed636f`)
   Move the white inset highlight to the global button theme, preserve transparent and outlined controls, and test the shared styling in both color schemes.
