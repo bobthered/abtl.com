@@ -239,7 +239,7 @@
 		changes seasonally, include the last date a branch can use the current version.
 	</P>
 	<A
-		variants={['button.base', 'button.variant.large']}
+		variants={['button.base']}
 		href="mailto:sales@abtl.com?subject=Warehousing%20%26%20scheduled%20releases&body=Tags%20or%20labels%3A%0AEstimated%20total%20quantity%3A%0ATypical%20release%20quantity%3A%0ARelease%20frequency%3A%0AShip-to%20locations%3A"
 	>
 		<ActionLabel>Plan your stock & releases</ActionLabel>

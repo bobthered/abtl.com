@@ -73,8 +73,7 @@
 	class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto rounded-none border-0 bg-transparent p-0 shadow-none inset-ring-0 backdrop:bg-gray-950/50 backdrop:backdrop-blur-md"
 	aria-labelledby="stock-sample-title"
 	aria-describedby="stock-sample-description"
-	inTransition={[fade, { duration: motionDuration() }]}
-	outTransition={[fade, { duration: motionDuration() }]}
+	transition={[fade, { duration: motionDuration() }]}
 	{@attach dismissOutside({
 		contentSelector: '[data-sample-picker-card]',
 		onDismiss: () => (isVisible = false)
@@ -122,7 +121,7 @@
 										selectedColorIds.includes(color.id)
 											? ''
 											: 'inset-ring-1 inset-ring-gray-200 dark:inset-ring-gray-800',
-										'flex min-h-11 items-center justify-start gap-2 bg-gray-50 px-3 py-2 text-left text-xs whitespace-normal text-gray-950 hover:bg-gray-100 hover:text-gray-950 focus:bg-gray-100 focus:text-gray-950 sm:text-sm dark:bg-gray-950 dark:text-gray-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50'
+										'flex items-center justify-start gap-2 bg-gray-50 px-3 py-2 text-left text-xs whitespace-normal text-gray-950 hover:bg-gray-100 hover:text-gray-950 focus:bg-gray-100 focus:text-gray-950 sm:text-sm dark:bg-gray-950 dark:text-gray-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50'
 									)}
 									aria-pressed={selectedColorIds.includes(color.id)}
 									aria-label={`Select ${color.name} for samples`}

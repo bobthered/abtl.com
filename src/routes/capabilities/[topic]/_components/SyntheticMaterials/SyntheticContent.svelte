@@ -250,7 +250,7 @@
 		Request individual materials or a selection of synthetic samples. Tell us where your tags will
 		work and how they'll be attached.
 	</P>
-	<A variants={['button.base', 'button.variant.large']} href={sampleHref} data-synthetic-samples>
+	<A variants={['button.base']} href={sampleHref} data-synthetic-samples>
 		<ActionLabel>Request Synthetic Samples</ActionLabel>
 	</A>
 {/snippet}

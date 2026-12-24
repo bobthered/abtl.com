@@ -115,7 +115,7 @@
 		Mark which values belong on the tag, the detachable copy and the code.
 	</P>
 	<A
-		variants={['button.base', 'button.variant.large']}
+		variants={['button.base']}
 		href="mailto:sales@abtl.com?subject=Variable%20data%20printing&body=Tags%20or%20labels%3A%0AFields%20that%20change%3A%0ACodes%20or%20numbering%3A%0AQuantity%3A%0AHow%20they%20will%20be%20used%3A"
 	>
 		<ActionLabel>Plan your variable data project</ActionLabel>

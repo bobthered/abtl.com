@@ -38,7 +38,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		const neutrals =
 			colorScheme === 'light'
 				? ['rgb(250, 243, 223)', 'rgb(255, 250, 240)']
-				: ['rgb(16, 37, 54)', 'rgb(25, 52, 72)'];
+				: ['rgb(28, 32, 37)', 'rgb(40, 45, 51)'];
 		for (const palette of ['current', 'monochrome']) {
 			await page.goto('/?siteTheme=' + palette);
 			await expect(page.locator('html')).toHaveAttribute('data-site-theme', palette);

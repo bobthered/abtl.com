@@ -63,7 +63,7 @@ test('print style covers all public pages and the missing page', async ({ browse
 					expect.soft(checks.shadow, path).toMatch(/repeating-linear-gradient/);
 					expect
 						.soft(checks.background, path)
-						.toBe(theme === 'light' ? 'rgb(250, 243, 223)' : 'rgb(16, 37, 54)');
+						.toBe(theme === 'light' ? 'rgb(250, 243, 223)' : 'rgb(28, 32, 37)');
 					expect.soft(checks.overflow, path + ' ' + theme).toBe(0);
 				}
 			});

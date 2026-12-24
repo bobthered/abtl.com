@@ -265,7 +265,7 @@
 		{/each}
 	</Div>
 	<A
-		variants={['button.base', 'button.variant.large']}
+		variants={['button.base']}
 		href="mailto:sales@abtl.com?subject=Full-color%20printing%20project&body=Tags%20or%20labels%3A%0AQuantity%3A%0AFace%20artwork%3A%0ABack%20artwork%3A%0AStock%20or%20application%3A"
 	>
 		<ActionLabel>Plan your full-color project</ActionLabel>

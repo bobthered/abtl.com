@@ -134,7 +134,7 @@
 				<A
 					href="/contact#contact-inquiry"
 					variants={['button.base']}
-					class="group min-h-12 gap-3 px-4 lg:px-5"
+					class="group gap-3 px-4 lg:px-5"
 				>
 					Request a quote <ArrowRight
 						aria-hidden="true"

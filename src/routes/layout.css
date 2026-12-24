@@ -18,8 +18,8 @@
 	--font-slab: Bitter, Georgia, serif;
 	--color-paper: #faf3df;
 	--color-vellum: #fffaf0;
-	--color-ink: #102536;
-	--color-ink-light: #193448;
+	--color-ink: #1c2025;
+	--color-ink-light: #282d33;
 	--color-vermilion: #ed593c;
 	--color-oxide: #9d281e;
 	--color-denim: #4289b6;
@@ -81,31 +81,31 @@
 	--color-abtl-red-950: #110304;
 
 	--color-gray-50: var(--color-paper);
-	--color-gray-100: #f3e8cd;
-	--color-gray-200: #e2d7bc;
-	--color-gray-300: #cec8b7;
-	--color-gray-400: #a6afab;
-	--color-gray-500: #727c7b;
-	--color-gray-600: #495b61;
-	--color-gray-700: #334b59;
-	--color-gray-800: #264358;
+	--color-gray-100: #f2eada;
+	--color-gray-200: #e2dcd0;
+	--color-gray-300: #cecac2;
+	--color-gray-400: #a6a9ab;
+	--color-gray-500: #737980;
+	--color-gray-600: #535b63;
+	--color-gray-700: #3d454e;
+	--color-gray-800: #333940;
 	--color-gray-900: var(--color-ink-light);
 	--color-gray-950: var(--color-ink);
 }
 
 /* Keep all three ink scales available to canvas artwork and the appearance switcher. */
 @theme static {
-	--color-primary-50: #effbfa;
-	--color-primary-100: #cff5f1;
-	--color-primary-200: #9beae4;
-	--color-primary-300: #5bdbd5;
-	--color-primary-400: #19c0bc;
-	--color-primary-500: #00a6a6;
-	--color-primary-600: #007575;
-	--color-primary-700: #006060;
-	--color-primary-800: #074e50;
-	--color-primary-900: #093f41;
-	--color-primary-950: #032627;
+	--color-primary-50: #f0f7fc;
+	--color-primary-100: #dfedf8;
+	--color-primary-200: #bfdcf1;
+	--color-primary-300: #94c5e8;
+	--color-primary-400: #64a6d5;
+	--color-primary-500: #4289b6;
+	--color-primary-600: #246596;
+	--color-primary-700: #1a507c;
+	--color-primary-800: #173f61;
+	--color-primary-900: #163450;
+	--color-primary-950: #102339;
 
 	--color-secondary-50: #fffae6;
 	--color-secondary-100: #fff1b3;

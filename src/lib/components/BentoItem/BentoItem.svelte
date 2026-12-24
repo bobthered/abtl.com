@@ -76,7 +76,7 @@
 	{#if isExpandVisible}
 		<Span
 			variants={['button.base', 'button.variant.icon']}
-			class="pointer-events-none absolute top-4 right-4 z-10 size-11 bg-gray-100 text-gray-700 group-hover:bg-primary-500 group-hover:text-white group-focus-visible:bg-primary-500 group-focus-visible:text-white motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:translate-x-1 motion-safe:group-focus-visible:-translate-y-1 sm:top-5 sm:right-5 dark:bg-gray-800 dark:text-gray-200"
+			class="pointer-events-none absolute top-4 right-4 z-10 bg-gray-100 text-gray-700 group-hover:bg-primary-500 group-hover:text-white group-focus-visible:bg-primary-500 group-focus-visible:text-white motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:translate-x-1 motion-safe:group-focus-visible:-translate-y-1 sm:top-5 sm:right-5 dark:bg-gray-800 dark:text-gray-200"
 			data-bento-expand
 			aria-hidden="true"
 		>

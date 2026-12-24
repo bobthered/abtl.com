@@ -75,7 +75,7 @@
 		}
 	];
 	const mobileLinkClass =
-		'flex min-h-12 w-full items-center justify-start px-0 py-4 text-xl font-medium';
+		'flex min-h-10 w-full items-center justify-start px-0 py-1.5 text-xl font-medium';
 	const pages = [
 		...allNavigation.flatMap(({ href, label, description, children }) => [
 			{ href, label, description },
@@ -363,7 +363,7 @@
 				<A
 					href="/contact#contact-inquiry"
 					variants={['button.base']}
-					class="min-h-10 px-2 py-2 whitespace-nowrap min-[360px]:px-3 xl:hidden max-[360px]:[&_svg]:hidden"
+					class="px-2 whitespace-nowrap min-[360px]:px-3 xl:hidden max-[360px]:[&_svg]:hidden"
 				>
 					Get a quote <ArrowRight aria-hidden="true" class="size-3.5" />
 				</A>

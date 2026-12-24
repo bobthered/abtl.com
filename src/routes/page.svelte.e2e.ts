@@ -36,12 +36,12 @@ const expectPrimaryAction = async (action: Locator) => {
 		await expect(action).toHaveCSS('color', 'rgb(255, 255, 255)');
 	};
 	await page.mouse.move(1, 1);
-	await expectColors('rgb(0, 117, 117)');
+	await expectColors('rgb(36, 101, 150)');
 	await action.hover();
-	await expectColors('rgb(0, 96, 96)');
+	await expectColors('rgb(26, 80, 124)');
 	await page.mouse.move(1, 1);
 	await action.focus();
-	await expectColors('rgb(0, 96, 96)');
+	await expectColors('rgb(26, 80, 124)');
 };
 
 const tintOpacity = (photo: Locator) =>
@@ -62,6 +62,17 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			const heading = page.getByRole('heading', { level: 1 });
 			await expect(heading).toContainText('The detail that makes it yours.');
 			await expect(banner).toHaveCSS('position', 'fixed');
+			await expect(banner.getByRole('link', { name: 'Get a quote' })).toHaveCSS('height', '40px');
+			await expect(banner.getByRole('button', { name: 'Search site' })).toHaveCSS('height', '40px');
+			if (width < 1280)
+				await expect(banner.getByRole('button', { name: 'Open navigation menu' })).toHaveCSS(
+					'height',
+					'40px'
+				);
+			const inactive = page.locator('#showcase label:has(input:not(:checked))');
+			await expect(inactive).toHaveCount(5);
+			for (const label of await inactive.all())
+				await expect(label).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 			if (width >= 1280) {
 				const work = await banner.getByRole('link', { name: 'Work', exact: true }).boundingBox();
 				const signIn = await banner.getByRole('link', { name: 'Sign in' }).boundingBox();
@@ -79,7 +90,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await expect(name).toHaveCSS('color', 'rgb(167, 203, 226)');
 			await expect(hero).toHaveCSS(
 				'background-color',
-				colorScheme === 'dark' ? 'rgb(16, 37, 54)' : 'rgb(250, 243, 223)'
+				colorScheme === 'dark' ? 'rgb(28, 32, 37)' : 'rgb(250, 243, 223)'
 			);
 			await expect(heading).toContainText('Est. 1911');
 			const letters = name.locator('[data-print]');
@@ -676,4 +687,48 @@ test('a message draft follows the visitor to contact without exposing the text i
 	await dialog.getByRole('button', { name: 'Continue to contact' }).click();
 	await expect(page).toHaveURL(/\/contact#contact-inquiry$/);
 	await expect(page.getByLabel('Your message')).toHaveValue('Quote for kraft tags');
+});
+
+test('message and appearance dialogs animate both ways and dismiss on the backdrop', async ({
+	page
+}) => {
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-site-theme', /./);
+	for (const trigger of [
+		page.getByRole('link', { name: 'Leave us a message' }),
+		page.getByRole('button', { name: 'Appearance', exact: true })
+	]) {
+		await trigger.click();
+		const dialog = page.locator('dialog[open]');
+		await expect(dialog).toBeVisible();
+		await expect
+			.poll(() =>
+				dialog.evaluate((node) =>
+					node
+						.getAnimations()
+						.some((animation) => Number(animation.effect?.getTiming().duration) > 0)
+				)
+			)
+			.toBe(true);
+		await dialog.locator('h2').first().click();
+		await expect(dialog).toBeVisible();
+		// Sample the outro while the native dialog is still in the top layer.
+		const exit = await dialog.evaluateHandle((node) => {
+			const result = { isFading: false };
+			const sample = () => {
+				if (!node.isConnected) return;
+				const opacity = Number(getComputedStyle(node).opacity);
+				if (opacity > 0 && opacity < 1) result.isFading = true;
+				else requestAnimationFrame(sample);
+			};
+			node.addEventListener('click', () => requestAnimationFrame(sample), { once: true });
+			return result;
+		});
+		await page.mouse.click(4, 4);
+		await expect(dialog).toBeHidden();
+		expect((await exit.jsonValue()).isFading).toBe(true);
+		await exit.dispose();
+		await expect(trigger).toBeFocused();
+	}
 });

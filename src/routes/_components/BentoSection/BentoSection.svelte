@@ -160,8 +160,7 @@
 	bind:element={dialogElement}
 	bind:isVisible={isDialogVisible}
 	variants={['bento']}
-	inTransition={[fade, { duration: isReducedMotion ? 0 : 200 }]}
-	outTransition={[fade, { duration: isReducedMotion ? 0 : 250 }]}
+	transition={[fade, { duration: isReducedMotion ? 0 : 200 }]}
 	aria-labelledby="bento-dialog-heading"
 	aria-describedby="bento-dialog-description"
 	data-bento-dialog

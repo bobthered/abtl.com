@@ -45,7 +45,7 @@
 			<PosterType ink="blue" text={actionTitle} />
 		</H2>
 		<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">{actionText}</P>
-		<A href="/contact#contact-inquiry" variants={['button.base', 'button.variant.large']}>
+		<A href="/contact#contact-inquiry" variants={['button.base']}>
 			<ActionLabel>{actionLabel}</ActionLabel>
 		</A>
 	{/snippet}

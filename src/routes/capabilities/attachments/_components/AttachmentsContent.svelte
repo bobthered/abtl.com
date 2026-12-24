@@ -36,7 +36,7 @@
 		Show us what you need to identify, where the tag will attach, and how it will be handled. We can
 		discuss the stock, reinforcement, and fastening together.
 	</P>
-	<A href="/contact#contact-inquiry" variants={['button.base', 'button.variant.large']}>
+	<A href="/contact#contact-inquiry" variants={['button.base']}>
 		<ActionLabel>Plan your tag with us</ActionLabel>
 	</A>
 {/snippet}

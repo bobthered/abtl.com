@@ -119,7 +119,7 @@
 	<P class="max-w-lg text-lg text-gray-600 dark:text-gray-300">
 		One favorite or a handful of possibilities. We'll send the stock colors you want to compare.
 	</P>
-	<Button variants={['large']} onclick={onRequestSamples} aria-haspopup="dialog">
+	<Button onclick={onRequestSamples} aria-haspopup="dialog">
 		<ActionLabel>Request Samples</ActionLabel>
 	</Button>
 {/snippet}

@@ -2,6 +2,9 @@
 	// Imports
 	import { Button, Canvas, Dialog, Div, H2, P, Span } from '#lib/components';
 	import type { createTagViewer } from './viewer';
+	import { dismissOutside } from '#lib/attachments';
+	import { fly } from 'svelte/transition';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import { Rotate3D, X } from '#lib/icons';
 	import type { TagSelection } from './physics';
 
@@ -17,6 +20,7 @@
 
 	// $state
 	let canvas = $state<HTMLCanvasElement | null>(null);
+	let dialog = $state<HTMLDialogElement | null>(null);
 	let isBack = $state(false);
 	let isVisible = $state(true);
 	let preview = $state.raw<ReturnType<typeof createTagViewer> | null>(null);
@@ -35,11 +39,14 @@
 		preview?.setSide(isBack);
 	});
 	$effect(() => {
-		if (!isVisible) onclose();
+		if (!isVisible && !dialog) onclose();
 	});
 </script>
 
 <Dialog
+	bind:element={dialog}
+	transition={[fly, { y: 16, duration: prefersReducedMotion.current ? 0 : 220 }]}
+	{@attach dismissOutside({ onDismiss: () => (isVisible = false) })}
 	data-scroll-reveal="off"
 	bind:isVisible
 	class="w-full max-w-2xl bg-gray-50 p-6 text-gray-950 backdrop:bg-gray-950/60 dark:bg-gray-950 dark:text-gray-50"

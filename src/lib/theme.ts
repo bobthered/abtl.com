@@ -51,7 +51,7 @@ export const initializeTheme = () => {
 		'bg-gray-50 inset-ring-1 inset-ring-gray-200 dark:bg-gray-950 dark:inset-ring-gray-800'
 	);
 	theme.update.variant('button', 'ghost', 'inset-ring-0');
-	theme.set.variant('button', 'large', 'min-h-13 gap-4 px-6 py-4 text-base');
+
 	theme.set.variant(
 		'button',
 		'neutral',
@@ -108,7 +108,7 @@ export const initializeTheme = () => {
 	theme.update.base('dialog', 'rounded-sm bg-vellum p-8 shadow-xl dark:bg-ink-light');
 	theme.update.base('input', 'rounded-sm px-4 py-3 text-base leading-5');
 	theme.update.base('popover', 'rounded-sm p-6');
-	theme.set.variant('button', 'icon', 'flex size-11 items-center justify-center rounded-sm p-0');
+	theme.set.variant('button', 'icon', 'flex size-10 items-center justify-center rounded-sm p-0');
 	theme.set.base('container', 'relative z-10 mx-auto max-w-368 px-5 sm:px-8 lg:px-14 xl:px-20');
 	theme.set.variant(
 		'button',
@@ -132,7 +132,7 @@ export const initializeTheme = () => {
 	// Override link colors in every state so button-styled anchors match native buttons.
 	theme.update.base(
 		'button',
-		'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-primary-600 inset-ring-1 inset-ring-white/25 hover:bg-primary-700 focus:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:bg-primary-700 px-6 py-3 text-sm leading-5 font-medium transition-[transform,background-color,color,box-shadow] duration-200 motion-safe:active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-500 motion-reduce:transition-none text-white hover:text-white focus:text-white dark:text-white dark:hover:text-white dark:focus:text-white dark:focus-visible:outline-primary-300'
+		'inline-flex min-h-10 items-center justify-center gap-2 rounded-sm bg-primary-600 inset-ring-1 inset-ring-white/25 hover:bg-primary-700 focus:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:bg-primary-700 px-6 py-2 text-sm leading-5 font-medium transition-[transform,background-color,color,box-shadow] duration-200 motion-safe:active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-500 motion-reduce:transition-none text-white hover:text-white focus:text-white dark:text-white dark:hover:text-white dark:focus:text-white dark:focus-visible:outline-primary-300'
 	);
 	theme.update.base('p', 'text-base leading-relaxed tracking-tight dark:text-gray-50');
 	theme.set.variant(

@@ -19,7 +19,10 @@
 	} from '#lib/components';
 	import { ArrowLeft, ArrowRight, Mail, X } from '#lib/icons';
 	import { contactDetails } from '#lib/data/contact.js';
+	import { dismissOutside } from '#lib/attachments';
+	import { fly } from 'svelte/transition';
 	import { goto } from '$app/navigation';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import PressShowcase from './_components/PressShowcase.svelte';
 	import { printDisc, printInks } from './_components/printTreatment.js';
 	import { twMerge } from 'tailwind-merge';
@@ -431,6 +434,8 @@
 	</A>
 </Main>
 <Dialog
+	transition={[fly, { y: 24, duration: prefersReducedMotion.current ? 0 : 220 }]}
+	{@attach dismissOutside({ onDismiss: () => (isMessageVisible = false) })}
 	bind:isVisible={isMessageVisible}
 	aria-labelledby="message-title"
 	class="fixed inset-auto right-3 bottom-3 m-0 max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-md overflow-y-auto p-6 backdrop:bg-black/40 sm:right-6 sm:bottom-6"

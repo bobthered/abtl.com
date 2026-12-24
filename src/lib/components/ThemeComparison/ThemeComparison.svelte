@@ -2,8 +2,11 @@
 	// Imports
 	import { applySiteTheme, type SiteTheme } from '#lib/theme.js';
 	import { Button, Dialog, Div, H2, P, RadioChoice } from '#lib/components';
+	import { dismissOutside } from '#lib/attachments';
+	import { fly } from 'svelte/transition';
 	import { onMount, untrack } from 'svelte';
 	import { Palette, X } from '#lib/icons';
+	import { prefersReducedMotion } from 'svelte/motion';
 
 	// Types
 	type Appearance = 'dark' | 'light' | 'os';
@@ -81,6 +84,8 @@
 	</Button>
 {/if}
 <Dialog
+	transition={[fly, { y: 12, duration: prefersReducedMotion.current ? 0 : 220 }]}
+	{@attach dismissOutside({ onDismiss: () => (isDialogVisible = false) })}
 	bind:isVisible={isDialogVisible}
 	aria-labelledby={`${controlId}-title`}
 	aria-describedby={`${controlId}-description`}
@@ -98,7 +103,7 @@
 		</Button>
 	</Div>
 	<P id={`${controlId}-description`}>
-		Standard uses several accent colors for the controls. Monochrome uses teal. Both keep the photos
+		Standard uses several accent colors for the controls. Monochrome uses blue. Both keep the photos
 		in full color. Hover over a photo or focus its link or button to see it without the fine dot
 		pattern.
 	</P>

@@ -15,6 +15,7 @@
 		StockColorOverlay
 	} from '#lib/components';
 	import { ArrowDown, ArrowRight, Sparkle } from '#lib/icons';
+	import { dismissOutside } from '#lib/attachments';
 	import { fly } from 'svelte/transition';
 	import { getStockColor, type StockColorId } from '#lib/data/stockColors.js';
 	import { MediaQuery } from 'svelte/reactivity';
@@ -66,6 +67,23 @@
 	};
 
 	// helpers
+	const animateName = (frame: number, isDeparting: boolean) => (node: HTMLElement) => {
+		if (prefersReducedMotion.current) return;
+		const centered = { transform: 'translateY(0)', filter: 'blur(0px)' };
+		const edge = {
+			transform: isDeparting ? 'translateY(140%)' : 'translateY(-140%)',
+			filter: 'blur(5px)'
+		};
+		const animation = node.animate(isDeparting ? [centered, edge] : [edge, centered], {
+			duration: 550,
+			easing: 'cubic-bezier(0.45, 0, 0.55, 1)',
+			fill: 'both'
+		});
+		animation.onfinish = () => {
+			if (isDeparting && departingName === frame) departingName = null;
+		};
+		return () => animation.cancel();
+	};
 	const handleFocus = (event: FocusEvent) => {
 		isKeyboardFocused =
 			event.target instanceof HTMLElement && event.target.matches(':focus-visible');
@@ -151,7 +169,7 @@
 	const nameFrames = $derived(departingName === null ? [cursor] : [departingName, cursor]);
 
 	// $effects
-	// A motion preference change can cancel the slide before transitionend fires.
+	// A motion preference change can cancel the slide before the exit completes.
 	$effect(() => {
 		if (prefersReducedMotion.current) departingName = null;
 	});
@@ -182,7 +200,7 @@
 					aria-live={isPaused ? 'polite' : 'off'}
 					class={twMerge(
 						'relative -mx-[0.12em] -my-[0.25em] grid h-[1.5em] overflow-clip px-[0.12em] py-[0.25em] text-[30cqw] leading-none',
-						'mask-[linear-gradient(to_bottom,transparent,black_0.25em,black_calc(100%-0.25em),transparent)]',
+						'mask-[linear-gradient(to_bottom,transparent,black_24%,black_76%,transparent)]',
 						activeColor.className
 					)}
 				>
@@ -192,15 +210,10 @@
 						<Span
 							aria-hidden={isDeparting ? true : undefined}
 							class={twMerge(
-								'col-start-1 row-start-1 grid min-w-0 items-center motion-safe:transition-[translate,filter] motion-safe:duration-500 motion-safe:ease-in-out',
-								isDeparting
-									? twMerge('translate-y-[140%] blur-xs', getStockColor(colors[image]).className)
-									: nameFrames.length > 1 &&
-											'motion-safe:starting:-translate-y-[140%] motion-safe:starting:blur-xs'
+								'col-start-1 row-start-1 grid min-w-0 items-center',
+								isDeparting && getStockColor(colors[image]).className
 							)}
-							ontransitionend={(event) => {
-								if (isDeparting && event.propertyName === 'translate') departingName = null;
-							}}
+							{@attach animateName(frame, isDeparting)}
 						>
 							<PosterType
 								text={name}
@@ -328,7 +341,7 @@
 					}}
 					aria-label="Featured product"
 					class={twMerge(
-						'flex w-full max-w-full items-center rounded-sm bg-vellum p-1 shadow-[-3px_3px_var(--color-ink)] inset-ring-1 inset-ring-ink/40 md:w-fit lg:gap-1 dark:bg-ink-light dark:inset-ring-paper/60',
+						'flex w-full max-w-full items-center rounded-sm bg-transparent p-1 shadow-[-3px_3px_var(--color-ink)] inset-ring-1 inset-ring-ink/40 md:w-fit lg:gap-1 dark:inset-ring-paper/60',
 						activeColor.className
 					)}
 				>
@@ -341,10 +354,10 @@
 							isIndicatorVisible={false}
 							isSurfaceVisible={false}
 							class={twMerge(
-								'min-w-0 rounded-sm p-0.5 motion-safe:transition-colors motion-safe:duration-500 max-md:flex-1 lg:p-1.5',
+								'min-h-10 min-w-0 rounded-sm p-0.5 motion-safe:transition-colors motion-safe:duration-500 max-md:flex-1 lg:px-1.5',
 								active === index
 									? 'bg-current text-inherit dark:text-inherit'
-									: 'hover:bg-gray-100 dark:bg-paper dark:hover:bg-vellum'
+									: 'bg-transparent dark:bg-transparent'
 							)}
 							contentClass="flex-nowrap justify-center gap-0"
 						>
@@ -352,7 +365,7 @@
 								alt=""
 								src={photo(image)}
 								class={twMerge(
-									'size-8 min-w-0 object-contain motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-in-out lg:size-10',
+									'size-8 min-w-0 object-contain motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-in-out lg:size-9',
 									active === index ? 'scale-105' : 'scale-80'
 								)}
 							/>
@@ -384,13 +397,7 @@
 	position="right"
 	title={products[detail][0]}
 	data-scroll-reveal="off"
-	onclick={(event) => {
-		if (
-			event.target === event.currentTarget &&
-			event.clientX < event.currentTarget.getBoundingClientRect().left
-		)
-			isVisible = false;
-	}}
+	{@attach dismissOutside({ onDismiss: () => (isVisible = false) })}
 	class="w-[92vw] max-w-md bg-vellum backdrop:bg-black/25 backdrop:backdrop-blur-sm dark:bg-ink [&_h2]:font-poster [&_h2]:text-4xl [&_h2]:font-normal [&_h2]:tracking-wide"
 	transition={[fly, { x: '100%', opacity: 1, duration: prefersReducedMotion.current ? 0 : 350 }]}
 >

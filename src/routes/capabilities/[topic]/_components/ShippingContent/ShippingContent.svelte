@@ -148,7 +148,7 @@
 	</P>
 	<A
 		href="mailto:sales@abtl.com?subject=Shipping%20inquiry&body=Destination%3A%0ATags%20or%20labels%20needed%3A%0AQuantity%3A%0ATiming%3A"
-		variants={['button.base', 'button.variant.large']}
+		variants={['button.base']}
 	>
 		<ActionLabel>Talk about shipping</ActionLabel>
 	</A>

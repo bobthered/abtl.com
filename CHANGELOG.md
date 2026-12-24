@@ -5,22 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: 9768d1aa8d28b5fe4380085d63e000ff78753ceb -->
+<!-- pending-base: 908321ef1a8690ef77996d398caee8be7a5b72fe -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: extend the midcentury print style across the site
+fix: restore hero title motion and unify colors, buttons and dialogs
 
-Share the hatched display lettering, slab headings and cream and navy surfaces across pages, dialogs and the shop. Keep photos, video and product thumbnails in full color with halftone details on editorial images.
+Slide product names through a permanent soft mask and color only the selected thumbnail. Pair a blue primary scale with quieter charcoal surfaces in dark mode.
 
-Build a photo directory for 16 markets and expand the product, capability and resource guides with sample checks and quote guidance. Expand six article previews with hands-on examples and clarify the About, Work, Careers, Contact and demo ordering pages.
+Standardize single-line buttons and icon controls at 40px. Animate dialogs on open and close, respect reduced motion and dismiss outside clicks without treating padding as backdrop.
 
-Update the review guide and component notes. Check typography, colors, image filters and responsive layouts across public routes and the error page.
+Document the button and dialog rules in AGENTS.md and extend browser checks for both themes, sizing and dialog behavior.
 ```
 
 ## 2026-12-24
 
+- **feat: extend the midcentury print style across the site** (`908321e`)
+  Shared hatched lettering, cream and navy surfaces and full-color photography across public pages and the shop. Added the illustrated industry directory, expanded print guides and article previews, and checked responsive layouts across public routes.
 - **feat: replace homepage color bands with halftone printing** (`9768d1a`)
   Set product cutouts against halftone circles with offset outlines, matched the hero and drawer to the chosen stock, and coordinated four inks across the cards. Added a finer screen to homepage photography, adjusted the picker on short phones and updated the review guide and tests.
 - **feat: give the homepage a mid-century print style** (`b45dc9d`)

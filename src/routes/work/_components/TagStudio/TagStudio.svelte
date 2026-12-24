@@ -225,7 +225,7 @@
 							</Div>
 						{/each}
 					</Div>
-					<Button onclick={quote} class="mt-6 min-h-12 w-full">
+					<Button onclick={quote} class="mt-6 w-full">
 						Get a quote for this tag <ArrowUpRight class="size-4" aria-hidden="true" />
 					</Button>
 					<P class="mt-3 text-sm text-gray-700 dark:text-gray-200">
