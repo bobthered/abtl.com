@@ -1,6 +1,17 @@
 <script lang="ts">
 	// Imports
-	import { A, Details, Div, EditorialPhoto, H2, H3, P, Span, Summary } from '#lib/components';
+	import {
+		A,
+		Details,
+		Div,
+		EditorialPhoto,
+		H2,
+		H3,
+		P,
+		PosterType,
+		Span,
+		Summary
+	} from '#lib/components';
 	import { ArrowRight, Plus } from '#lib/icons';
 	import { twMerge } from 'tailwind-merge';
 
@@ -19,7 +30,7 @@
 
 <Div class="grid items-center gap-4 lg:grid-cols-[1fr_1.12fr]">
 	<Div class="lg:pr-12 xl:pr-20">
-		<H2 variants={['section']} class="mb-9">{heading}</H2>
+		<H2 variants={['section']} class="mb-9"><PosterType ink="blue" text={heading} /></H2>
 		<Div data-scroll-reveal>
 			{#each stories as [title, copy, href, link, image], index (title)}
 				<Details

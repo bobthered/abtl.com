@@ -8,6 +8,7 @@
 		H3,
 		MarketLayout,
 		P,
+		PosterType,
 		ProductStudy,
 		RadioChoice,
 		Section,
@@ -42,7 +43,7 @@
 </script>
 
 {#snippet extra()}<P class="mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-		Our extinguisher tags use 13-point stock. Ask about Tyvek? or Polycast options, roll labels and
+		Our extinguisher tags use 13-point stock. Ask about Tyvek or Polycast options, roll labels and
 		imprinted collars. Send the state or fire association format you use so we can match the layout.
 	</P>
 	<P class="mt-6 text-sm font-medium text-primary-600 dark:text-primary-300">
@@ -63,13 +64,15 @@
 		title="Fire inspection tags &amp; service labels"
 		description="Keep the next inspection date in view. Compare a wired tag, an adhesive service record and a die-cut collar on the equipment they identify."
 		actionTitle="Custom service records."
-		actionText="Ask for the current display sheet and order form for your state, or send us a sample of the tags, labels and collars you need. We'll work through the sizes, information, materials, and finishing together."
+		actionText="Ask for the current display sheet and order form for your state. For a repeat order, include the form number or a photo of both sides of a blank tag. List quantities for tags, labels and collars separately."
 		actionLabel="Plan your fire-service products"
 		{extra}
 	>
 		<Section id="tags" variants={['surfaceAlternate']} class="scroll-mt-28">
 			<Container class="py-16 lg:py-24">
-				<H2 variants={['section']} class="mb-10 text-left">Inspection tags</H2>
+				<H2 variants={['section']} class="mb-10 text-left">
+					<PosterType ink="blue" text="Inspection tags" />
+				</H2>
 
 				<Div class="mt-8 flex flex-wrap gap-4" role="radiogroup" aria-label="Fire-service tag type">
 					{#each tags as product (product.id)}<RadioChoice
@@ -122,7 +125,9 @@
 		</Section>
 		<Section id="labels" variants={['surface']} class="scroll-mt-28">
 			<Container class="py-16 lg:py-24">
-				<H2 variants={['section']} class="mb-10 text-left">Service labels</H2>
+				<H2 variants={['section']} class="mb-10 text-left">
+					<PosterType ink="blue" text="Service labels" />
+				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<Div class="order-last lg:pl-10">
 						<P class="mt-6 text-lg text-gray-600 dark:text-gray-300">
@@ -167,7 +172,9 @@
 		</Section>
 		<Section id="collars" variants={['surfaceAlternate']} class="scroll-mt-28">
 			<Container class="py-16 lg:py-24">
-				<H2 variants={['section']} class="mb-10 text-left">Neck collars</H2>
+				<H2 variants={['section']} class="mb-10 text-left">
+					<PosterType ink="blue" text="Neck collars" />
+				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<ProductStudy
 						src="/images/studies/collar.webp"

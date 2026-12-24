@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Imports
-	import { A, ActionLabel, H1, H2, P } from '#lib/components';
+	import { A, ActionLabel, H1, H2, P, PosterType } from '#lib/components';
 	import { attachmentOptions } from './options';
 	import AttachmentSection from './AttachmentSection.svelte';
 	import { ContentLayout } from '#lib/layouts';
@@ -13,19 +13,24 @@
 	<P variants={['eyebrow']}>Finishing options</P>
 	{#if isStandalone}
 		<H1 id="bento-dialog-heading" variants={['h2.variant.section']}>
-			Tag attachments &amp; reinforcement
+			<PosterType ink="red" text="Tag attachments &amp; reinforcement" />
 		</H1>
 	{:else}
-		<H2 id="bento-dialog-heading" variants={['section']}>Tag attachments &amp; reinforcement</H2>
+		<H2 id="bento-dialog-heading" variants={['section']}>
+			<PosterType ink="red" text="Tag attachments &amp; reinforcement" />
+		</H2>
 	{/if}
 	<P id="bento-dialog-description" class="mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-300">
-		The print carries the message. Patches and eyelets reinforce the opening; wire, string, and
-		elastic connect the tag to the item. Plan every detail around the way it will be used.
+		Start at the point where the tag meets the product. A patch or eyelet protects the hole. Wire
+		can twist around a part, string can pass through a seam and elastic can stretch over a bottle
+		cap. Try each option below.
 	</P>
 {/snippet}
 
 {#snippet callToAction()}
-	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">Find the right fit.</H2>
+	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+		<PosterType ink="blue" text="Find the right fit." />
+	</H2>
 
 	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		Show us what you need to identify, where the tag will attach, and how it will be handled. We can

@@ -1,7 +1,5 @@
 <script lang="ts">
 	// Imports
-	import '@fontsource/bebas-neue/latin-400.css';
-	import '@fontsource/bitter/latin-800.css';
 	import {
 		A,
 		Button,
@@ -14,6 +12,7 @@
 		Label,
 		Main,
 		P,
+		PosterType,
 		Section,
 		Span,
 		Textarea
@@ -21,9 +20,8 @@
 	import { ArrowLeft, ArrowRight, Mail, X } from '#lib/icons';
 	import { contactDetails } from '#lib/data/contact.js';
 	import { goto } from '$app/navigation';
-	import PosterType from './_components/PosterType.svelte';
 	import PressShowcase from './_components/PressShowcase.svelte';
-	import { printDisc, printInks, printScreen } from './_components/printTreatment.js';
+	import { printDisc, printInks } from './_components/printTreatment.js';
 	import { twMerge } from 'tailwind-merge';
 	import { visibleNewsPosts } from '#lib/data/news.js';
 
@@ -290,7 +288,6 @@
 			class="absolute inset-0 -z-20 size-full rounded-none"
 			imageClass="object-[62%_center]"
 			color="manila"
-			overlayClass={printScreen}
 			width={1774}
 			height={887}
 		/>
@@ -341,7 +338,6 @@
 									loading="lazy"
 									class="aspect-3/2 w-full"
 									color={printInks[i % articles.length]}
-									overlayClass={printScreen}
 								/>
 								<H3
 									class="mt-5 border-t-2 border-oxide pt-4 font-slab text-xl leading-tight font-extrabold tracking-normal text-ink group-hover:underline group-focus-visible:underline md:text-2xl dark:border-vermilion dark:text-paper"

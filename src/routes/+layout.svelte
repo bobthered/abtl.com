@@ -205,7 +205,6 @@
 			!isMenuVisible &&
 			(pointerY === null || pointerY > viewportHeight / 4)
 	);
-	const isHome = $derived(data.pathname === '/');
 	const matches = $derived.by(() => {
 		const term = query.toLowerCase().trim();
 		if (!term) return [];
@@ -304,7 +303,7 @@
 	id="site-top"
 	{@attach backgroundImages}
 	{@attach scrollReveal}
-	class={twMerge('pt-(--site-header-height)', isHome && 'bg-paper dark:bg-ink')}
+	class="bg-paper pt-(--site-header-height) dark:bg-ink"
 >
 	<Div
 		aria-hidden="true"
@@ -315,15 +314,8 @@
 	/>
 	<Header
 		class={twMerge(
-			'fixed inset-x-0 top-0 z-20 overflow-x-clip border-0 motion-safe:transition-[translate,box-shadow] motion-safe:duration-300 motion-safe:ease-out',
-			isDropdownVisible
-				? 'bg-white dark:bg-gray-900'
-				: scrollY > 8
-					? 'bg-white/95 shadow-sm shadow-gray-950/5 backdrop-blur-xl dark:bg-gray-950/95'
-					: 'bg-transparent backdrop-blur-none dark:bg-transparent',
-			isHome &&
-				!isDropdownVisible &&
-				'border-b border-oxide bg-paper dark:border-vermilion dark:bg-ink',
+			'fixed inset-x-0 top-0 z-20 overflow-x-clip motion-safe:transition-[translate,box-shadow] motion-safe:duration-300 motion-safe:ease-out',
+			'border-b border-oxide bg-paper dark:border-vermilion dark:bg-ink',
 			isHeaderHidden &&
 				'pointer-events-none -translate-y-full shadow-none has-focus-visible:pointer-events-auto has-focus-visible:translate-y-0'
 		)}
@@ -399,7 +391,7 @@
 						bind:isVisible={isSearchVisible}
 						data-scroll-reveal="off"
 						transition={[subtleReveal, { duration: isReducedMotion ? 0 : 240 }]}
-						class="fixed inset-x-0! top-(--site-header-height)! bottom-auto! m-0! max-h-[calc(100dvh-var(--site-header-height))] w-full max-w-none overflow-y-auto overscroll-contain rounded-none border-t border-gray-200 bg-white p-0 text-gray-950 shadow-xl inset-ring-0 shadow-gray-950/5 data-anchored:[position-anchor:auto] data-anchored:[position-area:none] dark:border-gray-800 dark:bg-gray-900 dark:text-white"
+						class="fixed inset-x-0! top-(--site-header-height)! bottom-auto! m-0! max-h-[calc(100dvh-var(--site-header-height))] w-full max-w-none overflow-y-auto overscroll-contain rounded-none border-t border-gray-200 bg-vellum p-0 text-gray-950 shadow-xl inset-ring-0 shadow-gray-950/5 data-anchored:[position-anchor:auto] data-anchored:[position-area:none] dark:border-gray-800 dark:bg-gray-900 dark:text-white"
 					>
 						{@render searchPanel()}
 					</Popover>
@@ -410,7 +402,7 @@
 						bind:isVisible={isMenuVisible}
 						trigger={openMenuTrigger}
 						transition={[fade, { duration: isReducedMotion ? 0 : 200 }]}
-						class="inset-0! m-0! h-dvh max-h-none w-full max-w-none overflow-y-auto rounded-none bg-white p-0 text-gray-950 shadow-none inset-ring-0 data-anchored:[position-anchor:auto] data-anchored:[position-area:none] xl:hidden dark:bg-gray-950 dark:text-white"
+						class="inset-0! m-0! h-dvh max-h-none w-full max-w-none overflow-y-auto rounded-none bg-vellum p-0 text-gray-950 shadow-none inset-ring-0 data-anchored:[position-anchor:auto] data-anchored:[position-area:none] xl:hidden dark:bg-gray-950 dark:text-white"
 					>
 						<Container class="flex items-center justify-between gap-6 py-4">
 							<A
@@ -512,17 +504,12 @@
 
 	{@render children()}
 
-	<Footer
-		class={twMerge(
-			'border-t border-gray-200 bg-gray-50 p-0 dark:border-gray-800 dark:bg-gray-950',
-			isHome && 'border-oxide bg-paper dark:border-vermilion dark:bg-ink'
-		)}
-	>
+	<Footer class="border-t border-oxide bg-paper p-0 dark:border-vermilion dark:bg-ink">
 		<Container class="pt-14 pb-14 md:pt-24">
 			<Div class="grid gap-4 md:grid-cols-[1fr_2fr_auto]">
 				<Div class="mb-8">
 					<P
-						class="max-w-xs text-3xl leading-tight font-light tracking-tight text-gray-950 lg:text-4xl dark:text-white"
+						class="max-w-xs font-poster text-4xl leading-none tracking-wide text-oxide lg:text-5xl dark:text-tag-salmon"
 					>
 						Allen-Bailey<Span class="block">Tag &amp; Label</Span>
 					</P>

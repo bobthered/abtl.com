@@ -20,7 +20,7 @@ test('demo sign-in, protected access, and sign-out work without JavaScript', asy
 		await expect(page).toHaveURL(/\/shop$/);
 		await expect(page.getByRole('heading', { name: 'Order history' })).toBeVisible();
 		const products = page.locator('#previous-orders img');
-		await expect(products.first()).toHaveCSS('filter', /grayscale/);
+		await expect(products.first()).not.toHaveCSS('filter', /grayscale|invert/);
 		await expect(page.locator('#previous-orders [data-stock-overlay]')).toHaveCount(
 			await products.count()
 		);

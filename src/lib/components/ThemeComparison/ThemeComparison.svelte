@@ -98,10 +98,9 @@
 		</Button>
 	</Div>
 	<P id={`${controlId}-description`}>
-		Standard uses several accent colors for the interface. Monochrome uses teal. Both pair
-		black-and-white photography with overlays in our 21 stock colors. Hover over an interactive
-		photo or focus it with the keyboard to see its original colors. Samples and design previews stay
-		in full color.
+		Standard uses several accent colors for the controls. Monochrome uses teal. Both keep the photos
+		in full color. Hover over a photo or focus its link or button to see it without the fine dot
+		pattern.
 	</P>
 	<Div role="radiogroup" aria-label="Site theme" class="mt-6 grid gap-4">
 		<RadioChoice bind:group={selection} name={`${controlId}-theme`} value="current">

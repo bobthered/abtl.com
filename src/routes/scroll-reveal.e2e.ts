@@ -240,7 +240,7 @@ test('shipping photo reveals with a stock overlay', async ({ page }) => {
 	const image = page.locator('[data-shipping-section="domestic"] img');
 	await image.evaluate((node) => node.scrollIntoView({ block: 'center' }));
 	await expect(image).toBeInViewport();
-	await expect(image).toHaveCSS('filter', /grayscale/);
+	await expect(image).not.toHaveCSS('filter', /grayscale|invert/);
 	await expect(image.locator('..').locator('[data-stock-overlay]')).toBeVisible();
 });
 

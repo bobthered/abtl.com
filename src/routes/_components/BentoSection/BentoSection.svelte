@@ -10,6 +10,7 @@
 		Div,
 		H2,
 		P,
+		PosterType,
 		Section
 	} from '#lib/components';
 	import BentoTopicContent from '../../capabilities/[topic]/_components/BentoTopicContent.svelte';
@@ -131,7 +132,7 @@
 >
 	<Container variants={['section']}>
 		<P variants={['eyebrow']}>Our capabilities</P>
-		<H2 variants={['section']}>From paper to finished print.</H2>
+		<H2 variants={['section']}><PosterType ink="blue" text="From paper to finished print." /></H2>
 		<Div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
 			{#each orderedTopics.slice(0, 6) as topic, index (topic.id)}
 				<BentoItem

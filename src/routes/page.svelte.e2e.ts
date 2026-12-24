@@ -107,7 +107,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await page.keyboard.press('Shift+Tab');
 			await expect(marketLinks.first()).toBeFocused();
 			const photo = marketLinks.first().locator('img');
-			await expect(photo).toHaveCSS('filter', /grayscale\(0\)/);
+			await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 			await expect.poll(() => tintOpacity(photo)).toBe('0');
 			await expect(photo).toHaveCSS('transition-duration', '0s');
 			await expect(photo).toBeInViewport();
@@ -193,7 +193,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 	}
 }
 
-test('market photos reveal their original colors without moving the product or caption', async ({
+test('market photos retain their original colors without moving the product or caption', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 1280, height: 900 });
@@ -217,35 +217,37 @@ test('market photos reveal their original colors without moving the product or c
 		);
 	const initial = await layout();
 	const photo = card.locator('img');
-	await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
+	await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 	expect(await tintOpacity(photo)).toBe('1');
 	const box = (await card.boundingBox())!;
 	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 	await expect(photo).toHaveAttribute('src', '/images/landing/can.webp');
 	await expect
 		.poll(() =>
-			photo.evaluate((node) =>
-				node
-					.getAnimations()
-					.some(
-						(animation) =>
-							animation instanceof CSSTransition && animation.transitionProperty === 'filter'
-					)
-			)
+			card
+				.locator('[data-stock-overlay]')
+				.evaluate((node) =>
+					node
+						.getAnimations()
+						.some(
+							(animation) =>
+								animation instanceof CSSTransition && animation.transitionProperty === 'opacity'
+						)
+				)
 		)
 		.toBe(true);
-	await expect(photo).toHaveCSS('filter', /grayscale\(0\)/);
+	await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 	await expect.poll(() => tintOpacity(photo)).toBe('0');
 	expect(await layout()).toEqual(initial);
 	await page.mouse.move(1, 700);
-	await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
+	await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 	await expect.poll(() => tintOpacity(photo)).toBe('1');
 	expect(await layout()).toEqual(initial);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	for (const tile of await cards.all()) {
 		await tile.hover();
 		const scene = tile.locator('img');
-		await expect(scene).toHaveCSS('filter', /grayscale\(0\)/);
+		await expect(scene).not.toHaveCSS('filter', /grayscale|invert/);
 		await expect.poll(() => tintOpacity(scene)).toBe('0');
 		await expect(scene).toHaveCSS('transition-duration', '0s');
 		expect(await scene.evaluate((node) => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(
@@ -319,7 +321,7 @@ test('market neighbors stay distinct across responsive grids and article copies 
 	await expect(copies.last()).toHaveAttribute('data-stock-overlay', first!);
 });
 
-test('standalone images and full-width photos reveal color on hover', async ({ page }) => {
+test('standalone images and full-width photos lose their screen on hover', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	for (const [path, src] of [
 		['/markets/beverage', '[data-content-title] img'],
@@ -335,16 +337,16 @@ test('standalone images and full-width photos reveal color on hover', async ({ p
 		await page.mouse.move(1, 1);
 		const box = (await photo.boundingBox())!;
 		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-		await expect(photo).toHaveCSS('filter', 'grayscale(0)');
+		await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 		await expect(overlay).toHaveCSS('opacity', '0');
 		await page.mouse.move(1, 1);
-		await expect(photo).toHaveCSS('filter', 'grayscale(1)');
+		await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 		await expect(overlay).toHaveCSS('opacity', '1');
 		await expect(overlay).toHaveAttribute('data-stock-overlay', color!);
 	}
 });
 
-test('related articles reveal color on hover and immediately on reduced-motion keyboard focus', async ({
+test('related articles lose the screen on hover and immediately on reduced-motion keyboard focus', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 1280, height: 900 });
@@ -355,20 +357,20 @@ test('related articles reveal color on hover and immediately on reduced-motion k
 	const overlay = link.locator('[data-stock-overlay]');
 	const photo = link.locator('img');
 	await expect(overlay).toHaveCSS('opacity', '1');
-	await expect(photo).toHaveCSS('filter', 'grayscale(1)');
+	await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 	await link.hover();
 	await expect(overlay).toHaveCSS('opacity', '0');
-	await expect(photo).toHaveCSS('filter', 'grayscale(0)');
+	await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 	await expect(overlay).toHaveCSS('transition-duration', '0.5s');
 	await page.mouse.move(0, 500);
 	await expect(overlay).toHaveCSS('opacity', '1');
-	await expect(photo).toHaveCSS('filter', 'grayscale(1)');
+	await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await links.nth(1).focus();
 	await page.keyboard.press('Shift+Tab');
 	await expect(link).toBeFocused();
 	await expect(overlay).toHaveCSS('opacity', '0');
-	await expect(photo).toHaveCSS('filter', 'grayscale(0)');
+	await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 	await expect(overlay).toHaveCSS('transition-duration', '0s');
 	await expect(links.last().locator('[data-stock-overlay]')).toHaveAttribute(
 		'data-stock-overlay',

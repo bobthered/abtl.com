@@ -7,6 +7,7 @@
 		Div,
 		H2,
 		P,
+		PosterType,
 		ProductStudy,
 		RadioChoice,
 		Section,
@@ -58,7 +59,9 @@
 	<Container class="py-12 sm:py-16">
 		<Div class="grid items-center gap-4 lg:grid-cols-[1.3fr_1fr]">
 			<Div class="order-last py-4 lg:pl-10">
-				<H2 id={`${option.id}-heading`} variants={['section']}>{option.name}</H2>
+				<H2 id={`${option.id}-heading`} variants={['section']}>
+					<PosterType ink="blue" text={option.name} />
+				</H2>
 				<P variants={['dialogBody']} class="mt-6 leading-relaxed">
 					{option.description}
 				</P>

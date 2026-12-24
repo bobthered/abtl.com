@@ -58,7 +58,7 @@
 			</Div>
 		</Div>
 		<Div class="min-w-0 rounded-sm bg-gray-100 p-6 sm:p-10 dark:bg-gray-800">
-			<Div class="rounded-sm bg-white p-5 shadow-sm dark:bg-gray-900">
+			<Div class="rounded-sm bg-vellum p-5 shadow-sm dark:bg-gray-900">
 				<P class="flex items-center gap-2 font-semibold">
 					<FileSpreadsheet class="size-5 text-primary-500" aria-hidden="true" />A clear starting
 					point

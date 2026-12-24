@@ -494,7 +494,8 @@ export const markets: Record<string, MarketPage> = {
 		intro:
 			'Follow a part from the receiving bench to the finished assembly. Decide which details should travel with it and which belong on the bin.',
 		heading: 'Describe the workstation',
-		detail: 'Tell us about oil, moisture, handling and available space.',
+		detail:
+			'Measure the space on the part or bin. Tell us when the identifier goes on, which oils or liquids it encounters and whether it must come off before the next operation.',
 		image: workshop,
 		examples: [
 			{
@@ -550,7 +551,7 @@ export const markets: Record<string, MarketPage> = {
 			'Plan non-clinical supply identification for storage bins, equipment rooms and internal stock movements. Use fictional records when sharing examples.',
 		heading: 'Plan a supply label',
 		detail:
-			'Describe the storage environment and share sample field names without patient or personal information.',
+			'Describe where the item is stored and who reads the label. Send a blank layout with field names and fictional examples only. Leave out patient and personal information.',
 		image: '/images/products/labels.webp',
 		examples: [
 			{

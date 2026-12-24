@@ -11,6 +11,7 @@
 		Label,
 		MarketLayout,
 		P,
+		PosterType,
 		ProductStudy,
 		Section
 	} from '#lib/components';
@@ -50,7 +51,7 @@
 		title="Tree tags for farms &amp; nurseries"
 		description="Help shoppers spot a Fraser fir in a row of evergreens. Try your farm name and a tree number on a classic tag or a custom silhouette. Ask about Polyart and Tyvek for outdoor use."
 		actionTitle="Order your tree tags."
-		actionText="Share a sample, your artwork, or the shape you have in mind. We'll work through the substrate, printed details, and finishing for your tree tags."
+		actionText="What should a shopper see from the aisle? Send your longest variety name, a sample price or number, and a photo of the branch or trunk. Include the season and how long the tag will stay outdoors."
 		actionLabel="Plan your tree tags"
 		{extra}
 	>
@@ -61,7 +62,7 @@
 		>
 			<Container class="py-16 lg:py-24">
 				<H2 id="tree-standard-heading" variants={['section']} class="mb-10 text-left">
-					Standard tree tags
+					<PosterType ink="blue" text="Standard tree tags" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<ProductStudy
@@ -132,7 +133,7 @@
 		<Section id="tree-die-cut" variants={['surface']} aria-labelledby="tree-die-cut-heading">
 			<Container class="py-16 lg:py-24">
 				<H2 id="tree-die-cut-heading" variants={['section']} class="mb-10 text-left">
-					Custom die cuts
+					<PosterType ink="blue" text="Custom die cuts" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<Div class="order-last py-2 lg:pl-10">

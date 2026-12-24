@@ -14,6 +14,7 @@
 		Label,
 		Main,
 		P,
+		PosterType,
 		Section,
 		Select
 	} from '#lib/components';
@@ -44,9 +45,12 @@
 	<Section variants={['surface']}>
 		<Container class="grid items-center gap-4 py-12 md:grid-cols-2 lg:py-20">
 			<Div class="mx-auto w-full max-w-md">
-				<H1 class="text-5xl">Shop sign in</H1>
+				<H1 class="text-5xl"><PosterType ink="red" text="Shop sign in" /></H1>
 				<P class="my-6 text-gray-600 dark:text-gray-300">
-					Shop access is by invitation. <A variants={['accent']} href="#request-beta">
+					Shop access is by invitation. Use the work email associated with your invitation. <A
+						variants={['accent']}
+						href="#request-beta"
+					>
 						Request a beta invitation
 					</A>
 				</P>{#if data.isDemoEnabled}{#each signIn.fields.allIssues() ?? [] as issue, index (index)}<P
@@ -113,12 +117,14 @@
 	>
 		<Container class="py-16 lg:py-24">
 			<Div class="mx-auto max-w-md">
-				<H2 id="request-beta-heading" class="text-4xl">Request access to the beta.</H2>
+				<H2 id="request-beta-heading" class="text-4xl">
+					<PosterType ink="blue" text="Request access to the beta." />
+				</H2>
 				<P class="my-6 text-gray-600 dark:text-gray-300">
 					We're starting with <A href="/markets/fire-suppression" variants={['accent']}>
 						fire suppression
-					</A>. You can register interest in another market, too. We'll review your request before
-					granting access.
+					</A>. If you order for another market, tell us which products you reorder and how you
+					identify them. We'll review your request before granting access.
 				</P>{#if requestInvitation.result?.isSent}<P role="status">
 						Your request has been sent to our team. We'll review it and contact you about the beta.
 					</P>{/if}

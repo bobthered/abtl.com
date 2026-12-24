@@ -10,6 +10,7 @@
 		H2,
 		H3,
 		P,
+		PosterType,
 		ProductStudy,
 		RadioChoice,
 		Section,
@@ -68,14 +69,15 @@
 			variants={['h2.variant.section']}
 			class="mb-10 scroll-mt-20 text-center"
 		>
-			Production runs
+			<PosterType ink="blue" text="Production runs" />
 		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-5">
 			<Div class="order-last lg:col-span-2 lg:pl-10">
 				<P variants={['dialogBody']} class="mt-6">
-					A larger production run creates efficiencies that lower your unit price. You don't have to
-					receive it all at once. We can warehouse your finished tags and labels, then ship portions
-					as you need them.
+					Compare a single production run with smaller repeat orders. Start with the designs you
+					expect to keep using, then flag any phone numbers, prices or seasonal wording that may
+					change before the last release. We can warehouse the finished pieces and ship portions as
+					you need them.
 				</P>
 				<Div class="mt-8 flex items-center gap-3 text-primary-600 dark:text-primary-300">
 					<Boxes class="size-5 shrink-0" aria-hidden="true" />
@@ -103,13 +105,12 @@
 			variants={['h2.variant.section']}
 			class="mb-10 scroll-mt-20 text-center"
 		>
-			Stock releases
+			<PosterType ink="blue" text="Stock releases" />
 		</H3>
 		<Div class="mx-auto max-w-3xl text-center">
 			<P variants={['dialogBody']} class="mt-6">
-				When finished product is on the shelf, there's no new production run standing between you
-				and a release. Tell us what you need shipped. Your warehoused stock is available for
-				immediate release.
+				A release sends part of an existing print run to a location you choose. Select a quantity
+				and try a release below. Check the balance before you plan the next delivery.
 			</P>
 		</Div>
 		<Div
@@ -164,7 +165,7 @@
 			variants={['h2.variant.section']}
 			class="mb-10 scroll-mt-20 text-center"
 		>
-			Delivery timing
+			<PosterType ink="blue" text="Delivery timing" />
 		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-[1.15fr_1fr]">
 			<Div class="order-last lg:pl-8">
@@ -230,10 +231,12 @@
 {/snippet}
 
 {#snippet callToAction()}
-	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">Plan your releases.</H2>
+	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+		<PosterType ink="blue" text="Plan your releases." />
+	</H2>
 	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
-		Tell us what you use, how much you need, and how often you need it. Let's plan a production
-		order and a warehousing arrangement around your workflow.
+		List each design, its expected use at each branch and the dates you have in mind. If the artwork
+		changes seasonally, include the last date a branch can use the current version.
 	</P>
 	<A
 		variants={['button.base', 'button.variant.large']}

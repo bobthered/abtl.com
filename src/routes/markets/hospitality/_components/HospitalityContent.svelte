@@ -13,6 +13,7 @@
 		Label,
 		MarketLayout,
 		P,
+		PosterType,
 		ProductStudy,
 		RadioChoice,
 		Section
@@ -56,13 +57,13 @@
 		title="Luggage tags &amp; claim checks"
 		description="A guest leaves three bags and walks away with one claim check. See how matching numbers keep the pieces together at the bell desk, then explore valet tickets and door hangers."
 		actionTitle="Print for your property."
-		actionText="Bring a sample, your branding, or a list of the tags your team uses. We'll work through the format, numbering, printed information, and finishing for your hospitality project."
+		actionText="Walk us through one check-in and pickup. How many bags can share a claim number? Who keeps each part? Send a blank ticket and the numbering range you want to use next."
 		actionLabel="Plan your hospitality tags"
 	>
 		<Section id="luggage-claim" variants={['surfaceAlternate']} aria-labelledby="luggage-heading">
 			<Container class="py-16 lg:py-24">
 				<H2 id="luggage-heading" variants={['section']} class="mb-10 text-left">
-					Luggage claim tags
+					<PosterType ink="blue" text="Luggage claim tags" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<ProductStudy
@@ -152,7 +153,7 @@
 		>
 			<Container class="py-16 lg:py-24">
 				<H2 id="applications-heading" variants={['section']} class="mb-10 text-left">
-					Guest services
+					<PosterType ink="blue" text="Guest services" />
 				</H2>
 				<P class="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
 					Explore custom-tag applications across your property, from guest belongings to the
@@ -202,7 +203,9 @@
 		</Section>
 		<Section id="guest-room" variants={['surfaceAlternate']} aria-labelledby="guest-room-heading">
 			<Container class="py-16 lg:py-24">
-				<H2 id="guest-room-heading" variants={['section']} class="mb-10 text-left">Door hangers</H2>
+				<H2 id="guest-room-heading" variants={['section']} class="mb-10 text-left">
+					<PosterType ink="blue" text="Door hangers" />
+				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<ProductStudy
 						src="/images/studies/door.webp"

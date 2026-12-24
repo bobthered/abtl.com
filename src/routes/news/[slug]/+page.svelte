@@ -8,7 +8,10 @@
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head><meta name="description" content={data.post.description} /></svelte:head>
+<svelte:head>
+	<title>{data.post.title} | Allen-Bailey Tag &amp; Label</title>
+	<meta name="description" content={data.post.description} />
+</svelte:head>
 <Main id="main-content" tabindex={-1}>
 	<Section variants={['surface']}>
 		<Container variants={['section']}>

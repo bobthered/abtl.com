@@ -10,6 +10,7 @@
 		ImageLightbox,
 		Marquee,
 		P,
+		PosterType,
 		Section,
 		Span
 	} from '#lib/components';
@@ -92,7 +93,7 @@
 
 <Section
 	variants={['surface']}
-	class="relative isolate -mt-(--site-header-height) overflow-hidden bg-white pt-(--site-header-height) dark:bg-gray-950"
+	class="relative isolate -mt-(--site-header-height) overflow-hidden pt-(--site-header-height)"
 >
 	<Div class="relative flex min-h-[clamp(43rem,52vw,56rem)] items-center justify-center">
 		<Container
@@ -116,15 +117,9 @@
 					aria-hidden="true"
 				/>
 			</A>
-			<H1
-				class="text-4xl leading-tight font-medium tracking-tight text-gray-950 sm:text-5xl lg:text-6xl dark:text-white"
-			>
-				Your brand,
-				<Span
-					class="relative inline-block font-serif text-[1.13em] leading-none font-normal tracking-tight italic"
-				>
-					in print.
-				</Span>
+			<H1 class="text-5xl sm:text-6xl lg:text-7xl">
+				<PosterType ink="red" text="Your brand," />
+				<PosterType ink="blue" text="in print." />
 			</H1>
 			<P
 				class="mt-7 max-w-md text-base leading-relaxed text-pretty text-gray-600 sm:text-lg dark:text-gray-300"
@@ -197,7 +192,7 @@
 		<Div
 			aria-hidden="true"
 			data-scroll-reveal="off"
-			class="pointer-events-none absolute inset-y-0 left-1/2 z-2 w-[180%] -translate-x-1/2 bg-radial-[ellipse_closest-side] from-white from-45% via-white/95 via-54% to-transparent to-67% md:w-[min(76rem,120%)] md:from-40% md:via-51% md:to-82% dark:from-gray-950 dark:via-gray-950/95"
+			class="pointer-events-none absolute inset-y-0 left-1/2 z-2 w-[180%] -translate-x-1/2 bg-radial-[ellipse_closest-side] from-paper from-45% via-paper/95 via-54% to-transparent to-67% md:w-[min(76rem,120%)] md:from-40% md:via-51% md:to-82% dark:from-gray-950 dark:via-gray-950/95"
 		/>
 	</Div>
 </Section>
@@ -211,11 +206,7 @@
 		src={'/images/' + sample.id + '.webp'}
 	/>
 {/each}
-<Section
-	variants={['surfaceAlternate']}
-	aria-label="Sample brands"
-	class="overflow-hidden dark:bg-gray-950"
->
+<Section variants={['surfaceAlternate']} aria-label="Sample brands" class="overflow-hidden">
 	<Container class="pt-5 pb-10 md:pt-8 md:pb-12">
 		<Div class="flex items-center gap-4">
 			<P class="text-xs font-medium tracking-wide text-gray-600 dark:text-gray-300">

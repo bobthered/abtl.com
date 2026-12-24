@@ -23,8 +23,8 @@
 <Span
 	data-print={text}
 	class={twMerge(
-		'relative isolate block font-poster leading-none font-normal tracking-[0.035em] uppercase [-webkit-text-stroke-width:0.025em]',
-		"before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:-translate-x-[0.065em] before:translate-y-[0.085em] before:bg-[repeating-linear-gradient(125deg,#293d49a6_0_1px,transparent_1px_3px)] before:bg-clip-text before:text-transparent before:content-[attr(data-print)_/_''] before:[-webkit-text-stroke-width:0] dark:before:bg-[repeating-linear-gradient(125deg,#faf3df99_0_1px,transparent_1px_3px)] forced-colors:before:hidden",
+		'relative isolate block font-poster leading-none font-normal tracking-[0.035em] wrap-anywhere uppercase [-webkit-text-stroke-width:0.022em]',
+		"before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:-translate-x-[0.065em] before:translate-y-[0.085em] before:bg-[repeating-linear-gradient(125deg,#293d49a6_0_1px,transparent_1px_3px)] before:bg-clip-text before:[text-wrap:inherit] before:text-transparent before:content-[attr(data-print)_/_''] before:[-webkit-text-stroke-width:0] dark:before:bg-[repeating-linear-gradient(125deg,#faf3df99_0_1px,transparent_1px_3px)] forced-colors:before:hidden",
 		inks[ink],
 		className
 	)}

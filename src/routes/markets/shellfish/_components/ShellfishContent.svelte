@@ -13,6 +13,7 @@
 		Label,
 		MarketLayout,
 		P,
+		PosterType,
 		ProductStudy,
 		RadioChoice,
 		Section
@@ -71,7 +72,7 @@
 		title="Shellfish harvest tags"
 		description="Carry the harvest area, species and company name from the growing site to the buyer. Try a record on standard, pinfed and laser-compatible tags, or ask about four-up formats."
 		actionTitle="Plan your next run."
-		actionText="Send your current tag, approved wording, or a sample of your current stock. We'll work through the format, printed fields, numbering, and finishing for your shellfish tags."
+		actionText="Send a blank tag with the approved wording. Mark which fields change with each lot and tell us whether you fill them by hand or by printer. For printed lots, include the printer model and a sample layout."
 		actionLabel="Plan your shellfish tags"
 		{extra}
 	>
@@ -82,7 +83,7 @@
 		>
 			<Container class="py-16 lg:py-24">
 				<H2 id="shellfish-standard-heading" variants={['section']} class="mb-10 text-left">
-					Standard tags
+					<PosterType ink="blue" text="Standard tags" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<ProductStudy
@@ -101,7 +102,7 @@
 							familiar tag and a layout that puts the right fields in reach. Explore these print
 							concepts, then make one your own.
 						</P><P class="mt-5 text-lg text-gray-600 dark:text-gray-300">
-							Write by hand on ganged Tyvek? tags or use thermal transfer stock for changing lot
+							Write by hand on ganged Tyvek tags or use thermal transfer stock for changing lot
 							information. Ask about lobster crate tags, wet storage, depuration, shucking and
 							post-harvest treatment records.
 						</P>
@@ -173,7 +174,7 @@
 		>
 			<Container class="py-16 lg:py-24">
 				<H2 id="shellfish-pinfed-heading" variants={['section']} class="mb-10 text-left">
-					Pinfed tags
+					<PosterType ink="blue" text="Pinfed tags" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<Div class="order-last py-2 lg:pl-10">
@@ -189,7 +190,7 @@
 						</P>
 						<Div class="mt-8 grid gap-4 sm:grid-cols-2">
 							<Div
-								class="rounded-sm bg-white p-5 inset-ring-1 inset-ring-gray-200 dark:bg-gray-900 dark:inset-ring-gray-800"
+								class="rounded-sm bg-vellum p-5 inset-ring-1 inset-ring-gray-200 dark:bg-gray-900 dark:inset-ring-gray-800"
 							>
 								<H3 class="text-lg font-medium">Match your feed setup</H3><P
 									class="mt-3 text-sm text-gray-600 dark:text-gray-300"
@@ -199,7 +200,7 @@
 								</P>
 							</Div>
 							<Div
-								class="rounded-sm bg-white p-5 inset-ring-1 inset-ring-gray-200 dark:bg-gray-900 dark:inset-ring-gray-800"
+								class="rounded-sm bg-vellum p-5 inset-ring-1 inset-ring-gray-200 dark:bg-gray-900 dark:inset-ring-gray-800"
 							>
 								<H3 class="text-lg font-medium">Make changing data clear</H3><P
 									class="mt-3 text-sm text-gray-600 dark:text-gray-300"
@@ -248,7 +249,7 @@
 		>
 			<Container class="py-16 lg:py-24">
 				<H2 id="shellfish-sheets-heading" variants={['section']} class="mb-10 text-left">
-					Sheeted tags
+					<PosterType ink="blue" text="Sheeted tags" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<ProductStudy

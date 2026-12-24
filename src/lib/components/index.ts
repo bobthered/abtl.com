@@ -16,6 +16,7 @@ export { default as LightboxImage } from './LightboxImage/LightboxImage.svelte';
 export { default as Logo } from './Logo/Logo.svelte';
 export { default as MarketLayout } from './MarketLayout/MarketLayout.svelte';
 export { default as Marquee } from './Marquee/Marquee.svelte';
+export { default as PosterType } from './PosterType/PosterType.svelte';
 export { default as ProcessArtwork } from './ProcessPrinting/ProcessArtwork.svelte';
 export { default as SampleStories } from './SampleStories/SampleStories.svelte';
 export { default as PrintLoupe } from './PrintLoupe/PrintLoupe.svelte';

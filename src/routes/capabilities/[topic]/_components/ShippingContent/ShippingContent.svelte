@@ -10,6 +10,7 @@
 		H2,
 		H3,
 		P,
+		PosterType,
 		RadioChoice,
 		Section,
 		ShippingGlobe,
@@ -21,7 +22,7 @@
 		shippedStateCount
 	} from '../../../../../lib/components/ShippingGlobe/shippingLocations';
 	import { MapPin } from '#lib/icons';
-	import packing from '#lib/assets/tags/photos/backgrounds/packing.webp';
+	import warehouse from '#lib/assets/tags/photos/blue-warehouse.webp';
 	import type { Snippet } from 'svelte';
 	import { twMerge } from 'tailwind-merge';
 
@@ -56,13 +57,14 @@
 			variants={['h2.variant.section']}
 			class="mb-10 scroll-mt-20 text-center"
 		>
-			Domestic shipping
+			<PosterType ink="blue" text="Domestic shipping" />
 		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-[1.15fr_1fr]">
 			<Div class="order-last lg:pl-8">
 				<P variants={['dialogBody']} class="mt-6">
-					From a neighborhood workshop to an operation with locations coast to coast. We ship tags
-					and labels to all 50 states, including Alaska and Hawaii.
+					We ship tags and labels to all 50 states, including Alaska and Hawaii. For a split
+					delivery, list each location on a separate line with its product code, quantity and
+					requested arrival date. Include the name the receiving team expects to see on the carton.
 				</P>
 				<Div class="mt-8 flex items-center gap-5">
 					<Span
@@ -98,7 +100,7 @@
 			variants={['h2.variant.section']}
 			class="mb-10 scroll-mt-20 text-center"
 		>
-			International shipping
+			<PosterType ink="blue" text="International shipping" />
 		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-2">
 			<Div class="order-2 lg:order-1">
@@ -108,8 +110,9 @@
 			</Div>
 			<Div class="order-1 lg:order-2">
 				<P variants={['dialogBody']} class="mt-6">
-					Need your product shipped internationally? Tell us where your order needs to go and we'll
-					handle the rest.
+					Start with the destination country, city and postal code. Let us know who receives the
+					cartons and whether the shipment needs a purchase order or other reference on the outside.
+					Choose a destination below to see it on the globe.
 				</P>
 				<P class="mt-8 mb-3 text-sm font-medium">Some of our recent shipments</P>
 				<Div
@@ -137,11 +140,11 @@
 		id="shipping-contact-heading"
 		class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl"
 	>
-		Where do you need delivery?
+		<PosterType ink="blue" text="Where do you need delivery?" />
 	</H2>
 	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
-		Share your destination, the tags you need, and your timing. We'll help you work through the next
-		steps.
+		Send the delivery list with your product details. Mark any date tied to an event, opening or
+		production run so we can discuss timing before you approve the job.
 	</P>
 	<A
 		href="mailto:sales@abtl.com?subject=Shipping%20inquiry&body=Destination%3A%0ATags%20or%20labels%20needed%3A%0AQuantity%3A%0ATiming%3A"
@@ -161,7 +164,7 @@
 			['shipping-domestic-heading', 'Domestic shipping'],
 			['shipping-international-heading', 'International shipping']
 		]}
-		image={packing}
+		image={warehouse}
 		callToActionAttributes={{
 			'data-shipping-section': 'contact',
 			'aria-labelledby': 'shipping-contact-heading'

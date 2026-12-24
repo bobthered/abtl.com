@@ -9,6 +9,7 @@
 		H2,
 		Img,
 		P,
+		PosterType,
 		RadioChoice,
 		Range,
 		Section,
@@ -106,7 +107,7 @@
 	<Container class="grid items-center gap-4 py-16 md:grid-cols-[1fr_1.3fr] lg:py-24">
 		<Div class="pb-4 md:pr-8 lg:pr-14">
 			<P variants={['eyebrow']}>Inside the press</P>
-			<H2 variants={['section']}>Four inks. One image.</H2>
+			<H2 variants={['section']}><PosterType ink="blue" text="Four inks. One image." /></H2>
 			<P class="my-6 max-w-md text-lg text-pretty text-gray-600 dark:text-gray-300">
 				Slide the four ink layers together to see how cyan, magenta, yellow and black build a
 				full-color print. Try a different design to see what each plate contributes.
@@ -131,7 +132,6 @@
 				alt=""
 				isRevealed={isManual}
 				class="aspect-[1.5] bg-gray-50"
-				overlayClass="left-auto right-0 w-1/5"
 				imageClass="relative"
 			>
 				<Div

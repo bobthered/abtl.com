@@ -1,6 +1,18 @@
 <script lang="ts">
 	// Imports
-	import { A, Address, Br, Container, Div, H1, H2, Main, P, Section } from '#lib/components';
+	import {
+		A,
+		Address,
+		Br,
+		Container,
+		Div,
+		H1,
+		H2,
+		Main,
+		P,
+		PosterType,
+		Section
+	} from '#lib/components';
 	import { ArrowUpRight } from '#lib/icons';
 	import { contactDetails } from '#lib/data/contact.js';
 	import InquiryForm from './_components/InquiryForm.svelte';
@@ -50,14 +62,22 @@
 		<Container class="grid items-start gap-4 py-14 lg:grid-cols-5 lg:py-24">
 			<Div class="mb-8 lg:sticky lg:top-24 lg:col-span-2 lg:pr-12">
 				<P variants={['eyebrow']}>Allen-Bailey Tag &amp; Label</P><H1 class="text-5xl lg:text-6xl">
-					Request a quote
+					<PosterType ink="red" text="Request a quote" />
 				</H1>
 				<P class="mt-5 max-w-md text-lg text-gray-600 dark:text-gray-300">
 					{#if concept}Your design details are in the message. Add a size, quantity and delivery
 						date if you know them.{:else}Tell us what you need to tag or label. Include the size,
 						quantity and delivery date if you know them.{/if}
 				</P>
-				{#if concept}<TagSheet details={concept} />{/if}
+				{#if concept}<TagSheet details={concept} />{:else}
+					<P
+						class="mt-5 max-w-md border-l-2 border-oxide pl-4 text-gray-700 dark:border-vermilion dark:text-gray-200"
+					>
+						For a new piece, describe where it goes and what it needs to withstand. For a repeat
+						job, give the order reference and flag any changes to the artwork, numbering or delivery
+						address.
+					</P>
+				{/if}
 				<Div id="contact-phone" class="mt-8 flex flex-col items-start gap-2">
 					<A href={contactDetails.phoneHref} variants={['accent']} class="text-2xl tracking-tight">
 						{contactDetails.phone}
@@ -88,9 +108,11 @@
 				</Address>
 			</Div>
 			<Div
-				class="rounded-sm bg-white p-5 shadow-xl shadow-gray-950/5 sm:p-10 lg:col-span-3 dark:bg-gray-900"
+				class="rounded-sm bg-vellum p-5 shadow-xl shadow-gray-950/5 sm:p-10 lg:col-span-3 dark:bg-gray-900"
 			>
-				<H2 id="contact-inquiry-heading" class="mb-5 text-3xl">Project details</H2>
+				<H2 id="contact-inquiry-heading" class="mb-5 text-3xl">
+					<PosterType ink="blue" text="Project details" />
+				</H2>
 				<InquiryForm
 					{form}
 					onEdit={(message) => (editedMessage = message)}

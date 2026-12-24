@@ -8,6 +8,7 @@
 		H2,
 		H3,
 		P,
+		PosterType,
 		ProductStudy,
 		RadioChoice,
 		Section,
@@ -58,7 +59,7 @@
 			variants={['h2.variant.section']}
 			class="mb-10 scroll-mt-20 text-center"
 		>
-			Variable data studio
+			<PosterType ink="blue" text="Variable data studio" />
 		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-[1.15fr_1fr]">
 			<Div class="order-last lg:pl-8">
@@ -107,11 +108,11 @@
 
 {#snippet callToAction()}
 	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-		What changes on each piece?
+		<PosterType ink="blue" text="What changes on each piece?" />
 	</H2>
 	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
-		Tell us what stays the same, what changes, and how your tags or labels will be used. We'll work
-		through the printing details with you.
+		Send a few fictional rows with the field names, a long value and a number beginning with zero.
+		Mark which values belong on the tag, the detachable copy and the code.
 	</P>
 	<A
 		variants={['button.base', 'button.variant.large']}

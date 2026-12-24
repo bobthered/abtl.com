@@ -10,6 +10,7 @@
 		H2,
 		H3,
 		P,
+		PosterType,
 		Section
 	} from '#lib/components';
 	import { ArrowRight, ArrowUpRight } from '#lib/icons';
@@ -20,7 +21,7 @@
 		{
 			name: 'Hang tags',
 			href: '/products/tags',
-			copy: 'Choose a shape, stock and attachment to suit the product.',
+			copy: 'Try a string on a sleeve or a loop around a bottle neck. Check which way the tag faces when it hangs.',
 			span: 'md:col-span-7',
 			photo: 'tags'
 		},
@@ -34,7 +35,7 @@
 		{
 			name: 'Manifold tags',
 			href: '/products/manifold-tags',
-			copy: 'Keep matching records with the item and the customer.',
+			copy: 'Follow a repair from drop-off to pickup with a numbered receipt, work record and matching item tag.',
 			span: 'md:col-span-5',
 			photo: 'claim'
 		},
@@ -52,13 +53,15 @@
 	<Container class="py-20 lg:py-28">
 		<P variants={['eyebrow']}>Products</P>
 		<Div class="mb-12 flex flex-wrap items-end justify-between gap-4">
-			<H2 variants={['section']} class="max-w-2xl">Start with the product.</H2>
+			<H2 variants={['section']} class="max-w-2xl">
+				<PosterType ink="blue" text="Start with the product." />
+			</H2>
 			<A
-				href="/products"
+				href="/markets"
 				variants={['accent']}
 				class="group inline-flex min-h-11 items-center gap-2 text-sm"
 			>
-				All products<ArrowRight
+				Browse by industry<ArrowRight
 					class="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
 					aria-hidden="true"
 				/>

@@ -9,6 +9,7 @@
 		H2,
 		MarketLayout,
 		P,
+		PosterType,
 		ProductStudy,
 		RadioChoice,
 		Section,
@@ -59,7 +60,7 @@
 		title="Merchandise &amp; jewelry tags"
 		description="From a bracelet clasp to a denim seam, find a tag that leaves room for the price. Compare nine sizes, knotted string and all 21 stock colors."
 		actionTitle="Choose a tag for your range."
-		actionText="Tell us your preferred stock color and numbered size, or send a sample of the tag you use. We'll help work through the details for your merchandise."
+		actionText="Send a sample or tell us the numbered size, stock color and quantity. Include the longest price or item code and show us where the tie goes so we can plan the space for writing."
 		actionLabel="Plan your merchandise tags"
 		{extra}
 	>
@@ -70,7 +71,7 @@
 		>
 			<Container class="py-16 lg:py-24">
 				<H2 id="merchandise-colors-heading" variants={['section']} class="mb-10 text-left">
-					Tag colors
+					<PosterType ink="blue" text="Tag colors" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<Div class="order-last py-2 lg:pl-10">
@@ -126,7 +127,7 @@
 		>
 			<Container class="py-16 lg:py-24">
 				<H2 id="merchandise-sizes-heading" variants={['section']} class="mb-10 text-left">
-					Sizes #1 through #9
+					<PosterType ink="blue" text="Sizes #1 through #9" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<ProductStudy

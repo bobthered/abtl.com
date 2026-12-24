@@ -9,6 +9,7 @@
 		H3,
 		H4,
 		P,
+		PosterType,
 		ProductStudy,
 		RadioChoice,
 		Range,
@@ -58,7 +59,7 @@
 			variants={['h2.variant.section']}
 			class="mb-10 scroll-mt-20 text-center"
 		>
-			Weather resistance
+			<PosterType ink="blue" text="Weather resistance" />
 		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-5">
 			<Div class="order-last lg:col-span-2 lg:pl-10">
@@ -149,7 +150,7 @@
 			variants={['h2.variant.section']}
 			class="mb-10 scroll-mt-20 text-center"
 		>
-			Compare materials
+			<PosterType ink="blue" text="Compare materials" />
 		</H3>
 		<Div class="grid gap-4 lg:grid-cols-2">
 			<Div></Div>
@@ -243,7 +244,7 @@
 
 {#snippet callToAction()}
 	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-		Request material samples.
+		<PosterType ink="blue" text="Request material samples." />
 	</H2>
 	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		Request individual materials or a selection of synthetic samples. Tell us where your tags will

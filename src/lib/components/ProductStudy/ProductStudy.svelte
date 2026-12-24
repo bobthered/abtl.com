@@ -35,7 +35,6 @@
 			decoding="async"
 			class="size-full"
 			imageClass="object-[50%_15%]"
-			overlayClass="w-1/5"
 		/>
 		{#if image}<PrintLoupe {image} />{/if}
 	</Div>

@@ -9,6 +9,7 @@
 		H2,
 		H3,
 		P,
+		PosterType,
 		PrintLoupe,
 		Section,
 		Span
@@ -105,7 +106,9 @@
 <Section variants={['surfaceAlternate']} id="projects">
 	<Container class="py-20 lg:py-28">
 		<P variants={['eyebrow']}>Illustrative case studies</P>
-		<H2 variants={['section']} class="max-w-3xl">One design, many variations.</H2>
+		<H2 variants={['section']} class="max-w-3xl">
+			<PosterType ink="blue" text="One design, many variations." />
+		</H2>
 		<Div class="mt-12 grid gap-4 md:grid-cols-2">
 			{#each projects as project, i (project.name)}
 				<Div class="pb-9 md:pb-0">
@@ -165,7 +168,7 @@
 		<Div class="mb-10 flex flex-wrap items-end justify-between gap-4">
 			<Div>
 				<P variants={['eyebrow']}>Illustrative customer stories</P><H2 variants={['section']}>
-					In the hands of a customer.
+					<PosterType ink="blue" text="In the hands of a customer." />
 				</H2>
 			</Div>
 			<Div role="group" aria-label="Story controls" class="flex items-center gap-2">

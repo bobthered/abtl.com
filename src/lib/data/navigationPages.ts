@@ -1,4 +1,3 @@
-import packing from '#lib/assets/tags/photos/backgrounds/packing.webp';
 import workshop from '#lib/assets/tags/photos/yellow-workshop.webp';
 import type { LandingPageContent } from './landingPages.js';
 
@@ -38,6 +37,8 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		detailTitle: 'A simple fit test',
 		detail:
 			'Cut a piece of paper to the proposed size and punch the hole. Tie it in place and read it from the usual working distance. Mark any area that folds, twists or disappears behind the product.',
+		fieldTest:
+			'If the tag spins to face the wall, move the hole on your mockup before changing the artwork. On a small piece, a shift in the tie can give you back a whole line of type.',
 		detailHref: '/resources/artwork',
 		detailLabel: 'Prepare your design',
 		cta: 'Request a tag sample',
@@ -78,6 +79,8 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		detailTitle: 'Test on a filled container',
 		detail:
 			'A label that lies flat on an empty bottle may meet different conditions once the bottle is filled and chilled. Apply a sample and check the edges, type and scan area after normal handling.',
+		fieldTest:
+			'For a wraparound design, mark the seam on a spare bottle. Turn the bottle on the shelf and check that the product name reads in one glance and the barcode sits clear of the overlap.',
 		detailHref: '/markets/beverage',
 		detailLabel: 'View beverage applications',
 		cta: 'Discuss your label',
@@ -118,6 +121,8 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		detailTitle: 'Protect the hole',
 		detail:
 			'Try pulling a paper mockup in the direction it will be handled. A patch or eyelet can reinforce the opening. Leave space around it so the reinforcement clears printed text.',
+		fieldTest:
+			'For example, a loop that fits the neck of a filled bottle may be too short to pass over the cap. Try the actual attachment on a sealed sample and time how long it takes to fit.',
 		detailHref: '/capabilities/attachments#patch',
 		detailLabel: 'Preview a patch color',
 		cta: 'Find a fit',
@@ -159,6 +164,8 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		detailTitle: 'Proof both sides',
 		detail:
 			'Print the proof at actual size and cut it out. Punch the hole and turn the sample over as someone would use it. Compare front and back orientation, check spelling and phone numbers, and scan a printed code. Mark changes on one copy with the revision date.',
+		fieldTest:
+			'If the two sides read in opposite directions, draw an arrow at the top of each side and photograph the sample as it hangs. Send that reference with the file so the printer can see how the piece turns.',
 		detailHref: '/resources/ordering',
 		detailLabel: 'Prepare your order',
 		cta: 'Have a file question?',
@@ -195,6 +202,8 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		detailTitle: 'Run a side-by-side trial',
 		detail:
 			'Mark each sample with its material name. Apply or attach them at the same time and keep one unused control. Compare legibility, adhesion and tearing at the end of a normal handling cycle.',
+		fieldTest:
+			'For a cooler label, compare a sample applied before chilling with one applied after condensation forms. Mark when each went on. A photo of the first lifted edge can help narrow down the next trial.',
 		detailHref: '/capabilities/attachments',
 		detailLabel: 'Check attachment options',
 		cta: 'Compare physical samples',
@@ -202,7 +211,7 @@ export const navigationPages: Record<string, LandingPageContent> = {
 	},
 	'resources/ordering': {
 		eyebrow: 'Order planning',
-		image: packing,
+		image: '/images/studies/storage.webp',
 		title: 'Planning your order',
 		description:
 			'Turn a sample, a drawing or a reorder number into a brief your team can review before requesting a quote.',
@@ -229,7 +238,9 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		],
 		detailTitle: 'Example order note',
 		detail:
-			'?Please repeat our blue service tag with the same stock and wire. The back now has a new phone number. Send a revised proof to purchasing and quote separate deliveries to both branches.? Include the order reference, quantities and delivery dates alongside the note.',
+			'\u201cPlease repeat our blue service tag with the same stock and wire. The back now has a new phone number. Send a revised proof to purchasing and quote separate deliveries to both branches.\u201d Include the order reference, quantities and delivery dates alongside the note.',
+		fieldTest:
+			'For a new design, a useful first note might read, \u201cWe need a hang tag for two sweater sizes. The front is identical. The size and barcode change on the back. Our staff tie the tags on by hand.\u201d Add quantities for each size and the date you need them.',
 		detailHref: '/capabilities/shipping',
 		detailLabel: 'Review shipping',
 		cta: 'Request a quote',
@@ -270,6 +281,8 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		detailTitle: 'Walk through a repair',
 		detail:
 			'Imagine a customer leaves an item for service. The customer keeps a receipt, the shop keeps a work record and the item carries its own tag. Try matching all three by number when the customer returns.',
+		fieldTest:
+			'Now try a second repair for the same customer. Cover the customer name and match each receipt to the correct item using just the printed number. Check that the number survives the tear on every copy.',
 		detailHref: '/resources/artwork',
 		detailLabel: 'Prepare the layout',
 		cta: 'Plan a multi-part set',
@@ -310,6 +323,8 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		detailTitle: 'Keep a reference print',
 		detail:
 			'Save a good print alongside the original packaging labels. Record the printer model, media, ribbon, speed and darkness settings so a future run has a clear point of comparison.',
+		fieldTest:
+			'When a replacement roll prints differently, compare the same file on both rolls. Label each test with its supply reference and change one setting at a time so the source of a difference is clear.',
 		detailHref: '/resources/material-guide',
 		detailLabel: 'Review label materials',
 		cta: 'Check compatibility',
@@ -350,6 +365,8 @@ export const navigationPages: Record<string, LandingPageContent> = {
 		detailTitle: 'Check the direction',
 		detail:
 			'Draw an arrow on your mockup showing the top edge during use. For a two-sided tag, turn it on its tie to verify which way the reverse should read.',
+		fieldTest:
+			'For a tear-off claim, make two copies of the mockup. Keep one intact and tear the other. Lay the three pieces side by side to check which instructions, contact details and numbers remain visible.',
 		detailHref: '/resources/artwork',
 		detailLabel: 'Check artwork placement',
 		cta: 'Discuss finishing',

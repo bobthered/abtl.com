@@ -7,35 +7,38 @@ for (const [path, selector] of [
 	['/work', '#collection a:has(img)'],
 	['/markets/beverage', '[data-product-study] button[aria-label="Inspect print"]']
 ]) {
-	test('interactive photography reveals original colors on ' + path, async ({ page }) => {
-		await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
-		await page.goto(path);
-		await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
-		const control = page.locator(selector).first();
-		const area = path === '/markets/beverage' ? control.locator('..') : control;
-		const photo = area.locator('img').first();
-		const overlay = area.locator('[data-stock-overlay]').first();
-		await control.scrollIntoViewIfNeeded();
-		await page.mouse.move(1, 1);
-		await expect(overlay).toHaveCSS('opacity', '1');
-		await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
-		await control.hover();
-		await expect(overlay).toHaveCSS('opacity', '0');
-		await expect(photo).toHaveCSS('filter', /grayscale\(0\)/);
-		await page.mouse.move(1, 1);
-		await expect(overlay).toHaveCSS('opacity', '1');
-		await expect(photo).toHaveCSS('filter', /grayscale\(1\)/);
-	});
+	test(
+		'interactive photography keeps its color as the screen fades on ' + path,
+		async ({ page }) => {
+			await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+			await page.goto(path);
+			await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
+			const control = page.locator(selector).first();
+			const area = path === '/markets/beverage' ? control.locator('..') : control;
+			const photo = area.locator('img').first();
+			const overlay = area.locator('[data-stock-overlay]').first();
+			await control.scrollIntoViewIfNeeded();
+			await page.mouse.move(1, 1);
+			await expect(overlay).toHaveCSS('opacity', '1');
+			await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
+			await control.hover();
+			await expect(overlay).toHaveCSS('opacity', '0');
+			await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
+			await page.mouse.move(1, 1);
+			await expect(overlay).toHaveCSS('opacity', '1');
+			await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
+		}
+	);
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
-	test('neutral homepage surfaces in both palettes in ' + colorScheme, async ({ page }) => {
+	test('paper and ink homepage surfaces in both palettes in ' + colorScheme, async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
 		const neutrals =
 			colorScheme === 'light'
-				? ['rgb(247, 247, 247)', 'rgb(255, 255, 255)']
-				: ['rgb(25, 25, 25)', 'rgb(36, 36, 36)'];
+				? ['rgb(250, 243, 223)', 'rgb(255, 250, 240)']
+				: ['rgb(16, 37, 54)', 'rgb(25, 52, 72)'];
 		for (const palette of ['current', 'monochrome']) {
 			await page.goto('/?siteTheme=' + palette);
 			await expect(page.locator('html')).toHaveAttribute('data-site-theme', palette);
@@ -66,7 +69,7 @@ test('site themes switch through a footer dialog and persist across routes', asy
 	await page.goto('/about');
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'monochrome');
 	const photo = page.locator('main img').first();
-	await expect(photo).toHaveCSS('filter', 'grayscale(1)');
+	await expect(photo).not.toHaveCSS('filter', /grayscale|invert/);
 	await page.getByRole('button', { name: 'Appearance', exact: true }).click();
 	await page.getByRole('radio', { name: 'Standard' }).check();
 	await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'current');
@@ -176,14 +179,17 @@ for (const path of [
 			expect(before.swatches.length).toBeGreaterThanOrEqual(21);
 		}
 		const checkPhotos = async () => {
-			await expect(page.locator('[data-content-title] img')).toHaveCSS('filter', 'grayscale(1)');
+			await expect(page.locator('[data-content-title] img')).not.toHaveCSS(
+				'filter',
+				/grayscale|invert/
+			);
 			const samples = page.locator('[data-content-body] img');
 			await expect(samples.first()).toBeAttached();
 			expect(
 				await samples.evaluateAll((nodes) =>
 					nodes.every(
 						(node) =>
-							getComputedStyle(node).filter.includes('grayscale') &&
+							!getComputedStyle(node).filter.includes('grayscale') &&
 							node.parentElement?.querySelector('[data-stock-overlay]')
 					)
 				)
@@ -206,7 +212,7 @@ for (const appearance of ['light', 'dark'] as const) {
 		await page.goto('/markets/tree-tags?siteTheme=monochrome');
 		await expect(page.locator('html')).toHaveAttribute('data-site-theme', 'monochrome');
 		const example = page.locator('#tree-standard [data-product-study]');
-		await expect(example.locator('img')).toHaveCSS('filter', /grayscale/);
+		await expect(example.locator('img')).not.toHaveCSS('filter', /grayscale|invert/);
 		await expect(example.locator('[data-stock-overlay]')).toBeVisible();
 		const footer = page.getByRole('contentinfo');
 		await expect(footer.getByRole('link', { name: 'sales@abtl.com' })).toHaveAttribute(

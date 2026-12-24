@@ -12,6 +12,7 @@
 		H2,
 		H3,
 		P,
+		PosterType,
 		ProductStudy,
 		Section,
 		Span
@@ -113,7 +114,7 @@
 		id="stock-samples-heading"
 		class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl"
 	>
-		Compare paper samples.
+		<PosterType ink="blue" text="Compare paper samples." />
 	</H2>
 	<P class="max-w-lg text-lg text-gray-600 dark:text-gray-300">
 		One favorite or a handful of possibilities. We'll send the stock colors you want to compare.

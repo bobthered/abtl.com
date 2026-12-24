@@ -5,22 +5,24 @@ Repository history, newest first, grouped by Git author date. Each historical en
 The initial backfill covers all 93 commits reachable from repository refs through `8cea94c` (2025-11-20 to 2026-10-09). The November 2025 work was an earlier prototype, replaced by the October 2026 rewrite. Historical entries include experiments later changed or removed and do not imply that every feature remains active.
 
 ## Unreleased
-<!-- pending-base: b45dc9d1b14feaba2a1313f3a87789402f87a95e -->
+<!-- pending-base: 9768d1aa8d28b5fe4380085d63e000ff78753ceb -->
 
 Pending commit message (updated across tasks until committed):
 
 ```text
-feat: replace homepage color bands with halftone printing
+feat: extend the midcentury print style across the site
 
-Set product cutouts against dotted circles with offset outlines. Match the hero and drawer to the selected stock color and use four muted inks across the catalogue and market cards.
+Share the hatched display lettering, slab headings and cream and navy surfaces across pages, dialogs and the shop. Keep photos, video and product thumbnails in full color with halftone details on editorial images.
 
-Apply a fine tint across the print floor and article photos. Restore the original colors on hover or keyboard focus.
+Build a photo directory for 16 markets and expand the product, capability and resource guides with sample checks and quote guidance. Expand six article previews with hands-on examples and clarify the About, Work, Careers, Contact and demo ordering pages.
 
-Tighten the hero on short phones to keep the picker clear of the message button. Update the homepage review guide and browser tests.
+Update the review guide and component notes. Check typography, colors, image filters and responsive layouts across public routes and the error page.
 ```
 
 ## 2026-12-24
 
+- **feat: replace homepage color bands with halftone printing** (`9768d1a`)
+  Set product cutouts against halftone circles with offset outlines, matched the hero and drawer to the chosen stock, and coordinated four inks across the cards. Added a finer screen to homepage photography, adjusted the picker on short phones and updated the review guide and tests.
 - **feat: give the homepage a mid-century print style** (`b45dc9d`)
   Pair Bebas Neue and Bitter with outlined lettering, hatched shadows, fine rules and the 1911 founding date. Restyle the homepage in cream and navy, adjust the floating message link and check the animated product names at mobile and desktop widths.
 - **feat: coordinate photo overlays and add a responsive homepage product picker** (`2c511e7`)

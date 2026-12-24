@@ -21,9 +21,6 @@ export const initializeTheme = () => {
 			component.variants![name] = normalizeCornerRadius(component.variants![name]);
 	}
 	theme.set.theme(siteTheme);
-	// Editorial media defaults to black and white. Color-dependent product tools opt out.
-	theme.update.base('img', 'grayscale');
-	theme.update.base('video', 'grayscale');
 	theme.set.variant('img', 'fullColor', 'filter-none');
 	theme.update.base(
 		'a',
@@ -89,16 +86,26 @@ export const initializeTheme = () => {
 	// Validation colors belong to the input's ring, not unused border colors.
 	theme.set.variant('input', 'error', 'inset-ring-red-500 focus-visible:inset-ring-red-500');
 	theme.set.variant('input', 'success', 'inset-ring-green-500 focus-visible:inset-ring-green-500');
-	// Compact display type and a consistent hierarchy across pages and topic dialogs.
-	for (const heading of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) {
-		theme.update.base(heading, 'font-bold leading-[1.08] tracking-[-0.05em] text-balance');
+	theme.update.base(
+		'h1',
+		'font-poster font-normal leading-none tracking-wide text-balance text-ink dark:text-paper'
+	);
+	theme.update.base(
+		'h2',
+		'font-poster font-normal leading-tight tracking-wide text-balance text-ink dark:text-paper'
+	);
+	for (const heading of ['h3', 'h4', 'h5', 'h6']) {
+		theme.update.base(
+			heading,
+			'font-slab font-extrabold leading-tight tracking-normal text-balance text-ink dark:text-paper'
+		);
 	}
-	theme.update.base('card', 'rounded-sm bg-white p-8 shadow-none dark:bg-gray-900');
+	theme.update.base('card', 'rounded-sm bg-vellum p-8 shadow-none dark:bg-gray-900');
 	theme.set.base(
 		'tagRain',
 		'absolute inset-0 z-0 hidden h-full w-full lg:block motion-reduce:hidden'
 	);
-	theme.update.base('dialog', 'rounded-sm p-8 shadow-xl');
+	theme.update.base('dialog', 'rounded-sm bg-vellum p-8 shadow-xl dark:bg-ink-light');
 	theme.update.base('input', 'rounded-sm px-4 py-3 text-base leading-5');
 	theme.update.base('popover', 'rounded-sm p-6');
 	theme.set.variant('button', 'icon', 'flex size-11 items-center justify-center rounded-sm p-0');
@@ -147,21 +154,21 @@ export const initializeTheme = () => {
 	theme.set.variant(
 		'h2',
 		'section',
-		'text-3xl font-bold leading-[1.08] tracking-[-0.055em] text-gray-950 sm:text-4xl lg:text-5xl dark:text-gray-50'
+		'text-4xl leading-none font-normal tracking-wide text-ink sm:text-5xl lg:text-6xl dark:text-paper'
 	);
 	theme.set.variant('p', 'description', 'my-6 max-w-xl text-lg leading-relaxed');
 	theme.set.variant(
 		'p',
 		'eyebrow',
-		'mb-5 text-sm font-medium tracking-normal text-primary-600 dark:text-primary-300'
+		'mb-5 font-slab text-sm font-extrabold tracking-widest text-oxide uppercase dark:text-tag-salmon'
 	);
-	theme.set.variant('section', 'surface', 'bg-gray-50 dark:bg-gray-950');
-	theme.set.variant('section', 'surfaceAlternate', 'bg-white dark:bg-gray-900');
+	theme.set.variant('section', 'surface', 'bg-paper dark:bg-ink');
+	theme.set.variant('section', 'surfaceAlternate', 'bg-vellum dark:bg-ink-light');
 
 	theme.set.variant(
 		'section',
 		'sampleInvitation',
-		'bg-gray-100 py-16 text-center text-gray-950 sm:py-24 dark:bg-gray-800 dark:text-white'
+		'border-t border-oxide bg-paper py-16 text-center text-ink sm:py-24 dark:border-vermilion dark:bg-ink dark:text-paper'
 	);
 };
 

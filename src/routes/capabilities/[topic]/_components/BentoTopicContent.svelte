@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Imports
 	import AttachmentsContent from '../../attachments/_components/AttachmentsContent.svelte';
-	import { Container, Div, H1, H2, H3, P, Section } from '#lib/components';
+	import { Container, Div, H1, H2, H3, P, PosterType, Section } from '#lib/components';
 	import { onMount } from 'svelte';
 	import ProcessPrintingContent from './ProcessPrinting/ProcessPrintingContent.svelte';
 	import ShippingContent from './ShippingContent/ShippingContent.svelte';
@@ -41,29 +41,35 @@
 		{topic.id === 'colors' ? 'Resources' : 'Capabilities'}
 	</P>
 	{#if isStandalone}
-		<H1 id="bento-dialog-heading" variants={['h2.variant.section']}>{topic.title}</H1>
+		<H1 id="bento-dialog-heading" variants={['h2.variant.section']}>
+			<PosterType ink="red" text={topic.title} />
+		</H1>
 	{:else}
-		<H2 id="bento-dialog-heading" variants={['section']}>{topic.title}</H2>
+		<H2 id="bento-dialog-heading" variants={['section']}>
+			<PosterType ink="red" text={topic.title} />
+		</H2>
 	{/if}
 	<P id="bento-dialog-description" class="mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-300">
 		{#if topic.id === 'colors'}
-			Make the next step easy to spot. Use color to distinguish a process, organize a collection, or
-			give your tags a look of their own.
+			Pick out a rush job on a crowded rack or match a hang tag to a collection. Compare 21 paper
+			colors, then check a physical sample with your ink and the lighting where the tag will hang.
 		{:else if topic.id === 'shipping'}
-			Made for the work you do. Ready for the places you do it. We ship tags and labels to all 50
-			states and internationally.
+			One receiving dock or a list of branches? We ship tags and labels to all 50 states and
+			internationally. Plan which version goes to each address and when the receiving team needs it.
 		{:else if topic.id === 'variable-data'}
-			Same design. Changing information. Print the codes, numbers, and personal details that make
-			each tag or label work for its purpose.
+			A repair shop tears off a receipt and leaves a tag on the item. Both carry the same number.
+			Try a sample record to see how one value can appear as text and a scannable code on multiple
+			parts.
 		{:else if topic.id === 'warehousing'}
-			Get the efficiencies of a larger production run without taking the whole shipment at once. We
-			make your tags and labels, warehouse them, and release finished stock when you need it.
+			Your branches use the same label at different rates. Print the common design together, hold
+			finished stock in Caledonia and request a release when a branch needs more.
 		{:else if topic.id === 'full-color-printing'}
-			Bring full-color artwork to your tags and labels. Four-color process builds the image; our
-			eight-color capability brings that possibility to both the face and back.
+			A photograph on the face, a second illustration on the back. See how cyan, magenta, yellow and
+			black build each image and how our eight-color capability lets both sides carry full-color
+			artwork.
 		{:else if topic.id === 'synthetic-materials'}
-			Tyvek, Valeron, Polyart, Tundra, and V-Max. Discuss synthetic materials for tags and labels,
-			with the durability and attachment options to suit the work ahead.
+			A tag on a nursery branch bends in the wind. One on a wire reel rubs against its tie. Compare
+			Tyvek, Valeron, Polyart, Tundra and V-Max with the handling, exposure and attachment in mind.
 		{:else}{topic.description}{/if}
 	</P>
 {/snippet}

@@ -8,6 +8,7 @@
 		H2,
 		Main,
 		P,
+		PosterType,
 		Section,
 		ShippingGlobe
 	} from '#lib/components';
@@ -37,7 +38,6 @@
 			loading="lazy"
 			class="absolute inset-0 -z-20 size-full rounded-none"
 			imageClass="object-bottom"
-			overlayClass="left-[56%] w-1/4"
 		/>
 		<Div
 			class="absolute inset-0 -z-10 bg-linear-to-b from-black/70 via-black/10 to-transparent"
@@ -69,7 +69,9 @@
 		<Container class="grid items-center gap-4 overflow-hidden py-16 md:grid-cols-2 lg:py-20">
 			<Div class="max-w-lg">
 				<P variants={['eyebrow']}>Warehousing and shipping</P>
-				<H2 variants={['section']}>One print run. Multiple destinations.</H2>
+				<H2 variants={['section']}>
+					<PosterType ink="blue" text="One print run. Multiple destinations." />
+				</H2>
 				<P class="mt-6 max-w-md text-lg leading-relaxed text-gray-600 dark:text-gray-300">
 					Send part of your order to the store, keep a reserve in Caledonia and release the next
 					batch when your team needs it.
@@ -95,9 +97,10 @@
 	<Section variants={['surface']}>
 		<Container class="grid items-center gap-4 py-16 md:grid-cols-2 lg:py-20">
 			<Div>
-				<H2 variants={['section']}>Put your design in print.</H2>
+				<H2 variants={['section']}><PosterType ink="blue" text="Put your design in print." /></H2>
 				<P class="mt-5 max-w-md text-lg text-gray-600 dark:text-gray-300">
-					Tell us what the tag or label goes on, how many you need and when you need them.
+					Which sample came closest? Tell us what you would keep, what you would change and where
+					the finished piece will go. Include the quantity and delivery date if you know them.
 				</P>
 				<A variants={['button.base']} href="/contact#contact-inquiry" class="mt-8">
 					Start a project <ArrowRight class="size-4" aria-hidden="true" />

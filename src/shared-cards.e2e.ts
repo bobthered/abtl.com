@@ -38,7 +38,7 @@ for (const [route, selector] of [
 		expect(restingClip).toContain('4px');
 		await card.hover();
 
-		await expect(media.locator('img')).toHaveCSS('filter', 'grayscale(0)');
+		await expect(media.locator('img')).not.toHaveCSS('filter', /grayscale|invert/);
 		await expect(media.locator('[data-stock-overlay]')).toHaveCSS('opacity', '0');
 		await expect
 			.poll(() => media.evaluate((node) => getComputedStyle(node).clipPath))

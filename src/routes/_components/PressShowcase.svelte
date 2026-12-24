@@ -8,6 +8,7 @@
 		H1,
 		Img,
 		P,
+		PosterType,
 		RadioChoice,
 		Section,
 		Span,
@@ -18,7 +19,6 @@
 	import { getStockColor, type StockColorId } from '#lib/data/stockColors.js';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { onMount } from 'svelte';
-	import PosterType from './PosterType.svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { printDisc } from './printTreatment.js';
 	import { twMerge } from 'tailwind-merge';
@@ -344,7 +344,7 @@
 								'min-w-0 rounded-sm p-0.5 motion-safe:transition-colors motion-safe:duration-500 max-md:flex-1 lg:p-1.5',
 								active === index
 									? 'bg-current text-inherit dark:text-inherit'
-									: 'hover:bg-gray-100 dark:hover:bg-gray-800'
+									: 'hover:bg-gray-100 dark:bg-paper dark:hover:bg-vellum'
 							)}
 							contentClass="flex-nowrap justify-center gap-0"
 						>
@@ -352,8 +352,8 @@
 								alt=""
 								src={photo(image)}
 								class={twMerge(
-									'size-8 min-w-0 object-contain motion-safe:transition-[scale,filter] motion-safe:duration-400 motion-safe:ease-in-out lg:size-10',
-									active === index ? 'scale-105' : 'scale-80 dark:invert'
+									'size-8 min-w-0 object-contain motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-in-out lg:size-10',
+									active === index ? 'scale-105' : 'scale-80'
 								)}
 							/>
 							<Span

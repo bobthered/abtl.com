@@ -1,6 +1,15 @@
 <script lang="ts">
 	// Imports
-	import { Container, Div, EditorialPhoto, H2, P, Section, Span } from '#lib/components';
+	import {
+		Container,
+		Div,
+		EditorialPhoto,
+		H2,
+		P,
+		PosterType,
+		Section,
+		Span
+	} from '#lib/components';
 
 	// consts
 	const metrics = [
@@ -38,17 +47,13 @@
 <Section variants={['surface']}>
 	<Container class="py-20 lg:py-28">
 		<P variants={['eyebrow']}>Allen-Bailey in numbers</P>
-		<H2 variants={['section']} class="max-w-2xl">One print shop. National reach.</H2>
+		<H2 variants={['section']} class="max-w-2xl">
+			<PosterType ink="blue" text="One print shop. National reach." />
+		</H2>
 		<Div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
 			{#each metrics as metric (metric.label)}
 				<Div class="group pr-3 pb-6 lg:pr-10" data-scroll-reveal>
-					<EditorialPhoto
-						src={metric.image}
-						alt=""
-						loading="lazy"
-						class="mb-6 aspect-5/3"
-						overlayClass="w-1/4"
-					/>
+					<EditorialPhoto src={metric.image} alt="" loading="lazy" class="mb-6 aspect-5/3" />
 					<Div
 						class="text-5xl font-medium tracking-[-.065em] text-gray-950 sm:text-6xl dark:text-gray-50"
 					>

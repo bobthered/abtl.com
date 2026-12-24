@@ -9,6 +9,7 @@
 		H2,
 		MarketLayout,
 		P,
+		PosterType,
 		ProductStudy,
 		RadioChoice,
 		Section
@@ -52,7 +53,7 @@
 		title="Beverage labels &amp; hang tags"
 		description="A can goes from the filling line to the cooler. A growler comes back for a refill. Compare a printed wrap, a removable neck tag and a wine label on glass."
 		actionTitle="Plan your next label."
-		actionText="Send your artwork, a container sample, or the tag you have in mind. We'll work through shape, print layout, application conditions, and attachments for your project."
+		actionText="Send a container sample or its dimensions, the artwork and a quantity for each variety. Tell us whether you label before or after filling, and whether the surface is cold or wet at that point."
 		actionLabel="Plan your beverage project"
 	>
 		<Section
@@ -62,7 +63,7 @@
 		>
 			<Container class="py-16 lg:py-24">
 				<H2 id="beverage-beer-heading" variants={['section']} class="mb-10 text-left">
-					Can labels
+					<PosterType ink="blue" text="Can labels" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<ProductStudy
@@ -117,7 +118,7 @@
 		>
 			<Container class="py-16 lg:py-24">
 				<H2 id="beverage-growlers-heading" variants={['section']} class="mb-10 text-left">
-					Growler tags
+					<PosterType ink="blue" text="Growler tags" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<Div class="order-last py-2 lg:pl-10">
@@ -171,7 +172,7 @@
 		>
 			<Container class="py-16 lg:py-24">
 				<H2 id="beverage-wine-heading" variants={['section']} class="mb-10 text-left">
-					Wine labels
+					<PosterType ink="blue" text="Wine labels" />
 				</H2>
 				<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 					<ProductStudy

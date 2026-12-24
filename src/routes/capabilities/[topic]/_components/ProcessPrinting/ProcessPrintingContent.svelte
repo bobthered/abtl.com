@@ -12,6 +12,7 @@
 		H2,
 		H3,
 		P,
+		PosterType,
 		ProductStudy,
 		Section,
 		Span
@@ -109,14 +110,14 @@
 			variants={['h2.variant.section']}
 			class="mb-10 scroll-mt-20 text-center"
 		>
-			Four-color process
+			<PosterType ink="blue" text="Four-color process" />
 		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-5">
 			<Div class="order-last lg:col-span-2 lg:pl-10">
 				<P variants={['dialogBody']} class="mt-6">
-					Imagine a home-fragrance collection on a boutique shelf. Before the customer opens the
-					box, the hangtag sets the mood: warm citrus, deep botanical greens, and quiet, considered
-					typography. The tag becomes part of the product experience.
+					Find a green leaf on the fragrance tag. Turn off yellow and watch the leaf shift toward
+					blue. Turn yellow back on, then try removing black. Look closely at the edges and the
+					small print.
 				</P>
 				<P class="mt-6 text-sm text-gray-500 dark:text-gray-400">
 					Four-color process brings that illustration to print using cyan, magenta, yellow, and
@@ -201,14 +202,14 @@
 			variants={['h2.variant.section']}
 			class="mb-10 scroll-mt-20 text-center"
 		>
-			Two-sided printing
+			<PosterType ink="blue" text="Two-sided printing" />
 		</H3>
 		<Div class="grid items-center gap-4 lg:grid-cols-5">
 			<Div class="order-last lg:col-span-2 lg:pl-10">
 				<P variants={['dialogBody']} class="mt-6">
-					Let the face draw someone in. Let the back tell them more: the fragrance story, a
-					collection detail, or a thoughtful message. Both sides can feel like one considered
-					design. Our eight-color capability supports CMYK on the face and CMYK on the back.
+					A fragrance tag can carry a botanical illustration on the front and a guide to the
+					collection on the back. Each side uses four inks. Tie a two-sided paper proof to a sample
+					to check which way the back reads when a shopper turns the tag.
 				</P>
 				<Div class="mt-8 grid grid-cols-2 gap-4">
 					<Div class="rounded-sm bg-gray-100 p-5 dark:bg-gray-900">
@@ -246,10 +247,12 @@
 {/snippet}
 
 {#snippet callToAction()}
-	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">Bring your artwork.</H2>
+	<H2 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+		<PosterType ink="blue" text="Bring your artwork." />
+	</H2>
 	<P class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
-		Start with your artwork, the stock you have in mind, and the quantity you need. Tell us what
-		belongs on each side. We'll help plan the full-color printing for your tags or labels.
+		Send a front and back file at the intended size. Include a photograph or a physical reference if
+		a particular color needs to match the rest of your packaging.
 	</P>
 	<Div class="grid w-full max-w-3xl gap-4 py-4 text-left sm:grid-cols-3">
 		{#each [{ title: 'The artwork', text: 'Illustration, photography, or a mix. Share the look you want to achieve.' }, { title: 'The printed piece', text: 'Tags or labels, stock, size, and quantity. Let the application guide the choices.' }, { title: 'Both sides', text: 'Plan the image and information together, with up to eight total printing colors.' }] as detail (detail.title)}

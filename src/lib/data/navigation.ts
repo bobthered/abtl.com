@@ -23,7 +23,7 @@ export const navigation: NavigationSection[] = [
 			{
 				href: '/capabilities/finishing',
 				label: 'Finishing',
-				description: 'Explore applications and planning details.'
+				description: 'Die cuts, reinforced holes and perforated tear lines.'
 			},
 			{
 				href: '/capabilities/attachments',
@@ -38,7 +38,7 @@ export const navigation: NavigationSection[] = [
 			{
 				href: '/capabilities/variable-data',
 				label: 'Variable data',
-				description: 'Give every printed piece its own information.'
+				description: 'Barcodes, numbered sets and personalized print.'
 			},
 			{
 				href: '/capabilities/full-color-printing',
@@ -53,7 +53,7 @@ export const navigation: NavigationSection[] = [
 			{
 				href: '/capabilities/warehousing',
 				label: 'Warehousing',
-				description: 'Produce in volume. Release on demand.'
+				description: 'Plan one print run with deliveries over time.'
 			}
 		]
 	},
@@ -152,12 +152,12 @@ export const navigation: NavigationSection[] = [
 			{
 				href: '/products/manifold-tags',
 				label: 'Manifold tags',
-				description: 'Explore applications and planning details.'
+				description: 'Numbered copies for repairs, claims and receipts.'
 			},
 			{
 				href: '/products/ribbons',
 				label: 'Labels & ribbons',
-				description: 'Explore applications and planning details.'
+				description: 'Match the roll, printer and thermal transfer ribbon.'
 			},
 			{
 				href: '/products/tags',
@@ -167,7 +167,7 @@ export const navigation: NavigationSection[] = [
 			{
 				href: '/products/labels',
 				label: 'Labels',
-				description: 'Printed identification for your products and workflow.'
+				description: 'Labels for bottles, cartons, equipment and more.'
 			},
 			{
 				href: '/products/attachments',
@@ -184,12 +184,12 @@ export const navigation: NavigationSection[] = [
 			{
 				href: '/resources/stock-colors',
 				label: 'Stock colors',
-				description: 'Find a stock color that gives your message a purpose.'
+				description: 'Compare 21 paper colors and request a physical sample.'
 			},
 			{
 				href: '/resources/artwork',
 				label: 'Artwork planning',
-				description: 'Prepare a useful brief for your printed piece.'
+				description: 'Plan trim, holes, bleed and two-sided proofs.'
 			},
 			{
 				href: '/resources/material-guide',

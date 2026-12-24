@@ -25,7 +25,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				await expect(studies.first()).toBeVisible();
 				for (const study of await studies.all()) {
 					const image = study.locator('img').first();
-					await expect(image).toHaveCSS('filter', /grayscale/);
+					await expect(image).not.toHaveCSS('filter', /grayscale|invert/);
 					await expect(study.locator('[data-stock-overlay]')).toHaveCount(1);
 					await expect(study.locator('svg:not(.lucide)')).toHaveCount(0);
 					await image.scrollIntoViewIfNeeded();

@@ -12,6 +12,7 @@
 		Input,
 		Label,
 		P,
+		PosterType,
 		PrintLoupe,
 		RadioChoice,
 		Section,
@@ -96,7 +97,6 @@
 				alt=""
 				isRevealed={isEditing || isInspecting}
 				class="absolute inset-0"
-				overlayClass="w-1/5"
 			>
 				<Img
 					variants={['fullColor']}
@@ -234,7 +234,7 @@
 				</Div>
 			{:else}
 				<P variants={['eyebrow']}>Tag studio</P>
-				<H2 variants={['section']}>See your name in print.</H2>
+				<H2 variants={['section']}><PosterType ink="blue" text="See your name in print." /></H2>
 				<P class="mt-6 max-w-md text-lg text-gray-600 dark:text-gray-300">
 					Try a two-sided hang tag with your own wording. Compare brass and zinc eyelets over a
 					kraft patch, change the elastic and save a concept to share with your team.

@@ -84,7 +84,7 @@
 	>
 		<Div
 			data-shop-panel
-			class="rounded-sm bg-white p-6 text-gray-950 shadow-lg inset-ring-1 inset-ring-gray-200 dark:bg-gray-900 dark:text-gray-50 dark:inset-ring-gray-800"
+			class="rounded-sm bg-vellum p-6 text-gray-950 shadow-lg inset-ring-1 inset-ring-gray-200 dark:bg-gray-900 dark:text-gray-50 dark:inset-ring-gray-800"
 		>
 			<P variants={['eyebrow']}>Your shop</P>
 			<Nav aria-label="Shop navigation" class="mt-4 grid gap-4">

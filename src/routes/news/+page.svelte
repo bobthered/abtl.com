@@ -9,6 +9,7 @@
 		H2,
 		Main,
 		P,
+		PosterType,
 		Section,
 		Span
 	} from '#lib/components';
@@ -21,19 +22,24 @@
 <svelte:head>
 	<meta
 		name="description"
-		content="News, stories and perspectives from Allen-Bailey Tag & Label."
+		content="Read practical print notes on choosing a tag, checking a barcode, packing a carton and planning deliveries."
 	/>
 </svelte:head>
 
 <Main id="main-content" tabindex={-1}>
 	<Section variants={['surface']}>
 		<Container class="py-16 lg:py-24">
-			<H1 class="mb-12 text-6xl md:text-8xl">Newsroom</H1>
+			<H1 class="mb-5 text-6xl md:text-8xl"><PosterType ink="red" text="Newsroom" /></H1>
+			<P class="mb-12 max-w-2xl text-lg text-gray-700 dark:text-gray-200">
+				How does a price tag hang on a crowded rack? Can a receiving clerk scan a carton once the
+				tape goes on? These short guides walk through checks you can make with a paper proof and the
+				item it belongs to.
+			</P>
 			{#each data.posts as post, index (post.id)}
 				<A
 					variants={['ghost']}
 					href={`/news/${post.id}`}
-					class="group group/photo grid items-center gap-4 border-t border-gray-200 py-8 text-left md:grid-cols-12 dark:border-gray-700"
+					class="group group/photo grid items-center gap-4 border-t border-oxide/60 py-8 text-left md:grid-cols-12 dark:border-vermilion/70"
 				>
 					<EditorialPhoto
 						src={post.image}

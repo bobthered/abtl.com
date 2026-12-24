@@ -38,7 +38,7 @@ for (const width of [390, 1280, 1440]) {
 		await expect(preview).toBeHidden();
 		await expect(page.getByRole('heading', { level: 1 })).toHaveCSS(
 			'font-size',
-			width < 1024 ? '36px' : '60px'
+			width < 1024 ? '48px' : '72px'
 		);
 		await expect(page.getByRole('region', { name: 'Sample brands', exact: true })).toBeVisible();
 		await expect(page.getByRole('banner')).toHaveCSS('position', 'fixed');
@@ -108,10 +108,16 @@ test('product and quote links work without scripts', async ({ browser, baseURL }
 	const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
 	try {
 		await page.goto('/work');
-		await page.locator('#collection a[href="/products/labels"]').click();
+		const labels = page.locator('#collection a[href="/products/labels"]');
+		await labels.click();
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Custom printed labels');
 		await page.goBack();
-		await page.getByRole('link', { name: 'Request a quote' }).click();
+		// Wait for history to restore the gallery before returning to the hero.
+		await expect(labels).toBeInViewport();
+		await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+		const quote = page.getByRole('link', { name: 'Request a quote' });
+		await expect(quote).toBeInViewport();
+		await quote.click();
 		await expect(page.locator('#contact-inquiry')).toBeVisible();
 	} finally {
 		await page.close();

@@ -16,7 +16,7 @@
 		class?: string;
 		color?: StockColorId;
 		imageClass?: string;
-		/** Show the original media without a filter or stock overlay. */
+		/** Hide decorative ink for tools and proofs. */
 		isRevealed?: boolean;
 		overlayClass?: string;
 		src: string;
@@ -45,15 +45,7 @@
 	let wrapper = $state<HTMLDivElement | null>(null);
 
 	// $derived
-	const mediaClass = $derived(
-		twMerge(
-			'block size-full object-cover',
-			isRevealed
-				? 'filter-none'
-				: 'grayscale group-hover/photo:grayscale-0 group-focus-visible/photo:grayscale-0 group-has-focus-visible/photo:grayscale-0 group-has-aria-pressed/photo:grayscale-0 motion-safe:transition-[filter] motion-safe:duration-500 motion-safe:ease-out',
-			imageClass
-		)
-	);
+	const mediaClass = $derived(twMerge('block size-full object-cover', imageClass));
 	let overlay = $derived(isRevealed ? undefined : palette().assign(src, color));
 
 	// $effects
@@ -92,7 +84,7 @@
 		<StockColorOverlay
 			color={overlay}
 			class={twMerge(
-				'left-0 group-hover/photo:opacity-0 group-focus-visible/photo:opacity-0 group-has-focus-visible/photo:opacity-0 group-has-aria-pressed/photo:opacity-0 motion-safe:transition-opacity motion-safe:duration-500 motion-safe:ease-out',
+				'left-0 w-full bg-transparent bg-[radial-gradient(circle,color-mix(in_srgb,currentColor_32%,transparent)_0.6px,transparent_1px)] bg-size-[4px_4px] group-hover/photo:opacity-0 group-focus-visible/photo:opacity-0 group-has-focus-visible/photo:opacity-0 group-has-aria-pressed/photo:opacity-0 motion-safe:transition-opacity motion-safe:duration-500 motion-safe:ease-out',
 				overlayClass
 			)}
 		/>

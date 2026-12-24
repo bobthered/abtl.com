@@ -14,6 +14,7 @@
 		Label,
 		Main,
 		P,
+		PosterType,
 		Section,
 		Select
 	} from '#lib/components';
@@ -31,14 +32,17 @@
 	<Section id="previous-orders" variants={['surface']} aria-labelledby="previous-orders-heading">
 		<Container class="py-12 sm:py-16">
 			<Div class="flex flex-wrap items-end justify-between gap-4 pb-10">
-				<H1 id="previous-orders-heading" class="text-5xl">Order history</H1>
+				<H1 id="previous-orders-heading" class="text-5xl">
+					<PosterType ink="red" text="Order history" />
+				</H1>
 				<A href="/shop/cart" variants={['accent']}>Your cart</A>
 			</Div>
 			<P class="mb-8 text-sm text-gray-600 dark:text-gray-300">
-				Demo order history. Ordering and payments are unavailable.
+				Demo order history. Ordering and payments are unavailable. Search by SKU or reference, then
+				check the product description and artwork revision before reviewing a quantity.
 			</P>{#if form?.message}<Div
 					role="status"
-					class="mt-8 rounded-sm bg-white p-6 inset-ring-1 inset-ring-primary-300 dark:bg-gray-900"
+					class="mt-8 rounded-sm bg-vellum p-6 inset-ring-1 inset-ring-primary-300 dark:bg-gray-900"
 				>
 					<H2 class="text-2xl">{form.draft ? 'Review your selection' : 'Check your request'}</H2>
 					<P class="mt-3">{form.message}</P>

@@ -9,6 +9,7 @@
 		Main,
 		MarketLayout,
 		P,
+		PosterType,
 		ProductStudy,
 		Section
 	} from '#lib/components';
@@ -48,7 +49,7 @@
 				>
 					<Container class="py-16 lg:py-24">
 						<H2 id={'example-heading-' + i} variants={['section']} class="mb-10 text-left">
-							{example.heading}
+							<PosterType ink="blue" text={example.heading} />
 						</H2>
 						<Div class="grid items-start gap-4 lg:grid-cols-[1.25fr_1fr]">
 							<ProductStudy src={example.image} alt={example.alt} class="lg:sticky lg:top-24" />

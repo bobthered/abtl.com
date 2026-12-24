@@ -1,4 +1,6 @@
 @import '@fontsource-variable/inter';
+@import '@fontsource/bebas-neue/latin-400.css';
+@import '@fontsource/bitter/latin-800.css';
 @import 'tailwindcss';
 @import 'sveltewind/themes/palettes.css';
 
@@ -78,17 +80,17 @@
 	--color-abtl-red-900: #1e0507;
 	--color-abtl-red-950: #110304;
 
-	--color-gray-50: #f7f7f7;
-	--color-gray-100: #f1f1f1;
-	--color-gray-200: #e4e4e4;
-	--color-gray-300: #d2d2d2;
-	--color-gray-400: #a2a2a2;
-	--color-gray-500: #737373;
-	--color-gray-600: #535353;
-	--color-gray-700: #404040;
-	--color-gray-800: #303030;
-	--color-gray-900: #242424;
-	--color-gray-950: #191919;
+	--color-gray-50: var(--color-paper);
+	--color-gray-100: #f3e8cd;
+	--color-gray-200: #e2d7bc;
+	--color-gray-300: #cec8b7;
+	--color-gray-400: #a6afab;
+	--color-gray-500: #727c7b;
+	--color-gray-600: #495b61;
+	--color-gray-700: #334b59;
+	--color-gray-800: #264358;
+	--color-gray-900: var(--color-ink-light);
+	--color-gray-950: var(--color-ink);
 }
 
 /* Keep all three ink scales available to canvas artwork and the appearance switcher. */
